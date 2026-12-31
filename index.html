@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>موسوعة ألحان كيهك وعيد الميلاد والخولاجي — بالصوت والكلمات</title>
+<title>موسوعة ألحان كيهك وعيد الميلاد + الخولاجي المقدس</title>
 <style>
   :root {
     --red: #b91c1c;
@@ -21,10 +21,61 @@
     font-family: "Traditional Arabic", "Amiri", "Segoe UI", Tahoma, sans-serif;
     line-height: 1.85;
   }
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: #fff;
+    border-bottom: 3px solid var(--border);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  .top-bar-inner {
+    max-width: 1340px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 16px;
+    flex-wrap: wrap;
+  }
+  .main-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .main-tab {
+    border: 2px solid var(--red);
+    background: #fff;
+    color: var(--red);
+    border-radius: 10px;
+    padding: 7px 16px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .main-tab.active {
+    background: var(--red);
+    color: #fff;
+  }
+  .mobile-menu-btn {
+    display: none;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    cursor: pointer;
+  }
   .layout {
     display: grid;
     grid-template-columns: 320px 1fr;
-    min-height: 100vh;
+    min-height: calc(100vh - 60px);
     max-width: 1340px;
     margin: 0 auto;
     background: #fff;
@@ -35,8 +86,8 @@
     background: #fff;
     padding: 16px 14px;
     position: sticky;
-    top: 0;
-    height: 100vh;
+    top: 62px;
+    height: calc(100vh - 62px);
     overflow-y: auto;
   }
   .brand {
@@ -211,9 +262,7 @@
     cursor: pointer;
     transition: background .15s;
   }
-  .seg.text-only {
-    cursor: default;
-  }
+  .seg.text-only { cursor: default; }
   .seg:not(.text-only):hover { background: var(--red-light); }
   .seg.active {
     background: #fee2e2;
@@ -223,21 +272,42 @@
     color: var(--red);
     font-weight: 700;
   }
-  .mobile-menu-btn {
-    display: none;
-    width: 100%;
-    background: var(--red);
-    color: #fff;
-    border: none;
-    padding: 10px;
-    font-size: 16px;
-    font-weight: 700;
-    font-family: "Segoe UI", Tahoma, sans-serif;
-    cursor: pointer;
+  .kh-block {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    background: #fff;
   }
+  .kh-role {
+    color: var(--red);
+    font-weight: 700;
+    font-size: 16px;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    margin-bottom: 4px;
+    border-bottom: 1px dashed #fecaca;
+    padding-bottom: 2px;
+  }
+  .kh-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .kh-cols.single { grid-template-columns: 1fr; }
+  .kh-ar, .kh-cop {
+    font-size: 20px;
+    white-space: pre-line;
+  }
+  .kh-cop {
+    border-right: 2px solid #fecaca;
+    padding-right: 12px;
+    color: #111827;
+  }
+  .view-panel { display: none; }
+  .view-panel.active { display: block; }
   @media (max-width: 860px) {
     .layout { grid-template-columns: 1fr; }
-    .mobile-menu-btn { display: block; position: sticky; top: 0; z-index: 20; }
+    .mobile-menu-btn { display: inline-block; }
     .sidebar {
       position: static;
       height: auto;
@@ -249,799 +319,202 @@
     .sidebar.open { display: block; }
     .main { padding: 14px 12px 50px; border-right: none; }
     .seg { font-size: 19px; }
+    .kh-cols { grid-template-columns: 1fr; }
+    .kh-cop { border-right: none; padding-right: 0; border-top: 1px dashed #fecaca; padding-top: 6px; }
   }
 </style>
 </head>
 <body>
-<button class="mobile-menu-btn" id="mobileMenuBtn">☰ قائمة الألحان (19 بالصوت / 38 إجمالي)</button>
-<div class="layout">
-  <aside class="sidebar" id="sidebar">
-    <div class="brand">
-      <h1>ألحان كيهك والميلاد والخولاجي</h1>
-      <div class="stats">🎧 19 بالصوت • 📄 19 كلمات فقط</div>
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <div class="main-tabs">
+      <button class="main-tab active" data-view="hymnsView">🎵 الألحان والتسبحة (بالصوت والكلمات)</button>
+      <button class="main-tab" data-view="khoulagyView">📖 الخولاجي المقدس (الكتاب كامل)</button>
     </div>
-    <input type="text" class="search-box" id="searchBox" placeholder="ابحث عن لحن...">
-    <div class="filters">
-      <button class="filter-btn active" data-filter="all">الكل (38)</button>
-      <button class="filter-btn" data-filter="audio">🎧 بالصوت (19)</button>
-      <button class="filter-btn" data-filter="no-audio">📄 كلمات فقط</button>
-    </div>
-    <div class="nav-group">
-    <div class="nav-group-title">ميدلي ألحان كيهك والميلاد 3</div>
-    <button class="nav-item has-audio" data-target="m1" data-has-audio="true">
-      <span class="nav-icon">🎧</span>
-      <span class="nav-title">أمدح في البتول</span>
-    </button>
-<button class="nav-item has-audio" data-target="m2" data-has-audio="true">
-      <span class="nav-icon">🎧</span>
-      <span class="nav-title">ثيئوطوكية الأربعاء (القطعة الثالثة)</span>
-    </button>
-<button class="nav-item has-audio" data-target="m3" data-has-audio="true">
-      <span class="nav-icon">🎧</span>
-      <span class="nav-title">مديح «العُلّيقة»</span>
-    </button>
-<button class="nav-item has-audio" data-target="m4" data-has-audio="true">
-      <span class="nav-icon">🎧</span>
-      <span class="nav-title">مديح «يا مريم أنا حسبك»</span>
-    </button>
-<button class="nav-item has-audio" data-target="m5" data-has-audio="true">
-      <span class="nav-icon">🎧</span>
-      <span class="nav-title">افرحي يا مريم (الربع الثالث)</span>
-    </button>
-<button class="nav-item has-audio" data-target="m6" data-has-audio="true">
-      <span class="nav-icon">🎧</span>
-      <span class="nav-title">القطعة السادسة من التفسير العربي (تسبحة كيهك)</span>
-    </button>
-<button class="nav-item has-audio" data-target="m7" data-has-audio="true">
-      <span class="nav-icon">🎧</span>
-      <span class="nav-title">أنا أول كلامي — مديح برامون عيد الميلاد</span>
-    </button>
-<button class="nav-item has-audio" data-target="m8" data-has-audio="true">
-      <span class="nav-icon">🎧</span>
-      <span class="nav-title">أرباع الناقوس الفرايحي (ميدلي)</span>
-    </button>
-<button class="nav-item has-audio" data-target="m9" data-has-audio="true">
-      <span class="nav-icon">🎧</span>
-      <span class="nav-title">لحن ابؤرو الفرايحي</span>
-    </button>
-<button class="nav-item has-audio" data-target="m10" data-has-audio="true">
-      <span class="nav-icon">🎧</span>
-      <span class="nav-title">محير عيد الميلاد المجيد (ميدلي)</span>
-    </button>
-<button class="nav-item has-audio" data-target="m11" data-has-audio="true">
-      <span class="nav-icon">🎧</span>
-      <span class="nav-title">مرد إنجيل قداس عيد الميلاد المجيد</span>
-    </button>
+    <button class="mobile-menu-btn" id="mobileMenuBtn">☰ القائمة</button>
   </div>
-<div class="nav-group">
-    <div class="nav-group-title">ألحان وصلوات عيد الميلاد المجيد</div>
-    <button class="nav-item has-audio" data-target="n_arbaa" data-has-audio="true">
-      <span class="nav-icon">🎧</span>
-      <span class="nav-title">أرباع الناقوس الفرايحي لعيد الميلاد (كامل)</span>
-    </button>
-<button class="nav-item no-audio" data-target="n_saba_taraiq" data-has-audio="false">
-      <span class="nav-icon">📄</span>
-      <span class="nav-title">لحن السبع طرائق</span>
-    </button>
-<button class="nav-item no-audio" data-target="n_doxologies" data-has-audio="false">
-      <span class="nav-icon">📄</span>
-      <span class="nav-title">الذكصولوجية الأولى لعيد الميلاد</span>
-    </button>
-<button class="nav-item has-audio" data-target="n_hiten" data-has-audio="true">
-      <span class="nav-icon">🎧</span>
-      <span class="nav-title">لحن هيتين ني الكبير + الهيتينيات لعيد الميلاد</span>
-    </button>
-<button class="nav-item has-audio" data-target="n_ebraxis" data-has-audio="true">
-      <span class="nav-icon">🎧</span>
-      <span class="nav-title">مرد الإبركسيس لعيد الميلاد</span>
-    </button>
-<button class="nav-item has-audio" data-target="n_ei_parthenos" data-has-audio="true">
-      <span class="nav-icon">🎧</span>
-      <span class="nav-title">لحن إي بارثينوس لعيد الميلاد (Ει παρθένος)</span>
-    </button>
-<button class="nav-item no-audio" data-target="n_ei_ge_nisis" data-has-audio="false">
-      <span class="nav-icon">📄</span>
-      <span class="nav-title">لحن إي جيه نيسيس لعيد الميلاد</span>
-    </button>
-<button class="nav-item has-audio" data-target="n_pi_gin_misi" data-has-audio="true">
-      <span class="nav-icon">🎧</span>
-      <span class="nav-title">لحن بي جين ميسي لعيد الميلاد (Πιϫινⲙⲓⲥⲓ)</span>
-    </button>
-<button class="nav-item no-audio" data-target="n_ge_ne_thelion" data-has-audio="false">
-      <span class="nav-icon">📄</span>
-      <span class="nav-title">لحن جيه نيه ثليون لعيد الميلاد</span>
-    </button>
-<button class="nav-item has-audio" data-target="n_mehayer_full" data-has-audio="true">
-      <span class="nav-icon">🎧</span>
-      <span class="nav-title">محير آبنشويس لعيد الميلاد (النسخة الكاملة)</span>
-    </button>
-<button class="nav-item no-audio" data-target="n_agios" data-has-audio="false">
-      <span class="nav-icon">📄</span>
-      <span class="nav-title">آجيوس الفرايحي (الصغير والكبير)</span>
-    </button>
-<button class="nav-item no-audio" data-target="n_singary" data-has-audio="false">
-      <span class="nav-icon">📄</span>
-      <span class="nav-title">المزمور السنجاري لعيد الميلاد</span>
-    </button>
-<button class="nav-item has-audio" data-target="n_vol_evol" data-has-audio="true">
-      <span class="nav-icon">🎧</span>
-      <span class="nav-title">لحن حل واغفر واصفح (فول إيفول خو إيفول)</span>
-    </button>
-<button class="nav-item no-audio" data-target="n_aspasmos" data-has-audio="false">
-      <span class="nav-icon">📄</span>
-      <span class="nav-title">الأسبازموسات الآدام والواطس لعيد الميلاد</span>
-    </button>
-<button class="nav-item no-audio" data-target="n_tawzia" data-has-audio="false">
-      <span class="nav-icon">📄</span>
-      <span class="nav-title">التوزيع الفرايحي لعيد الميلاد + مديح التوزيع</span>
-    </button>
-<button class="nav-item has-audio" data-target="n_khetam" data-has-audio="true">
-      <span class="nav-icon">🎧</span>
-      <span class="nav-title">قانون الختام لعيد الميلاد</span>
-    </button>
-  </div>
-<div class="nav-group">
-    <div class="nav-group-title">ألحان شهر كيهك (من الكتاب)</div>
-    <button class="nav-item no-audio" data-target="k_arbaa" data-has-audio="false">
-      <span class="nav-icon">📄</span>
-      <span class="nav-title">أرباع الناقوس لشهر كيهك</span>
-    </button>
-<button class="nav-item no-audio" data-target="k_dox1" data-has-audio="false">
-      <span class="nav-icon">📄</span>
-      <span class="nav-title">الذكصولوجية الأولى لشهر كيهك</span>
-    </button>
-<button class="nav-item no-audio" data-target="k_engeel_ab" data-has-audio="false">
-      <span class="nav-icon">📄</span>
-      <span class="nav-title">مردات إنجيل عشية وباكر الآحاد الأربعة لشهر كيهك</span>
-    </button>
-  </div>
-<div class="nav-group">
-    <div class="nav-group-title">الخولاجي المقدس (باب الألحان والتناول)</div>
-    <button class="nav-item no-audio" data-target="kh_baraka" data-has-audio="false">
-      <span class="nav-icon">📄</span>
-      <span class="nav-title">لحن البركة (لحن الثالوث الأقدس)</span>
-    </button>
-<button class="nav-item no-audio" data-target="kh_berlex" data-has-audio="false">
-      <span class="nav-icon">📄</span>
-      <span class="nav-title">برلكس السلام لمريم (شيري ماريا تي أورو)</span>
-    </button>
-<button class="nav-item no-audio" data-target="kh_ayad" data-has-audio="false">
-      <span class="nav-icon">📄</span>
-      <span class="nav-title">لحن الأعياد (إفلوجيمينوس أو إرخومينوس)</span>
-    </button>
-<button class="nav-item no-audio" data-target="kh_ispatir" data-has-audio="false">
-      <span class="nav-icon">📄</span>
-      <span class="nav-title">آمين إسباتير (بعد دورة الحمل)</span>
-    </button>
-<button class="nav-item no-audio" data-target="kh_epouro" data-has-audio="false">
-      <span class="nav-icon">📄</span>
-      <span class="nav-title">يا ملك السلام — إبؤرو (الكامل)</span>
-    </button>
-<button class="nav-item no-audio" data-target="kh_marad_ebraxis" data-has-audio="false">
-      <span class="nav-icon">📄</span>
-      <span class="nav-title">مردات الإبركسيس السنوي وفي الأعياد (من الخولاجي)</span>
-    </button>
-<button class="nav-item no-audio" data-target="kh_kiahk_aspasmos" data-has-audio="false">
-      <span class="nav-icon">📄</span>
-      <span class="nav-title">أسبسمس آدام وواطس لشهر كيهك (من الخولاجي)</span>
-    </button>
-<button class="nav-item no-audio" data-target="kh_taranim" data-has-audio="false">
-      <span class="nav-icon">📄</span>
-      <span class="nav-title">ترانيم التناول والقيامة (من آخر الخولاجي)</span>
-    </button>
-  </div>
-  </aside>
-  <main class="main">
-    <div class="category-block" id="cat-medley3">
-    <div class="category-banner">ميدلي ألحان كيهك والميلاد 3</div>
-    <section class="hymn has-audio" id="m1" data-has-audio="true">
-      <div class="hymn-header">
-        <span class="status-pill pill-audio">🎧 بالصوت</span>
-        <h2>أمدح في البتول</h2>
-      </div>
-      <audio id="audio-m1" controls preload="none" src="audio/01%20-%20Amdah%20fi%20el-Batoul.mp3"></audio>
-         <div class="loop-bar">
-           <button type="button" class="loop-btn" data-audio="audio-m1">🔁 عيد الجزء: <span class="loop-state">مقفول</span></button>
-           <span class="hint">دوس على أي سطر لتشغيله فورًا</span>
-         </div>
-         <div class="segments">
-           <p class="seg" data-audio="audio-m1" data-start="0" data-end="20" id="seg-m1-0"><span class="plus">+</span> جاءكِ غبريال ببشائر وأقوال، وقبلتِ ما قال وهو سرٌّ مكنون،</p>
-<p class="seg" data-audio="audio-m1" data-start="20" data-end="40" id="seg-m1-1">حويتِ الثمرة وهو ربُّ القدرة، وصرتِ سماءً مُقمِرة يا ابنة صهيون، وسباني...</p>
-<p class="seg" data-audio="audio-m1" data-start="40" data-end="60" id="seg-m1-2"><span class="plus">+</span> سباني حُبّك يا فخر الرُتب موسى رآكِ يا مريم عجب من عجب</p>
-<p class="seg" data-audio="audio-m1" data-start="60" data-end="80.3" id="seg-m1-3">والقناديل فضة بتضوي والصلبان دهب يا قبة موسى يا مريم يا شورية هارون.</p>
-         </div>
-    </section>
-<section class="hymn has-audio" id="m2" data-has-audio="true">
-      <div class="hymn-header">
-        <span class="status-pill pill-audio">🎧 بالصوت</span>
-        <h2>ثيئوطوكية الأربعاء (القطعة الثالثة)</h2>
-      </div>
-      <audio id="audio-m2" controls preload="none" src="audio/02%20-%20Theotokia%20Wednesday%20(3rd).mp3"></audio>
-         <div class="loop-bar">
-           <button type="button" class="loop-btn" data-audio="audio-m2">🔁 عيد الجزء: <span class="loop-state">مقفول</span></button>
-           <span class="hint">دوس على أي سطر لتشغيله فورًا</span>
-         </div>
-         <div class="segments">
-           <p class="seg" data-audio="audio-m2" data-start="0" data-end="18.5" id="seg-m2-0"><span class="plus">+</span> أنتِ هي السحابة الخفيفة، التي دلّتنا، على مطر استعلان، الإله الوحيد.</p>
-<p class="seg" data-audio="audio-m2" data-start="18.5" data-end="35" id="seg-m2-1"><span class="plus">+</span> الآب صنعكِ، والرُوح القُدُس حلَّ عليكِ، وقوة العلي، ظللتكِ يا مريم.</p>
-<p class="seg" data-audio="audio-m2" data-start="35" data-end="52.5" id="seg-m2-2"><span class="plus">+</span> لأنكِ ولدتِ، الكلمة الحقيقي ابن الآب، الدائم إلى الأبد، أتى وأنقذنا من خطايانا.</p>
-<p class="seg" data-audio="audio-m2" data-start="52.5" data-end="68.9" id="seg-m2-3"><span class="plus">+</span> تطلّع الآب من السماء، فلم يجد مَنْ يُشبهكِ، أرسل وحيده، أتى وتجسد منكِ.</p>
-         </div>
-    </section>
-<section class="hymn has-audio" id="m3" data-has-audio="true">
-      <div class="hymn-header">
-        <span class="status-pill pill-audio">🎧 بالصوت</span>
-        <h2>مديح «العُلّيقة»</h2>
-      </div>
-      <audio id="audio-m3" controls preload="none" src="audio/03%20-%20Madih%20el-Ollayqa.mp3"></audio>
-         <div class="loop-bar">
-           <button type="button" class="loop-btn" data-audio="audio-m3">🔁 عيد الجزء: <span class="loop-state">مقفول</span></button>
-           <span class="hint">دوس على أي سطر لتشغيله فورًا</span>
-         </div>
-         <div class="segments">
-           <p class="seg" data-audio="audio-m3" data-start="0" data-end="22.5" id="seg-m3-0"><span class="plus">+</span> أخذ منكِ طبع الناسوت، مُتحدًا باللاهوتية، وحملتِ الواحد من الثالوث، طوباكِ يا زين البشرية.</p>
-<p class="seg" data-audio="audio-m3" data-start="22.5" data-end="44" id="seg-m3-1"><span class="plus">+</span> العُلّيقة التي رآها موسى النبي في البرية، والنيران تُشعل جواها ولم تمسسها بأذية،</p>
-<p class="seg" data-audio="audio-m3" data-start="44" data-end="66.8" id="seg-m3-2">مثال أم النور طوباها حَمَلت جمر اللاهوتية، تسعة أشهر في أحشاها وهي عذراء ببكورية.</p>
-         </div>
-    </section>
-<section class="hymn has-audio" id="m4" data-has-audio="true">
-      <div class="hymn-header">
-        <span class="status-pill pill-audio">🎧 بالصوت</span>
-        <h2>مديح «يا مريم أنا حسبك»</h2>
-      </div>
-      <audio id="audio-m4" controls preload="none" src="audio/04%20-%20Madih%20Ya%20Mariam%20Ana%20Hasbek.mp3"></audio>
-         <div class="loop-bar">
-           <button type="button" class="loop-btn" data-audio="audio-m4">🔁 عيد الجزء: <span class="loop-state">مقفول</span></button>
-           <span class="hint">دوس على أي سطر لتشغيله فورًا</span>
-         </div>
-         <div class="segments">
-           <p class="seg" data-audio="audio-m4" data-start="0" data-end="22.5" id="seg-m4-0"><span class="plus">+</span> يا مريم أنا حسبك، موسوم باسم ابنك، غيثيني بوعدك، وبحقك توفيني.</p>
-<p class="seg" data-audio="audio-m4" data-start="22.5" data-end="45.5" id="seg-m4-1"><span class="plus">+</span> يا مريم فيكِ ظهر، سرٌّ مخفي صار مجهر، عيني من جاء وحضر، والغائب عن عيني.</p>
-<p class="seg" data-audio="audio-m4" data-start="45.5" data-end="69.5" id="seg-m4-2"><span class="plus">+</span> يا مريم صرنا أحرار، بابنك يا طهر الأطهار، نجينا من الجبّار، وطالبك تعينيني.</p>
-         </div>
-    </section>
-<section class="hymn has-audio" id="m5" data-has-audio="true">
-      <div class="hymn-header">
-        <span class="status-pill pill-audio">🎧 بالصوت</span>
-        <h2>افرحي يا مريم (الربع الثالث)</h2>
-      </div>
-      <audio id="audio-m5" controls preload="none" src="audio/05%20-%20Efrahi%20Ya%20Mariam%20(3rd).mp3"></audio>
-         <div class="loop-bar">
-           <button type="button" class="loop-btn" data-audio="audio-m5">🔁 عيد الجزء: <span class="loop-state">مقفول</span></button>
-           <span class="hint">دوس على أي سطر لتشغيله فورًا</span>
-         </div>
-         <div class="segments">
-           <p class="seg" data-audio="audio-m5" data-start="0" data-end="21" id="seg-m5-0"><span class="plus">+</span> ليس لنا دالّة عند ربنا يسوع المسيح</p>
-<p class="seg" data-audio="audio-m5" data-start="21" data-end="41" id="seg-m5-1">سوى طلباتك وشفاعتك</p>
-<p class="seg" data-audio="audio-m5" data-start="41" data-end="64.5" id="seg-m5-2">يا سيدتنا كلنا السيدة والدة الإله.</p>
-         </div>
-    </section>
-<section class="hymn has-audio" id="m6" data-has-audio="true">
-      <div class="hymn-header">
-        <span class="status-pill pill-audio">🎧 بالصوت</span>
-        <h2>القطعة السادسة من التفسير العربي (تسبحة كيهك)</h2>
-      </div>
-      <audio id="audio-m6" controls preload="none" src="audio/06%20-%20Tafsir%20Araby%20(6th).mp3"></audio>
-         <div class="loop-bar">
-           <button type="button" class="loop-btn" data-audio="audio-m6">🔁 عيد الجزء: <span class="loop-state">مقفول</span></button>
-           <span class="hint">دوس على أي سطر لتشغيله فورًا</span>
-         </div>
-         <div class="segments">
-           <p class="seg" data-audio="audio-m6" data-start="0" data-end="29" id="seg-m6-0"><span class="plus">+</span> السلام لكِ يا مريم، يا هيكل منصان، نورك أشرق فينا، وملأ كل الأكوان. وحملتِ الخالق، ابن الله الديّان، وولدتيه كإنسان، باللاهوت متّحدًا.</p>
-<p class="seg" data-audio="audio-m6" data-start="29" data-end="58.5" id="seg-m6-1"><span class="plus">+</span> السلام لكِ يا مريم، يا مملوءة نعمة، يا مشتملة بالأنوار، يا أم الرحمة. اشفعي فينا، في يوم الزحمة، بابنك نلنا كل خلاص، يا ابنة صهيون.</p>
-         </div>
-    </section>
-<section class="hymn has-audio" id="m7" data-has-audio="true">
-      <div class="hymn-header">
-        <span class="status-pill pill-audio">🎧 بالصوت</span>
-        <h2>أنا أول كلامي — مديح برامون عيد الميلاد</h2>
-      </div>
-      <audio id="audio-m7" controls preload="none" src="audio/07%20-%20Madih%20Paramoun%20el-Milad.mp3"></audio>
-         <div class="loop-bar">
-           <button type="button" class="loop-btn" data-audio="audio-m7">🔁 عيد الجزء: <span class="loop-state">مقفول</span></button>
-           <span class="hint">دوس على أي سطر لتشغيله فورًا</span>
-         </div>
-         <div class="segments">
-           <p class="seg" data-audio="audio-m7" data-start="0" data-end="36.5" id="seg-m7-0"><span class="plus">+</span> تنبأ عليها النبي حزقيال، وأهدى إليها السلام وقال، يأتي إليها يسوع ذو الجلال، وهو ربُّها العزيز القدير، الذي أحبّها من قبل أن تصير.</p>
-<p class="seg" data-audio="audio-m7" data-start="36.5" data-end="74.3" id="seg-m7-1"><span class="plus">+</span> جميع الغرايب وكل الفنون، عقول اللبايب بها لم يُدركون، يا أهل العجايب لا تتعجبون، ما هو العجب أن ربًا قدير، في البطن احتجب مثل طفلٍ صغير.</p>
-         </div>
-    </section>
-<section class="hymn has-audio" id="m8" data-has-audio="true">
-      <div class="hymn-header">
-        <span class="status-pill pill-audio">🎧 بالصوت</span>
-        <h2>أرباع الناقوس الفرايحي (ميدلي)</h2>
-      </div>
-      <audio id="audio-m8" controls preload="none" src="audio/08%20-%20Arbaa%20el-Naqos%20el-Farayhi.mp3"></audio>
-         <div class="loop-bar">
-           <button type="button" class="loop-btn" data-audio="audio-m8">🔁 عيد الجزء: <span class="loop-state">مقفول</span></button>
-           <span class="hint">دوس على أي سطر لتشغيله فورًا</span>
-         </div>
-         <div class="segments">
-           <p class="seg" data-audio="audio-m8" data-start="0" data-end="3.5" id="seg-m8-0"><span class="plus">+</span> كيري إيليسون. (<span class="plus">+</span> يارب ارحم)</p>
-<p class="seg" data-audio="audio-m8" data-start="3.5" data-end="43.5" id="seg-m8-1"><span class="plus">+</span> بي جين ميسي إم بارثينيكون: اووه ني ناكهي إم بنيفماتيكون: أو إشفيري إم باراذوكسون: كاطا ني إسمي إم إبروفيتيكون. (<span class="plus">+</span> ميلاد بتولي: وطلق روحي عجيب ممجد: حسب الأخبار النبوية.)</p>
-<p class="seg" data-audio="audio-m8" data-start="43.5" data-end="81.2" id="seg-m8-2"><span class="plus">+</span> شيري بيت ليه إم: إت بوليس إن ني إبروفيتيس: ثي إيه طاف ميس بي خريستوس إن خيتس: بي ماه إسناف إن آدام. (<span class="plus">+</span> السلام لبيت لحم: مدينة الأنبياء: التي وُلد فيها المسيح: آدم الثاني.)</p>
-         </div>
-    </section>
-<section class="hymn has-audio" id="m9" data-has-audio="true">
-      <div class="hymn-header">
-        <span class="status-pill pill-audio">🎧 بالصوت</span>
-        <h2>لحن ابؤرو الفرايحي</h2>
-      </div>
-      <audio id="audio-m9" controls preload="none" src="audio/09%20-%20Lahn%20Epouro%20el-Farayhi.mp3"></audio>
-         <div class="loop-bar">
-           <button type="button" class="loop-btn" data-audio="audio-m9">🔁 عيد الجزء: <span class="loop-state">مقفول</span></button>
-           <span class="hint">دوس على أي سطر لتشغيله فورًا</span>
-         </div>
-         <div class="segments">
-           <p class="seg" data-audio="audio-m9" data-start="0" data-end="22.5" id="seg-m9-0">ابؤرو إنتي تي هيريني: (<span class="plus">+</span> يا ملك السلام:)</p>
-<p class="seg" data-audio="audio-m9" data-start="22.5" data-end="49.5" id="seg-m9-1">موي نان إن تيك هيريني: (أعطنا سلامك:)</p>
-<p class="seg" data-audio="audio-m9" data-start="49.5" data-end="74.5" id="seg-m9-2">سيمني نان إن تيك هيريني: (قرر لنا سلامك:)</p>
-<p class="seg" data-audio="audio-m9" data-start="74.5" data-end="97" id="seg-m9-3">كا نين نوفي نان إيفول. (واغفر لنا خطايانا.)</p>
-         </div>
-    </section>
-<section class="hymn has-audio" id="m10" data-has-audio="true">
-      <div class="hymn-header">
-        <span class="status-pill pill-audio">🎧 بالصوت</span>
-        <h2>محير عيد الميلاد المجيد (ميدلي)</h2>
-      </div>
-      <audio id="audio-m10" controls preload="none" src="audio/10%20-%20Mehayer%20Eid%20el-Milad.mp3"></audio>
-         <div class="loop-bar">
-           <button type="button" class="loop-btn" data-audio="audio-m10">🔁 عيد الجزء: <span class="loop-state">مقفول</span></button>
-           <span class="hint">دوس على أي سطر لتشغيله فورًا</span>
-         </div>
-         <div class="segments">
-           <p class="seg" data-audio="audio-m10" data-start="0" data-end="22.5" id="seg-m10-0"><span class="plus">+</span> آبنشويس إيسوس بي خريستوس: في إيطاس ماسف إنجيه تي بارثينوس: (<span class="plus">+</span> يا ربنا يسوع المسيح: الذي ولدته العذراء:)</p>
-<p class="seg" data-audio="audio-m10" data-start="22.5" data-end="48.5" id="seg-m10-1"><span class="plus">+</span> خين بيت ليه إم انتيه تي يوذي آ: كاطا ني إسمي إم إبروفيتيكون. (<span class="plus">+</span> في بيت لحم اليهودية: كالأصوات النبوية.)</p>
-         </div>
-    </section>
-<section class="hymn has-audio" id="m11" data-has-audio="true">
-      <div class="hymn-header">
-        <span class="status-pill pill-audio">🎧 بالصوت</span>
-        <h2>مرد إنجيل قداس عيد الميلاد المجيد</h2>
-      </div>
-      <audio id="audio-m11" controls preload="none" src="audio/11%20-%20Marad%20Engeel%20Eid%20el-Milad.mp3"></audio>
-         <div class="loop-bar">
-           <button type="button" class="loop-btn" data-audio="audio-m11">🔁 عيد الجزء: <span class="loop-state">مقفول</span></button>
-           <span class="hint">دوس على أي سطر لتشغيله فورًا</span>
-         </div>
-         <div class="segments">
-           <p class="seg" data-audio="audio-m11" data-start="0" data-end="37" id="seg-m11-0"><span class="plus">+</span> نجم أشرق في المشارق، المجوس تبعوه، حتى أدخلهم بيت لحم، وسجدوا لملك الدهور.</p>
-<p class="seg" data-audio="audio-m11" data-start="37" data-end="74.5" id="seg-m11-1"><span class="plus">+</span> ربُّ المجد دُعي ولدًا: كقول يوحنا قبل أن يراه: الكلمة الأزلي صار جسدًا: وحل فينا ورأيناه.</p>
-         </div>
-    </section>
-  </div>
-<div class="category-block" id="cat-nativity">
-    <div class="category-banner">ألحان وصلوات عيد الميلاد المجيد</div>
-    <section class="hymn has-audio" id="n_arbaa" data-has-audio="true">
-      <div class="hymn-header">
-        <span class="status-pill pill-audio">🎧 بالصوت</span>
-        <h2>أرباع الناقوس الفرايحي لعيد الميلاد (كامل)</h2>
-      </div>
-      <audio id="audio-n_arbaa" controls preload="none" src="audio/16%20-%20Arbaa%20el-Naqos%20Eid%20el-Milad.mp3"></audio>
-         <div class="loop-bar">
-           <button type="button" class="loop-btn" data-audio="audio-n_arbaa">🔁 عيد الجزء: <span class="loop-state">مقفول</span></button>
-           <span class="hint">دوس على أي سطر لتشغيله فورًا</span>
-         </div>
-         <div class="segments">
-           <p class="seg" data-audio="audio-n_arbaa" data-start="0" data-end="37" id="seg-n_arbaa-0"><span class="plus">+</span> بي جين ميسي إم بارثينيكون: أووه ني ناكهي إم بنيفماتيكون: أو إشفيري إم باراذوكسون: كاطا ني إسمي إم إبروفيتيكون. (الميلاد البتولي والطلقات الروحانية عجب عجيب كالأخبار النبوية.)</p>
-<p class="seg" data-audio="audio-n_arbaa" data-start="37" data-end="65" id="seg-n_arbaa-1"><span class="plus">+</span> شيري بيت ليه إم إت بوليس إن ني إبروفيتيس: ثي إيطاف ميس بي خريستوس إن خيتس: بي ماه إسناف إن آدام. (السلام لبيت لحم مدينة الأنبياء التي وُلد فيها المسيح آدم الثاني.)</p>
-<p class="seg" data-audio="audio-n_arbaa" data-start="65" data-end="128" id="seg-n_arbaa-2"><span class="plus">+</span> شيري غابرييل بي نيشتي إن آرشي آنجيلوس: شيري في إيطاف هي شيننوفي إم ماريا تي بارثينوس. (السلام لغبريال رئيس الملائكة العظيم، السلام للذي بشّر مريم العذراء.)</p>
-         </div>
-    </section>
-<section class="hymn no-audio" id="n_saba_taraiq" data-has-audio="false">
-      <div class="hymn-header">
-        <span class="status-pill pill-text">📄 كلمات فقط</span>
-        <h2>لحن السبع طرائق</h2>
-      </div>
-      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
-        <div class="segments"><p class="seg text-only"><span class="plus">+</span> كيرياليسون.</p>
-<p class="seg text-only"><span class="plus">+</span> بي أو أويني إيه طا إفمي في إت إير أو أويني إيه رومي نيفين إثنيو إيه بي كوزموس. (أيها النور الحقيقي الذي يضيء لكل إنسان آتٍ إلى العالم.)</p>
-<p class="seg text-only"><span class="plus">+</span> آك إي إيه بي كوزموس هيتين تيك ميت ماي رومي آ تي إكتيسيس تيرس ثيليل خابيه ك جين إي. (أتيت إلى العالم بمحبتك للبشر وكل الخليقة تهللت بمجيئك.)</p>
-<p class="seg text-only"><span class="plus">+</span> آكسوتي إن آدام إيفول خين تي آبآتي أك إير إيفا إن ريمهيه خين ني ناكهي إنتيه إفمو. (خلصت آدم من الغواية وعتقت حواء من طلقات الموت.)</p>
-<p class="seg text-only"><span class="plus">+</span> آكتي نان إم بي بنفما إنتيه تي ميت شيري إن هوو إن إسمو إيروك نيم نيك آنجيلوس. (أعطيتنا روح البنوة نسبحك ونباركك مع ملائكتك.)</p></div>
-    </section>
-<section class="hymn no-audio" id="n_doxologies" data-has-audio="false">
-      <div class="hymn-header">
-        <span class="status-pill pill-text">📄 كلمات فقط</span>
-        <h2>الذكصولوجية الأولى لعيد الميلاد</h2>
-      </div>
-      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
-        <div class="segments"><p class="seg text-only"><span class="plus">+</span> توتيه رون أفموه إن راشي: أووه بين لاس خين أو ثيليل: جيه بين تشويس إيسوس بي خريستوس: آف ماسف خين بيت ليه إم. (حينئذ امتلأ فمنا فرحًا ولساننا تهليلًا لأن ربنا يسوع المسيح وُلد في بيت لحم.)</p>
-<p class="seg text-only"><span class="plus">+</span> شيري تي فاكي إم بين نوتي: إت بوليس إنتيه ني إتونخ: إفما إن شوبي إن ني ذيكيه أوس: إيه تيه ثاي تيه يروساليم. (السلام لمدينة إلهنا، مدينة الأحياء، مسكن الصديقين التي هي أورشليم.)</p>
-<p class="seg text-only"><span class="plus">+</span> شيري نيه أو بيت ليه إم: إت بوليس إن ني بروفيتيس: ني إيه طاف إر بروفيتيفين: إثفيه إبجين ميسي إن إممانوئيل. (السلام لكِ يا بيت لحم مدينة الأنبياء الذين تنبأوا عن ميلاد عمانوئيل.)</p>
-<p class="seg text-only"><span class="plus">+</span> آ بي أوأويني إنطا إفمي: آف شاي نان هون إم فوؤ: خين تي بارثينوس ماريام: تي شيه ليت إن كاثاروس. (النور الحقيقي أشرق لنا اليوم نحن أيضًا من العذراء مريم العروس النقية.)</p>
-<p class="seg text-only"><span class="plus">+</span> ماريا آس ميسي إم بين سوتير: بي ماي رومي إن آغاثوس: خين بيت ليه إم إنتيه تي يوذي آ: كاطا ني إسمي إنتيه ني بروفيتيس. (مريم ولدت مخلصنا محب البشر الصالح في بيت لحم اليهودية كأقوال الأنبياء.)</p>
-<p class="seg text-only"><span class="plus">+</span> إيسائياس بي بروفيتيس: أوش إيفول خين أو إسمي إن ثيه ليل: جيه إس إيه ميسي إن إممانوئيل: بين سوتير إن آغاثوس. (إشعياء النبي يصرخ بصوت التهليل قائلًا إنها تلد عمانوئيل مخلصنا الصالح.)</p>
-<p class="seg text-only"><span class="plus">+</span> إيس ني فيؤوي إف إيه أونوف: نيم إبكاهي ثيه ليل: جيه آس ميسي نان إن إممانوئيل: آنون خا ني خريستيانوس. (ها السماوات تفرح والأرض تتهلل لأنها ولدت لنا عمانوئيل نحن معشر المسيحيين.)</p>
-<p class="seg text-only"><span class="plus">+</span> الليلويا الليلويا الليلويا: إيسوس بي خريستوس إبشيري إم إفنوتي: آف ماسف خين بيت ليه إم. (هلليلويا يسوع المسيح ابن الله وُلد في بيت لحم.)</p></div>
-    </section>
-<section class="hymn has-audio" id="n_hiten" data-has-audio="true">
-      <div class="hymn-header">
-        <span class="status-pill pill-audio">🎧 بالصوت</span>
-        <h2>لحن هيتين ني الكبير + الهيتينيات لعيد الميلاد</h2>
-      </div>
-      <audio id="audio-n_hiten" controls preload="none" src="audio/12%20-%20Hiteniyat%20Eid%20el-Milad.mp3"></audio>
-         <div class="loop-bar">
-           <button type="button" class="loop-btn" data-audio="audio-n_hiten">🔁 عيد الجزء: <span class="loop-state">مقفول</span></button>
-           <span class="hint">دوس على أي سطر لتشغيله فورًا</span>
-         </div>
-         <div class="segments">
-           <p class="seg" data-audio="audio-n_hiten" data-start="0" data-end="36" id="seg-n_hiten-0"><span class="plus">+</span> هيتين ني إبريسفيا إنتيه تي ثيؤطوكوس إثؤواب ماريا: إبتشويس آري إهموت نان إم بي كو إيفول إنتيه نين نوفي. (بشفاعات والدة الإله القديسة مريم: يا رب أنعم لنا بمغفرة خطايانا.)</p>
-<p class="seg" data-audio="audio-n_hiten" data-start="36" data-end="77" id="seg-n_hiten-1"><span class="plus">+</span> هيتين ني إفشي إنتيه ني خيللوي إت إسمارؤوت: يوسف بي هامشيه نيم ثي إثؤواب سالومي: إبتشويس... (بصلوات الشيخين المباركين يوسف النجار والقديسة سالومي: يا رب...)</p>
-         </div>
-    </section>
-<section class="hymn has-audio" id="n_ebraxis" data-has-audio="true">
-      <div class="hymn-header">
-        <span class="status-pill pill-audio">🎧 بالصوت</span>
-        <h2>مرد الإبركسيس لعيد الميلاد</h2>
-      </div>
-      <audio id="audio-n_ebraxis" controls preload="none" src="audio/13%20-%20Marad%20Ebraxis%20Eid%20el-Milad.mp3"></audio>
-         <div class="loop-bar">
-           <button type="button" class="loop-btn" data-audio="audio-n_ebraxis">🔁 عيد الجزء: <span class="loop-state">مقفول</span></button>
-           <span class="hint">دوس على أي سطر لتشغيله فورًا</span>
-         </div>
-         <div class="segments">
-           <p class="seg" data-audio="audio-n_ebraxis" data-start="0" data-end="23" id="seg-n_ebraxis-0"><span class="plus">+</span> شيري بيت ليه إم إت بوليس إن ني إبروفيتيس: ثي إيطاف ميس بي خريستوس إن خيتس بي ماه إسناف إن آدام.</p>
-<p class="seg" data-audio="audio-n_ebraxis" data-start="23" data-end="42" id="seg-n_ebraxis-1"><span class="plus">+</span> شيري ني ماريا تي إتشرومبي إثنيسوس: ثي إيطاس ميسي نان إم إفنوتي بي لوغوس.</p>
-<p class="seg" data-audio="audio-n_ebraxis" data-start="42" data-end="73" id="seg-n_ebraxis-2"><span class="plus">+</span> إك إسمارؤوت... (جي آف ماسك: مبارك أنت بالحقيقة مع أبيك الصالح والروح القدس لأنك وُلدت وخلصتنا.)</p>
-         </div>
-    </section>
-<section class="hymn has-audio" id="n_ei_parthenos" data-has-audio="true">
-      <div class="hymn-header">
-        <span class="status-pill pill-audio">🎧 بالصوت</span>
-        <h2>لحن إي بارثينوس لعيد الميلاد (Ει παρθένος)</h2>
-      </div>
-      <audio id="audio-n_ei_parthenos" controls preload="none" src="audio/17%20-%20Lahn%20Ei%20Parthenos.mp3"></audio>
-         <div class="loop-bar">
-           <button type="button" class="loop-btn" data-audio="audio-n_ei_parthenos">🔁 عيد الجزء: <span class="loop-state">مقفول</span></button>
-           <span class="hint">دوس على أي سطر لتشغيله فورًا</span>
-         </div>
-         <div class="segments">
-           <p class="seg" data-audio="audio-n_ei_parthenos" data-start="0" data-end="35" id="seg-n_ei_parthenos-0"><span class="plus">+</span> إي بارثينوس سيميرون تون إي بيه روسيون تيكتي: كيه إي جي طو سبيليه أون طو أبروسيطو بروساجي (اليوم البتول تلد الفائق الجوهر، والأرض تُقرّب المغارة لمن لا يُدنى منه.)</p>
-<p class="seg" data-audio="audio-n_ei_parthenos" data-start="35" data-end="75" id="seg-n_ei_parthenos-1"><span class="plus">+</span> أنجيلي ميه طا بي ميه نون ذوكصولوغوسي: ماجي ذيه ميه طا أستيه روس أوذي بوروسي (الملائكة مع الرعاة يمجدون، والمجوس مع النجم يسيرون.)</p>
-<p class="seg" data-audio="audio-n_ei_parthenos" data-start="75" data-end="126" id="seg-n_ei_parthenos-2"><span class="plus">+</span> ذي إيماس غار إيه جين ني ثي بيه ذيون نيه أون: أو برو إيه أونون ثيه أوس (لأنه من أجلنا وُلد طفلٌ جديد، وهو إلهٌ قبل الدهور.)</p>
-         </div>
-    </section>
-<section class="hymn no-audio" id="n_ei_ge_nisis" data-has-audio="false">
-      <div class="hymn-header">
-        <span class="status-pill pill-text">📄 كلمات فقط</span>
-        <h2>لحن إي جيه نيسيس لعيد الميلاد</h2>
-      </div>
-      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
-        <div class="segments"><p class="seg text-only"><span class="plus">+</span> إي جيه نيسيس سو خريستيه أو ثيئوس إيمون: آنيه تيه إي ليه إيه طو كوزمو: طو فوس طوتيس غنوسيه أوس.</p>
-<p class="seg text-only"><span class="plus">+</span> إيه ن آفتي غار إيس تريس لاتريه فون تيه س: إيه بوأوس تيه روس إيذي ذاسكوندو: سيه بروس كيه نين طو إيليون تيس ذيكيه أوسينيس: كيه سيه جينو سكين آنا طولين كيريه ذوكصاصي.</p></div>
-    </section>
-<section class="hymn has-audio" id="n_pi_gin_misi" data-has-audio="true">
-      <div class="hymn-header">
-        <span class="status-pill pill-audio">🎧 بالصوت</span>
-        <h2>لحن بي جين ميسي لعيد الميلاد (Πιϫινⲙⲓⲥⲓ)</h2>
-      </div>
-      <audio id="audio-n_pi_gin_misi" controls preload="none" src="audio/18%20-%20Lahn%20Pi%20Gin%20Misi.mp3"></audio>
-         <div class="loop-bar">
-           <button type="button" class="loop-btn" data-audio="audio-n_pi_gin_misi">🔁 عيد الجزء: <span class="loop-state">مقفول</span></button>
-           <span class="hint">دوس على أي سطر لتشغيله فورًا</span>
-         </div>
-         <div class="segments">
-           <p class="seg" data-audio="audio-n_pi_gin_misi" data-start="0" data-end="27" id="seg-n_pi_gin_misi-0"><span class="plus">+</span> بي جين ميسي إم بارثينيكون أووه ني ناكهي إم بنيفماتيكون: (الميلاد البتولي، والطلقات الروحانية،)</p>
-<p class="seg" data-audio="audio-n_pi_gin_misi" data-start="27" data-end="54" id="seg-n_pi_gin_misi-1"><span class="plus">+</span> أو إشفيري إم باراذوكسون كاطا ني إسمي إم إبروفيتيكون. (عجبٌ عجيبٌ كالأخبار النبوية.)</p>
-         </div>
-    </section>
-<section class="hymn no-audio" id="n_ge_ne_thelion" data-has-audio="false">
-      <div class="hymn-header">
-        <span class="status-pill pill-text">📄 كلمات فقط</span>
-        <h2>لحن جيه نيه ثليون لعيد الميلاد</h2>
-      </div>
-      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
-        <div class="segments"><p class="seg text-only"><span class="plus">+</span> جيه نيه ثليون إيوآن... جيه نيه ثليون إيو... (يُقال بالهزات المعروفة في قداس عيد الميلاد المجيد قبل محير آبنشويس).</p></div>
-    </section>
-<section class="hymn has-audio" id="n_mehayer_full" data-has-audio="true">
-      <div class="hymn-header">
-        <span class="status-pill pill-audio">🎧 بالصوت</span>
-        <h2>محير آبنشويس لعيد الميلاد (النسخة الكاملة)</h2>
-      </div>
-      <audio id="audio-n_mehayer_full" controls preload="none" src="audio/19%20-%20Mehayer%20Apenshois%20Full.mp3"></audio>
-         <div class="loop-bar">
-           <button type="button" class="loop-btn" data-audio="audio-n_mehayer_full">🔁 عيد الجزء: <span class="loop-state">مقفول</span></button>
-           <span class="hint">دوس على أي سطر لتشغيله فورًا</span>
-         </div>
-         <div class="segments">
-           <p class="seg" data-audio="audio-n_mehayer_full" data-start="0" data-end="36" id="seg-n_mehayer_full-0"><span class="plus">+</span> آبنشويس إيسوس بي خريستوس في إيطاس ماسف إنجيه تي بارثينوس خين بيت ليه إم إنتيه تي يوذي آ كاطا ني إسمي إم إبروفيتيكون.</p>
-<p class="seg" data-audio="audio-n_mehayer_full" data-start="36" data-end="72" id="seg-n_mehayer_full-1"><span class="plus">+</span> ني شيروبيم نيم ني سيرافيم: ني أنجيلوس نيم ني آرشي أنجيلوس: ني ستراتيا نيم ني إكسوسيا: ني ثرونوس ني ميت تشويس ني جوم.</p>
-<p class="seg" data-audio="audio-n_mehayer_full" data-start="72" data-end="129.8" id="seg-n_mehayer_full-2"><span class="plus">+</span> إغؤوش إيفول إفجو إمموس: جيه أو أوأو إم إفنوتي خين ني إتشوسي: نيم أو هيريني هيجين بي كاهي نيم أو تي ماتي خين ني رومي.</p>
-         </div>
-    </section>
-<section class="hymn no-audio" id="n_agios" data-has-audio="false">
-      <div class="hymn-header">
-        <span class="status-pill pill-text">📄 كلمات فقط</span>
-        <h2>آجيوس الفرايحي (الصغير والكبير)</h2>
-      </div>
-      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
-        <div class="segments"><p class="seg text-only"><span class="plus">+</span> آجيوس أوثيئوس، آجيوس إسشيروس، آجيوس أثاناتوس، أو إكبارثينو جينيتيس، إيليسون إيماس. (قدوس الله، قدوس القوي، قدوس الحي الذي لا يموت، الذي وُلد من العذراء ارحمنا.)</p>
-<p class="seg text-only"><span class="plus">+</span> آجيوس أوثيئوس، آجيوس إسشيروس، آجيوس أثاناتوس، أو إكبارثينو جينيتيس، إيليسون إيماس.</p>
-<p class="seg text-only"><span class="plus">+</span> آجيوس أوثيئوس، آجيوس إسشيروس، آجيوس أثاناتوس، أو إكبارثينو جينيتيس، إيليسون إيماس.</p></div>
-    </section>
-<section class="hymn no-audio" id="n_singary" data-has-audio="false">
-      <div class="hymn-header">
-        <span class="status-pill pill-text">📄 كلمات فقط</span>
-        <h2>المزمور السنجاري لعيد الميلاد</h2>
-      </div>
-      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
-        <div class="segments"><p class="seg text-only"><span class="plus">+</span> الليلويا الليلويا الليلويا: إبتشويس أفجوس ني جيه إنثوك بيه باشيري: آنوك آي إجفوك إم فوؤ: أري إيه تين إن طوت إن طاتي ناك إنهان إثنوس إيه تيه كليرونوميا: أووه بيك أماهي شا أفريجف إم إبكاهي.</p>
-<p class="seg text-only"><span class="plus">+</span> (الرب قال لي أنت ابني، أنا اليوم ولدتك. اسألني فأعطيك الأمم ميراثك، وسلطانك إلى أقصاء الأرض.)</p></div>
-    </section>
-<section class="hymn has-audio" id="n_vol_evol" data-has-audio="true">
-      <div class="hymn-header">
-        <span class="status-pill pill-audio">🎧 بالصوت</span>
-        <h2>لحن حل واغفر واصفح (فول إيفول خو إيفول)</h2>
-      </div>
-      <audio id="audio-n_vol_evol" controls preload="none" src="audio/15%20-%20Vol%20Evol%20Kho%20Evol.mp3"></audio>
-         <div class="loop-bar">
-           <button type="button" class="loop-btn" data-audio="audio-n_vol_evol">🔁 عيد الجزء: <span class="loop-state">مقفول</span></button>
-           <span class="hint">دوس على أي سطر لتشغيله فورًا</span>
-         </div>
-         <div class="segments">
-           <p class="seg" data-audio="audio-n_vol_evol" data-start="0" data-end="35" id="seg-n_vol_evol-0"><span class="plus">+</span> فول إيفول خو إيفول أري سينخورين نان إفنوتي إن نين بارابتوما: (حل واغفر واصفح لنا يا الله عن زلاتنا)</p>
-<p class="seg" data-audio="audio-n_vol_evol" data-start="35" data-end="68" id="seg-n_vol_evol-1"><span class="plus">+</span> ني إيطان آيتو خين بين أؤوش نيم ني إيطان آيتو خين بين أؤوش آن: ني إيطان آيتو خين أو إيمي نيم ني إيطان آيتو خين أو ميت أت إيمي:</p>
-<p class="seg" data-audio="audio-n_vol_evol" data-start="68" data-end="99" id="seg-n_vol_evol-2"><span class="plus">+</span> ني إت هيب نيم ني إت أؤنه إيفول: إبتشويس إك إيه كاف نان إيفول. (التي فعلناها بمعرفة وبغير معرفة، الخفية والظاهرة، يا رب اغفرها لنا.)</p>
-         </div>
-    </section>
-<section class="hymn no-audio" id="n_aspasmos" data-has-audio="false">
-      <div class="hymn-header">
-        <span class="status-pill pill-text">📄 كلمات فقط</span>
-        <h2>الأسبازموسات الآدام والواطس لعيد الميلاد</h2>
-      </div>
-      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
-        <div class="segments"><p class="seg text-only"><span class="plus">+</span> (أسبسمس آدام أول): بي هييب إممي إنتيه إفنوتي إفيوت آري أوناي نيمان خين تيك ميت أورو: روف غار إم بيك يوت إتؤي إم ميثريه خاروك جيه إنثوك بيه باشيري آنوك آي إجفوك إم فوؤ. (أيها الحمل الحقيقي الذي لله الآب اصنع معنا رحمة في ملكوتك، لأن فم أبيك يشهد لك أنك أنت هو ابني وأنا اليوم ولدتك.)</p>
-<p class="seg text-only"><span class="plus">+</span> (أسبسمس آدام ثاني): جيه آف ميسي نان إن أو آلو: أفتي نان إن أو شيري: في إت إيه ريه تيف أرشي كي هيجين تيف ناهفي: إفنوتي في إت جور: إن إكسوسياس تيس: أووه بي آنجيلوس إنتيه بي نيشتي إن سوتشني. (إنه وُلد لنا ولد وأُعطينا ابنًا الذي رئاسته على منكبيه، الإله القوي المتسلط وملاك المشورة العظمى.)</p>
-<p class="seg text-only"><span class="plus">+</span> (أسبسمس آدام ثالث): شيري إتفيه إم في ري: إيه طاف شاي نان إيفول إنخيتس: إنجيه بي ري إنتيه تي ذيكيه أوسيني: إبتشويس إنتيه تي إكتيسيس تيرس. (السلام للسماء الجديدة التي أشرق لنا منها شمس البر، رب جميع البرية.)</p>
-<p class="seg text-only"><span class="plus">+</span> (أسبسمس واطس): آف إيني ناف إنهان ذورون: أونوب نيم أوليفانوس نيم أوشال إف إرهيمنوس نيم إبسيبي إف أوأوشت إمموف. الليلويا (٣): إيسوس بي خريستوس إبشيري إم إفنوتي: آس ماسف إنجيه تي بارثينوس خين بيت ليه إم إنتيه تي يوذي آ كاطا ني إسمي إم إبروفيتيكون. (قدموا له هدايا ذهبًا ولبانًا ومرًا مسبحين مع البقية ساجدين له. هلليلويا يسوع المسيح ابن الله ولدته العذراء في بيت لحم اليهودية كالأصوات النبوية.)</p></div>
-    </section>
-<section class="hymn no-audio" id="n_tawzia" data-has-audio="false">
-      <div class="hymn-header">
-        <span class="status-pill pill-text">📄 كلمات فقط</span>
-        <h2>التوزيع الفرايحي لعيد الميلاد + مديح التوزيع</h2>
-      </div>
-      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
-        <div class="segments"><p class="seg text-only"><span class="plus">+</span> ذوكصاصي كيريه ذوكصاصي الليلويا. إيسوس بي خريستوس إبشيري إم إفنوتي في إيطاف ماسف خين بيت ليه إم. (المرد: يسوع المسيح ابن الله وُلد في بيت لحم.)</p>
-<p class="seg text-only"><span class="plus">+</span> إسمو إفنوتي خين ني إثؤواب تيرو إنطاف الليلويا. (سبحوا الله في جميع قديسيه هلليلويا.)</p>
-<p class="seg text-only"><span class="plus">+</span> إسمو إيروف خين بي طاجرو إنتيه تيف جوم الليلويا... (وتُكمل أرباع المزمور ١٥٠ بالمرد).</p>
-<p class="seg text-only"><span class="plus">+</span> (مديح التوزيع): ١- أنا أفتح فاي بمجد الله * وأرتل للمسيح على الدوام * لأنه أكمل وعده وأوفاه * في إيطاف ماسف خين بيت ليه إم.</p>
-<p class="seg text-only"><span class="plus">+</span> ٢- تراءى الملاك بصوت التهليل * وبشّر رعاة الأغنام * إثفيه إبجين ميسي إن إممانوئيل * في إيطاف ماسف خين بيت ليه إم.</p>
-<p class="seg text-only"><span class="plus">+</span> ٣- جميع اللغات تصرخ بصياح * المجد لله في العلا وعلى الأرض السلام * وفي الناس بهجة وأفراح * في إيطاف ماسف خين بيت ليه إم.</p></div>
-    </section>
-<section class="hymn has-audio" id="n_khetam" data-has-audio="true">
-      <div class="hymn-header">
-        <span class="status-pill pill-audio">🎧 بالصوت</span>
-        <h2>قانون الختام لعيد الميلاد</h2>
-      </div>
-      <audio id="audio-n_khetam" controls preload="none" src="audio/14%20-%20Qanon%20el-Khetam%20Eid%20el-Milad.mp3"></audio>
-         <div class="loop-bar">
-           <button type="button" class="loop-btn" data-audio="audio-n_khetam">🔁 عيد الجزء: <span class="loop-state">مقفول</span></button>
-           <span class="hint">دوس على أي سطر لتشغيله فورًا</span>
-         </div>
-         <div class="segments">
-           <p class="seg" data-audio="audio-n_khetam" data-start="0" data-end="28" id="seg-n_khetam-0"><span class="plus">+</span> آمين هلليلويا ذوكساباتري كيه إيو كيه آجيو بنيفماتي... تين أوش إيفول إنجو إمموس:</p>
-<p class="seg" data-audio="audio-n_khetam" data-start="28" data-end="72" id="seg-n_khetam-1"><span class="plus">+</span> جيه أو بينشويس إيسوس بي خريستوس في إيطاف ماسف خين بيتليهم كاطا ني إسمي إم إبروفيتيكون، سوتي إممون أووه ناي نان.</p>
-<p class="seg" data-audio="audio-n_khetam" data-start="72" data-end="108" id="seg-n_khetam-2"><span class="plus">+</span> كيرياليسون... كيريه إفلوغيسون آمين، إس موي إيروي... سيميطانيا...</p>
-         </div>
-    </section>
-  </div>
-<div class="category-block" id="cat-kiahk">
-    <div class="category-banner">ألحان شهر كيهك (من الكتاب)</div>
-    <section class="hymn no-audio" id="k_arbaa" data-has-audio="false">
-      <div class="hymn-header">
-        <span class="status-pill pill-text">📄 كلمات فقط</span>
-        <h2>أرباع الناقوس لشهر كيهك</h2>
-      </div>
-      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
-        <div class="segments"><p class="seg text-only"><span class="plus">+</span> شيري غابرييل بي نيشتي إن آرشي آنجيلوس: شيري في إيه طاف هي شين نوفي: إم ماريا تي بارثينوس. (السلام لغبريال رئيس الملائكة العظيم، السلام للذي بشّر مريم العذراء.)</p>
-<p class="seg text-only"><span class="plus">+</span> شيري يوآنس بي نيشتي إم إبرودروموس: شيري بي أوويب إب سينجينيس: إن إممانوئيل. (السلام ليوحنا السابق العظيم، السلام للكاهن نسيب عمانوئيل.)</p>
-<p class="seg text-only"><span class="plus">+</span> آكي شين نوفي أون إنتي بارثينوس: جيه شيري ثي إثميه إن إهموت: إبتشويس نيه ميه تيه راميسي: إم إبسوتير إم بي كوزموس تيرف. (وبشرت أيضًا العذراء قائلًا: السلام لكِ يا ممتلئة نعمة، الرب معكِ، ستلدين مخلص العالم كله.)</p>
-<p class="seg text-only"><span class="plus">+</span> آري إبريسفيفين إيه إهري إيجون: أو بي آرشي آنجيلوس إثؤواب غابرييل بي فاي شين نوفي: إنتيف كانين نوفي نان إيفول. (اشفع فينا يا رئيس الملائكة الطاهر غبريال المبشّر ليغفر لنا خطايانا.)</p></div>
-    </section>
-<section class="hymn no-audio" id="k_dox1" data-has-audio="false">
-      <div class="hymn-header">
-        <span class="status-pill pill-text">📄 كلمات فقط</span>
-        <h2>الذكصولوجية الأولى لشهر كيهك</h2>
-      </div>
-      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
-        <div class="segments"><p class="seg text-only"><span class="plus">+</span> كيه غار آي شان صاجي إثفيتي: أو بي هارما إن شيروبيمي كون: بالاس ناخيسي آن إيه نيه: تين إير ماكاريزين إممو. (لأني إذا ما تكلمت من أجلكِ أيتها المركبة الشاروبيمية فإن لساني لا يتعب أبدًا في تطويبكِ.)</p>
-<p class="seg text-only"><span class="plus">+</span> جيه أونضوس غار تينا شيه ني: شا ني آفليو إنتيه إبئي إن دافيد: إن طاتشي إن أو إسمي إيفول هيطوطف: إثري صاجي إم بيه طايو. (لأني أمضي حقًا إلى ديار بيت داود لأحظى بصوت به أنطق بكرامتكِ.)</p>
-<p class="seg text-only"><span class="plus">+</span> جيه آ إفنوتي أوهي إيه راتف: خين ني ثوش إنتيه تي يوذي آ: آفتي إنتيف إسمي خين أو ثيه ليل: آ إتفيلي إن يودا شوبف إيه روس. (لأن الله وقف في حدود اليهودية وأعطى صوته بتهليل فقبله سبط يهوذا.)</p>
-<p class="seg text-only"><span class="plus">+</span> إتفيلي إن يودا تيه تي بارثينوس: ثي إيه طاس ميسي إم بين سوتير: أووه أون ميه نينصا إثريس ماسف: آس أوهي إس أوي إم بارثينوس. (العذراء هي سبط يهوذا التي ولدت مخلصنا وبعد ولادته أيضًا بقيت عذراء.)</p>
-<p class="seg text-only"><span class="plus">+</span> إيفول غار هيتين تي فوني إنتيه غابرييل بي آنجيلوس: تين تي نيه إم بي شيريه تيزموس: أو تي ثيؤطوكوس ماريا. (وبصوت الملاك غبريال نعطيكِ السلام يا والدة الإله مريم.)</p>
-<p class="seg text-only"><span class="plus">+</span> شيريه نيه إيفول هيتين إفنوتي: شيريه نيه إيفول هيتين غابرييل: شيريه نيه إيفول هيتوتين: جيه شيريه نيه تين تشيسي إممو. (السلام لكِ من قِبل الله، السلام لكِ من قِبل غبريال، السلام لكِ من قِبلنا، نعظمكِ قائلين السلام لكِ.)</p></div>
-    </section>
-<section class="hymn no-audio" id="k_engeel_ab" data-has-audio="false">
-      <div class="hymn-header">
-        <span class="status-pill pill-text">📄 كلمات فقط</span>
-        <h2>مردات إنجيل عشية وباكر الآحاد الأربعة لشهر كيهك</h2>
-      </div>
-      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
-        <div class="segments"><p class="seg text-only"><span class="plus">+</span> (عشية الأحد ١): تين تيهو إيه روك أو بي خريستوس: إم إفريتي إيه طاك كو إيفول: إنتي إسهيمي إن ريف إرنوفي: كونان إيفول أو بي ماي رومي. (نطلب إليك أيها المسيح مثلما غفرت للمرأة الخاطئة اغفر لنا يا محب البشر.)</p>
-<p class="seg text-only"><span class="plus">+</span> (عشية الأحد ٢): يببيه تي إسهيمي إم بورني: آس ريمي ناهراك آكا إن إس نوفي: إثفيه فاي تي طوبه إمموك: موي ني إبتشويس إن أو إرمو أووى. (هذه المرأة الزانية بكت عندك غفرت خطاياها، لأجل هذا أطلب إليك أعطني يا رب دموعًا.)</p>
-<p class="seg text-only"><span class="plus">+</span> (عشية الأحد ٣): شومي غار إنتيه سيمون: ثي إيه طا شوبي خين بي إخموم: آف نوهيم إمموس أووه صاطوتس: آس أوهي آس شيمشي خين تيس جوم. (لأن حماة سمعان التي صارت في الحمى وفي الحال وقفت خدمت بقوة.)</p>
-<p class="seg text-only"><span class="plus">+</span> (عشية الأحد ٤): زيه أوش إنجيه ني إشفيري: ني إيه طاف إيري إم موؤ: تي ناهتي إيه طاف ميت جوري: جيه إنثوف بيه إبؤرو إنتيه إب أوأو. (كثيرة المعجزات التي صنعها، أؤمن بجبروته أنه ملك المجد.)</p>
-<p class="seg text-only"><span class="plus">+</span> (باكر الأحد ١): شوبي إيه روك إن نين إفشي: إم إفريتي إيه طاك شوب إيه روك: إنتي تيه بي إسنوتي إنتيه تي شيرا: جيه آنوك بيه بيك فوك آنوك. (اقبل إليك صلواتنا كما قبلت إليك فلسي الأرملة لأني أنا عبدك.)</p>
-<p class="seg text-only"><span class="plus">+</span> (باكر الأحد ٢): آف آموني إن نيه إمنوتي: آريه تي إيه روتي إيه خون إيه روف: كيه غار إنثوف بيه بين نوتي: أووه إبسوتير إنتيه أوأون نيفين. (أمسك بثدييك، أرضعتيه، وهو أيضًا إلهنا ومخلص كل أحد.)</p>
-<p class="seg text-only"><span class="plus">+</span> (باكر الأحد ٣): إك إسمارؤوت إبتشويس نوهيم إممون: إيفول ها ني إهفيؤوي إن آرشيه أوس: كاطا إفريتي إيه طاك نوهيم: إن إت شيري إنتي إسهيمي إن كانانيه أوس. (مبارك الرب نجّنا من أعمالنا الشريرة مثلما نجيت ابنة المرأة الكنعانية.)</p>
-<p class="seg text-only"><span class="plus">+</span> (باكر الأحد ٤): ذولوس نيفين نيم جيه أوآ: إف إيه كاف إن ني شيري إنتيه ني رومي: في إثنا جيه أو آبنفما إن نو كوناف إيفول: إيس جين تينو نيم شا إيفول. (وتجديف سيتركوها أبناء البشر، الذي سيجدف سوف يغفر له الروح من الآن وإلى الأبد.)</p></div>
-    </section>
-  </div>
-<div class="category-block" id="cat-khoulagy">
-    <div class="category-banner">الخولاجي المقدس (باب الألحان والتناول)</div>
-    <section class="hymn no-audio" id="kh_baraka" data-has-audio="false">
-      <div class="hymn-header">
-        <span class="status-pill pill-text">📄 كلمات فقط</span>
-        <h2>لحن البركة (لحن الثالوث الأقدس)</h2>
-      </div>
-      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
-        <div class="segments"><p class="seg text-only"><span class="plus">+</span> تين أوأوشت إم إفيوت إنتي بي أوأويني نيم بيف شيري إم مونوجينيس نيم بي إبنيفما إمباراكليتون تي إترياس إن أومو أوسيوس. (نسجد لآب النور وابنه الوحيد والروح القدس المعزي الثالوث المساوي.)</p></div>
-    </section>
-<section class="hymn no-audio" id="kh_berlex" data-has-audio="false">
-      <div class="hymn-header">
-        <span class="status-pill pill-text">📄 كلمات فقط</span>
-        <h2>برلكس السلام لمريم (شيري ماريا تي أورو)</h2>
-      </div>
-      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
-        <div class="segments"><p class="seg text-only"><span class="plus">+</span> شيري ماريا تي أورو تي قوآن آلو لي آن آت إير خيللو ثي إيتي إم بي أوأوي إير أوأوي إيروس آف جيم بي إسماه إنتي إبؤنه إنخيتس. (السلام لمريم الملكة التي هي مثل الكرمة، التي لم تشخ ولم تظمأ ولم يفلحها أحد ما وُجد فيها عنقود الحياة.)</p>
-<p class="seg text-only"><span class="plus">+</span> إبشيري إم إفنوتي خين أو ميثمي إي آف تشي ساركس خين تي بارثينوس. أسميسي إمموف أفسوتي إممون. آف كانين نوفي نان إيفول. (ابن الله بالحقيقة ذو القدرة، أتى وتجسد من العذراء ولدته وخلصنا نحن الأسرى وغفر لنا خطايانا المرة.)</p>
-<p class="seg text-only"><span class="plus">+</span> آري إبريسفيفين إيه إهري إيجون. أو تين تشويس إن نيف تيرين تي ثيؤطوكوس. ماريا إثماف إن إيسوس بي إخرستوس. إنتيف كانين نوفي نان إيفول. (اشفعي فينا يا سيدتنا كلنا السيدة والدة الإله مريم أم يسوع المسيح ليغفر لنا خطايانا.)</p></div>
-    </section>
-<section class="hymn no-audio" id="kh_ayad" data-has-audio="false">
-      <div class="hymn-header">
-        <span class="status-pill pill-text">📄 كلمات فقط</span>
-        <h2>لحن الأعياد (إفلوجيمينوس أو إرخومينوس)</h2>
-      </div>
-      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
-        <div class="segments"><p class="seg text-only"><span class="plus">+</span> إفلوجيمينوس أو إرخومينوس إن أو نوماتي كيريو بالين إن أو نوماتي كيريو. (مبارك الآتي باسم الرب وأيضًا باسم الرب.)</p>
-<p class="seg text-only"><span class="plus">+</span> أوصانا تو إيو دافيد بالين تو إيو دافيد. أوصانا إن تيس إبسيس تيس بالين إن تيس إبسيس تيس. (أوصنا لابن داود، أوصنا في الأعالي.)</p>
-<p class="seg text-only"><span class="plus">+</span> أوصانا فاسيلي تو إسرائيل. تين إير إبسالمين إن جو إمموس جيه الليلويا (٣). بي أوأو فا بين نوتي بي. (أوصنا ملك إسرائيل، فلنرتل قائلين هلليلويا، المجد لإلهنا.)</p>
-<p class="seg text-only"><span class="plus">+</span> إفلوجيمينوس أو إرخومينوس خين إفران إم إبتشويس إنتي ني جوم. (مبارك الآتي باسم رب القوات.)</p></div>
-    </section>
-<section class="hymn no-audio" id="kh_ispatir" data-has-audio="false">
-      <div class="hymn-header">
-        <span class="status-pill pill-text">📄 كلمات فقط</span>
-        <h2>آمين إسباتير (بعد دورة الحمل)</h2>
-      </div>
-      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
-        <div class="segments"><p class="seg text-only"><span class="plus">+</span> آمين آمين آمين. إيس باتير آجيوس إيس إيوس آجيوس إن إبنيفما آجيون آمين. (آمين، واحد هو الآب القدوس، واحد هو الابن القدوس، واحد هو الروح القدس آمين.)</p>
-<p class="seg text-only"><span class="plus">+</span> إس شوب نيماك إنجي تي أرشي خين إب إيهوؤ إنتي تيك جوم... (معك الرياسة في يوم قوتك في بهاء القديسين من البطن قبل كوكب الصبح ولدتك.)</p>
-<p class="seg text-only"><span class="plus">+</span> آف أورك إنجي إبتشويس أووه إنتيف أو أوم إيهثيف جيه إنثوك بي إف أوويب شا إينيه كاطا إبتاكسيس إم ميلشيساديك. (أقسم الرب ولن يندم أنك أنت الكاهن إلى الأبد على طقس ملكي صادق.)</p></div>
-    </section>
-<section class="hymn no-audio" id="kh_epouro" data-has-audio="false">
-      <div class="hymn-header">
-        <span class="status-pill pill-text">📄 كلمات فقط</span>
-        <h2>يا ملك السلام — إبؤرو (الكامل)</h2>
-      </div>
-      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
-        <div class="segments"><p class="seg text-only"><span class="plus">+</span> إبؤرو إنتي تي هيريني موي نان إنتيك هيريني سيم ني نان إنتيك هيريني كانين نوفي نان إيفول. (يا ملك السلام أعطنا سلامك قرر لنا سلامك واغفر لنا خطايانا.)</p>
-<p class="seg text-only"><span class="plus">+</span> جور إيفول إن ني جاجي إنتي تي إكليسيا آري صوبت إيروس إننيسكيم شا إينيه. (فرق أعداء الكنيسة وحصنها فلا تتزعزع إلى الأبد.)</p>
-<p class="seg text-only"><span class="plus">+</span> إممانوئيل بين نوتي خين تين ميتي تينو خين إب أوأو إنتي بيف يوت نيم بي إبنيفما إثؤواب. (عمانوئيل إلهنا في وسطنا الآن بمجد أبيه والروح القدس.)</p>
-<p class="seg text-only"><span class="plus">+</span> إنتيف إزمو إيرون تيرين إنتيف طوفو إننين هيت إنتيف طالتشو إن ني شوني إنتي نين إبسيكي نيم نين سوما. (ليباركنا كلنا ويطهر قلوبنا ويشفي أمراض نفوسنا وأجسادنا.)</p></div>
-    </section>
-<section class="hymn no-audio" id="kh_marad_ebraxis" data-has-audio="false">
-      <div class="hymn-header">
-        <span class="status-pill pill-text">📄 كلمات فقط</span>
-        <h2>مردات الإبركسيس السنوي وفي الأعياد (من الخولاجي)</h2>
-      </div>
-      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
-        <div class="segments"><p class="seg text-only"><span class="plus">+</span> (السنوي): شيري ني ماريا تي إتشرومبي إثنيسوس ثي إيطاس ميسي نان إم إفنوتي بي لوغوس. (السلام لك يا مريم الحمامة الحسنة التي ولدت لنا الله الكلمة.)</p>
-<p class="seg text-only"><span class="plus">+</span> (النيروز): إزمو إبي إكلوم إنتي تي رومبي هيتين تيك ميت إخرستوس إبتشويس ني ياروؤ نيم ني مومي نيم ني سيتي نيم ني كاربوس. (بارك إكليل السنة بصلاحك يا رب الأنهار والعيون والزروع والثمار.)</p>
-<p class="seg text-only"><span class="plus">+</span> (عيد يوحنا والغطاس): شيري يوآنس بي نيشتي إم إبرودروموس شيري بي أوويب إب سينجينيس إن إممانوئيل. (السلام ليوحنا السابق العظيم السلام للكاهن نسيب عمانوئيل.)</p>
-<p class="seg text-only"><span class="plus">+</span> (أعياد الصليب): شيري بي إسطافروس في إيطاف إيش باشويس إيروف شا إنتيف سوتي إممون إيفول خين نين نوفي. (السلام للصليب الذي صلب عليه ربي حتى خلصنا من خطايانا.)</p>
-<p class="seg text-only"><span class="plus">+</span> (شهر كيهك والملاك غبريال): شيري غابرييل بي نيشتي إن آرشي آنجيلوس شيري في إيطاف هي شين نوفي إم ماريا تي بارثينوس. (السلام لغبريال رئيس الملائكة العظيم، السلام للذي بشر مريم العذراء.)</p>
-<p class="seg text-only"><span class="plus">+</span> (أحد الشعانين): أوصانا خين ني إتشوسي فاي بي إبؤرو إم بي إسرائيل إف إزمارؤوت إنجي في إثنيو خين إفران إم إبتشويس إنتي ني جوم. (أوصنا في الأعالي هذا هو ملك إسرائيل مبارك الآتي باسم رب القوات.)</p>
-<p class="seg text-only"><span class="plus">+</span> (عيد القيامة): شيري تيف آناستاسيس إيطاف تونف إيفول خين ني إثموؤوت شا إنتيف سوتي إممون إيفول خين نين نوفي. (السلام لقيامته لما قام من الأموات حتى خلصنا من خطايانا.)</p>
-<p class="seg text-only"><span class="plus">+</span> (عيد الصعود): شيري تيف آناليم إبسيس آف شيناف إيه إبشوي إيه ني فيؤوي آف أوأورب نان إم بي باراكليتون بي إبنيفما إنتي تي ميثمي. (السلام لصعوده صعد إلى السماوات وأرسل لنا المعزي روح الحق.)</p></div>
-    </section>
-<section class="hymn no-audio" id="kh_kiahk_aspasmos" data-has-audio="false">
-      <div class="hymn-header">
-        <span class="status-pill pill-text">📄 كلمات فقط</span>
-        <h2>أسبسمس آدام وواطس لشهر كيهك (من الخولاجي)</h2>
-      </div>
-      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
-        <div class="segments"><p class="seg text-only"><span class="plus">+</span> (أسبسمس آدام): زخارياس بي أوويب إبشيري إم فاراشياس إفكي خين بي إرفي إفتالي أو إستوي نوفي إيه إبشوي إيطاف ناف إيه بي أوأويني إتكي خين بيف هو أفثير هوتي أووه آف هي خاراتو إن نيف تشالافج. هيتين ني إبريسفيا...</p>
-<p class="seg text-only"><span class="plus">+</span> (زكريا الكاهن ابن براخيا بينما هو في الهيكل يرفع البخور لما رأى النور الكائن في وجهه خاف وسقط تحت رجليه. بشفاعات...)</p>
-<p class="seg text-only"><span class="plus">+</span> (أسبسمس واطس): غافريئيل أنجيلوس آف هي شين نوفي إنتي بارثينوس جيه شيري ثي إثميه إن إهموت أووه إبتشويس شوب نيميه. تيرا إرفوكي أووه إنتي ميسي إن أو شيري إف إيه موتي إيه بيف ران جيه إيسوس. الليلويا (٣) بي ميسي إيفول خين إفيوت خاجوؤ إن ني أوؤن تيرو سوتي إممون أووه ناي نان.</p></div>
-    </section>
-<section class="hymn no-audio" id="kh_taranim" data-has-audio="false">
-      <div class="hymn-header">
-        <span class="status-pill pill-text">📄 كلمات فقط</span>
-        <h2>ترانيم التناول والقيامة (من آخر الخولاجي)</h2>
-      </div>
-      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
-        <div class="segments"><p class="seg text-only"><span class="plus">+</span> (قرار ترنيمة التناول ١): أوصنا يا ابن داود يا من أتحفنا بالجود * وأعطانا خبز الخلود أوصنا في الأعالي.</p>
-<p class="seg text-only"><span class="plus">+</span> ١- هذا هو سر الأسرار، هذا هو فخر الأبرار * هذا هو فرح الأطهار، هذا هو السر العالي.</p>
-<p class="seg text-only"><span class="plus">+</span> ٢- هذا هو خبز السماء، هذا هو قوت الحكماء * هذا هو حياة الفهماء، من يناله لا يبالي.</p>
-<p class="seg text-only"><span class="plus">+</span> (ترنيمة التناول ٢): إن فادينا دعانا كلنا نحيا به * معطيًا عهدًا جديدًا ضمن سر حبه.</p>
-<p class="seg text-only"><span class="plus">+</span> أخذ الخبز وباركه ثم شكرا * جسدي هذا كلوه قال ذا وكسرا.</p>
-<p class="seg text-only"><span class="plus">+</span> (ترنيمة القيامة): يا ربنا مولى السلام ثبّته فينا على الدوام. ١- يا بيعة مطهرة وبالمزايا مزهرة * الرسولية الظافرة المستقيمة النظام. ٢- يا بيعة قد أسست من المسيح شيدت * بدمه قد أصبغت قومي افرحي بالذي قام.</p></div>
-    </section>
-  </div>
-  </main>
 </div>
 
+<div class="view-panel active" id="hymnsView">
+  <div class="layout">
+    <aside class="sidebar" id="hymnsSidebar">
+      <div class="brand">
+        <h1>ألحان كيهك وعيد الميلاد</h1>
+        <div class="stats" id="hymnsStats"></div>
+      </div>
+      <input type="text" class="search-box" id="hymnsSearch" placeholder="ابحث عن لحن...">
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">الكل</button>
+        <button class="filter-btn" data-filter="audio">🎧 بالصوت</button>
+        <button class="filter-btn" data-filter="no-audio">📄 كلمات فقط</button>
+      </div>
+      <div id="hymnsNav"></div>
+    </aside>
+    <main class="main" id="hymnsMain"></main>
+  </div>
+</div>
+
+<div class="view-panel" id="khoulagyView">
+  <div class="layout">
+    <aside class="sidebar" id="khoulagySidebar">
+      <div class="brand">
+        <h1>الخولاجي المقدس</h1>
+        <div class="stats">٧ أبواب كاملة (عشية وباكر • ٣ قداسات • ٢٧ قسمة • الألحان • التناول)</div>
+      </div>
+      <input type="text" class="search-box" id="khoulagySearch" placeholder="ابحث في الخولاجي...">
+      <div id="khoulagyNav"></div>
+    </aside>
+    <main class="main" id="khoulagyMain"></main>
+  </div>
+</div>
+
+<script src="data/hymns_data.js"></script>
+<script src="data/khoulagy_data.js"></script>
 <script>
 (function() {
-  const sidebar = document.getElementById('sidebar');
-  const mobileBtn = document.getElementById('mobileMenuBtn');
-  if (mobileBtn) {
-    mobileBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
+  function fmt(t) {
+    return (t || '').replace(/\+/g, '<span class="plus">+</span>');
   }
 
+  // Top-level tabs
+  const tabs = document.querySelectorAll('.main-tab');
+  const panels = document.querySelectorAll('.view-panel');
+  let activeView = 'hymnsView';
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      activeView = tab.dataset.view;
+      document.getElementById(activeView).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+    const sb = activeView === 'hymnsView'
+      ? document.getElementById('hymnsSidebar')
+      : document.getElementById('khoulagySidebar');
+    sb.classList.toggle('open');
+  });
+
+  // Render Hymns Section
+  const hymnsCats = window.HYMNS_CATEGORIES || [];
+  let totalAudio = 0, totalAll = 0;
+  hymnsCats.forEach(c => {
+    totalAll += c.hymns.length;
+    totalAudio += c.hymns.filter(h => h.file).length;
+  });
+  document.getElementById('hymnsStats').textContent = `🎧 ${totalAudio} بالصوت • 📄 ${totalAll - totalAudio} كلمات فقط`;
+
+  document.getElementById('hymnsNav').innerHTML = hymnsCats.map(cat => `
+    <div class="nav-group">
+      <div class="nav-group-title">${cat.title}</div>
+      ${cat.hymns.map(h => `
+        <button class="nav-item ${h.file ? 'has-audio' : 'no-audio'}" data-target="${h.id}" data-has-audio="${Boolean(h.file)}">
+          <span>${h.file ? '🎧' : '📄'}</span>
+          <span>${h.title}</span>
+        </button>
+      `).join('')}
+    </div>
+  `).join('');
+
+  document.getElementById('hymnsMain').innerHTML = hymnsCats.map(cat => `
+    <div class="category-block" id="cat-${cat.id}">
+      <div class="category-banner">${cat.title}</div>
+      ${cat.hymns.map(h => {
+        const hasAudio = Boolean(h.file);
+        const body = hasAudio
+          ? `<audio id="audio-${h.id}" controls preload="none" src="${encodeURI(h.file)}"></audio>
+             <div class="loop-bar">
+               <button type="button" class="loop-btn" data-audio="audio-${h.id}">🔁 عيد الجزء: <span class="loop-state">مقفول</span></button>
+               <span class="hint">دوس على أي سطر لتشغيله فورًا</span>
+             </div>
+             <div class="segments">
+               ${h.segments.map((s, i) => `<p class="seg" data-audio="audio-${h.id}" data-start="${s.start}" data-end="${s.end}" id="seg-${h.id}-${i}">${fmt(s.text)}</p>`).join('')}
+             </div>`
+          : `<div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
+             <div class="segments">
+               ${(h.lines || []).map(l => `<p class="seg text-only">${fmt(l)}</p>`).join('')}
+             </div>`;
+        return `<section class="hymn ${hasAudio ? 'has-audio' : 'no-audio'}" id="${h.id}" data-has-audio="${hasAudio}">
+          <div class="hymn-header">
+            <span class="status-pill ${hasAudio ? 'pill-audio' : 'pill-text'}">${hasAudio ? '🎧 بالصوت' : '📄 كلمات فقط'}</span>
+            <h2>${h.title}</h2>
+          </div>
+          ${body}
+        </section>`;
+      }).join('')}
+    </div>
+  `).join('');
+
+  // Hymns filter & search
   let currentFilter = 'all';
-  const searchBox = document.getElementById('searchBox');
-  const filterBtns = document.querySelectorAll('.filter-btn');
+  const hymnsSearch = document.getElementById('hymnsSearch');
+  const filterBtns = document.querySelectorAll('#hymnsSidebar .filter-btn');
 
-  function applyFilter() {
-    const q = (searchBox.value || '').trim();
-    document.querySelectorAll('.nav-item').forEach(btn => {
+  function applyHymnsFilter() {
+    const q = (hymnsSearch.value || '').trim();
+    document.querySelectorAll('#hymnsNav .nav-item').forEach(btn => {
       const hasAudio = btn.dataset.hasAudio === 'true';
-      const matchFilter = currentFilter === 'all' || (currentFilter === 'audio' && hasAudio) || (currentFilter === 'no-audio' && !hasAudio);
-      const matchSearch = !q || btn.textContent.includes(q);
-      btn.style.display = (matchFilter && matchSearch) ? 'flex' : 'none';
+      const mf = currentFilter === 'all' || (currentFilter === 'audio' && hasAudio) || (currentFilter === 'no-audio' && !hasAudio);
+      const ms = !q || btn.textContent.includes(q);
+      btn.style.display = (mf && ms) ? 'flex' : 'none';
     });
-    document.querySelectorAll('section.hymn').forEach(sec => {
+    document.querySelectorAll('#hymnsMain section.hymn').forEach(sec => {
       const hasAudio = sec.dataset.hasAudio === 'true';
-      const matchFilter = currentFilter === 'all' || (currentFilter === 'audio' && hasAudio) || (currentFilter === 'no-audio' && !hasAudio);
-      const matchSearch = !q || sec.textContent.includes(q);
-      sec.style.display = (matchFilter && matchSearch) ? 'block' : 'none';
+      const mf = currentFilter === 'all' || (currentFilter === 'audio' && hasAudio) || (currentFilter === 'no-audio' && !hasAudio);
+      const ms = !q || sec.textContent.includes(q);
+      sec.style.display = (mf && ms) ? 'block' : 'none';
     });
   }
-
   filterBtns.forEach(b => {
     b.addEventListener('click', () => {
       filterBtns.forEach(x => x.classList.remove('active'));
       b.classList.add('active');
       currentFilter = b.dataset.filter;
-      applyFilter();
+      applyHymnsFilter();
     });
   });
-  searchBox.addEventListener('input', applyFilter);
+  hymnsSearch.addEventListener('input', applyHymnsFilter);
 
-  document.querySelectorAll('.nav-item').forEach(btn => {
+  document.querySelectorAll('#hymnsNav .nav-item').forEach(btn => {
     btn.addEventListener('click', () => {
       const target = document.getElementById(btn.dataset.target);
       if (target) {
         if (target.style.display === 'none') {
           currentFilter = 'all';
           filterBtns.forEach(x => x.classList.toggle('active', x.dataset.filter === 'all'));
-          searchBox.value = '';
-          applyFilter();
+          hymnsSearch.value = '';
+          applyHymnsFilter();
         }
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        if (window.innerWidth <= 860) sidebar.classList.remove('open');
+        if (window.innerWidth <= 860) document.getElementById('hymnsSidebar').classList.remove('open');
       }
     });
   });
 
+  // Audio playback & loop
   const activeLoops = {};
   const audios = document.querySelectorAll('audio');
-
   audios.forEach(audio => {
     audio.addEventListener('play', () => {
       audios.forEach(other => { if (other !== audio && !other.paused) other.pause(); });
     });
-
     audio.addEventListener('timeupdate', () => {
       const t = audio.currentTime;
       const loopInfo = activeLoops[audio.id];
-      if (loopInfo && loopInfo.enabled && loopInfo.end > loopInfo.start) {
-        if (t >= loopInfo.end) {
-          audio.currentTime = loopInfo.start;
-          return;
-        }
+      if (loopInfo && loopInfo.enabled && loopInfo.end > loopInfo.start && t >= loopInfo.end) {
+        audio.currentTime = loopInfo.start;
+        return;
       }
-      const segs = document.querySelectorAll('.seg[data-audio="' + audio.id + '"]');
-      segs.forEach(s => {
-        const st = parseFloat(s.dataset.start);
-        const en = parseFloat(s.dataset.end);
+      document.querySelectorAll('.seg[data-audio="' + audio.id + '"]').forEach(s => {
+        const st = parseFloat(s.dataset.start), en = parseFloat(s.dataset.end);
         s.classList.toggle('active', t >= st && t < en);
       });
     });
   });
-
   document.querySelectorAll('.loop-btn').forEach(btn => {
     const audioId = btn.dataset.audio;
     activeLoops[audioId] = { enabled: false, start: 0, end: 0 };
@@ -1059,13 +532,11 @@
       }
     });
   });
-
   document.querySelectorAll('.seg:not(.text-only)').forEach(seg => {
     seg.addEventListener('click', () => {
       const audioId = seg.dataset.audio;
       const audio = document.getElementById(audioId);
-      const start = parseFloat(seg.dataset.start);
-      const end = parseFloat(seg.dataset.end);
+      const start = parseFloat(seg.dataset.start), end = parseFloat(seg.dataset.end);
       if (!audio) return;
       if (activeLoops[audioId]) {
         activeLoops[audioId].start = start;
@@ -1073,6 +544,68 @@
       }
       audio.currentTime = start;
       audio.play().catch(() => {});
+    });
+  });
+
+  // Render Khoulagy Section
+  const khSecs = window.KHOULAGY_SECTIONS || [];
+  document.getElementById('khoulagyNav').innerHTML = khSecs.map(sec => `
+    <div class="nav-group">
+      <div class="nav-group-title">${sec.title}</div>
+      ${sec.items.map(it => `
+        <button class="nav-item" data-target="${it.id}">
+          <span>📖</span>
+          <span>${it.title}</span>
+        </button>
+      `).join('')}
+    </div>
+  `).join('');
+
+  document.getElementById('khoulagyMain').innerHTML = khSecs.map(sec => `
+    <div class="category-block" id="${sec.id}">
+      <div class="category-banner">${sec.title}</div>
+      ${sec.items.map(it => `
+        <section class="hymn" id="${it.id}">
+          <div class="hymn-header">
+            <span class="status-pill pill-text">الخولاجي المقدس</span>
+            <h2>${it.title}</h2>
+          </div>
+          ${it.blocks.map(b => `
+            <div class="kh-block">
+              ${b.role ? `<div class="kh-role">${b.role}</div>` : ''}
+              <div class="kh-cols ${b.cop ? '' : 'single'}">
+                <div class="kh-ar">${b.ar || ''}</div>
+                ${b.cop ? `<div class="kh-cop">${b.cop}</div>` : ''}
+              </div>
+            </div>
+          `).join('')}
+        </section>
+      `).join('')}
+    </div>
+  `).join('');
+
+  const khSearch = document.getElementById('khoulagySearch');
+  khSearch.addEventListener('input', () => {
+    const q = (khSearch.value || '').trim();
+    document.querySelectorAll('#khoulagyNav .nav-item').forEach(btn => {
+      btn.style.display = (!q || btn.textContent.includes(q)) ? 'flex' : 'none';
+    });
+    document.querySelectorAll('#khoulagyMain section.hymn').forEach(sec => {
+      sec.style.display = (!q || sec.textContent.includes(q)) ? 'block' : 'none';
+    });
+  });
+
+  document.querySelectorAll('#khoulagyNav .nav-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (target) {
+        if (target.style.display === 'none') {
+          khSearch.value = '';
+          khSearch.dispatchEvent(new Event('input'));
+        }
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (window.innerWidth <= 860) document.getElementById('khoulagySidebar').classList.remove('open');
+      }
     });
   });
 })();
