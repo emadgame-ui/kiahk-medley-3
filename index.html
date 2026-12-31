@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
+    --text-scale: 1;
     --red: #b91c1c;
     --red-dark: #991b1b;
     --red-light: #fef2f2;
@@ -346,10 +347,11 @@
     border-radius: 6px;
     flex-shrink: 0;
   }
-  .hazzat-text {
+  .hazzat-text,
+  .hazzat-text .seg {
     font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
     font-weight: 800;
-    font-size: 22px;
+    font-size: calc(22px * var(--text-scale));
     line-height: 2.2;
     direction: rtl;
   }
@@ -412,7 +414,7 @@
     text-align: center;
   }
   .seg {
-    font-size: 21px;
+    font-size: calc(21px * var(--text-scale));
     margin: 8px 0;
     padding: 6px 10px;
     border-radius: 8px;
@@ -452,7 +454,7 @@
   }
   .kh-cols.single { grid-template-columns: 1fr; }
   .kh-ar, .kh-cop {
-    font-size: 20px;
+    font-size: calc(20px * var(--text-scale));
     white-space: pre-line;
   }
   .kh-cop {
@@ -462,9 +464,53 @@
   }
   .view-panel { display: none; }
   .view-panel.active { display: block; }
+  .mobile-dots-btn {
+    display: none;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--red);
+    border-radius: 10px;
+    padding: 4px 12px;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.1;
+    cursor: pointer;
+  }
+  .mobile-current-label {
+    display: none;
+    font-family: "Cairo", Tahoma, sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--red);
+    text-align: center;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mobile-drawer {
+    display: none;
+    position: fixed;
+    top: 58px;
+    left: 12px;
+    right: 12px;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    z-index: 90;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.28);
+    flex-direction: column;
+    gap: 8px;
+  }
+  .mobile-drawer.open { display: flex; }
+  .mobile-drawer .main-tab { width: 100%; text-align: right; font-size: 15px; padding: 9px 12px; }
   @media (max-width: 860px) {
     .layout { grid-template-columns: 1fr; }
-    .mobile-menu-btn { display: inline-block; }
+    .top-bar-inner { padding: 6px 10px; flex-wrap: nowrap; }
+    .top-logo { height: 34px; }
+    .main-tabs, #settingsBtn, #mobileMenuBtn { display: none !important; }
+    .mobile-dots-btn, .mobile-current-label { display: inline-flex; align-items: center; justify-content: center; }
     .sidebar {
       position: static;
       height: auto;
@@ -474,8 +520,13 @@
       display: none;
     }
     .sidebar.open { display: block; }
-    .main { padding: 14px 12px 50px; border-right: none; }
-    .seg { font-size: 19px; }
+    .main { padding: 10px 8px 46px; border-right: none; }
+    .hymn { padding: 12px 10px; margin-bottom: 14px; }
+    .card-logo { height: 28px; }
+    .hymn-header h2 { font-size: 20px; }
+    .seg { font-size: calc(18px * var(--text-scale)); padding: 5px 7px; }
+    .hazzat-text, .hazzat-text .seg { font-size: calc(18px * var(--text-scale)); }
+    .kh-ar, .kh-cop { font-size: calc(18px * var(--text-scale)); }
     .kh-cols { grid-template-columns: 1fr; }
     .kh-cop { border-right: none; padding-right: 0; border-top: 1px dashed #fecaca; padding-top: 6px; }
   }
@@ -491,12 +542,23 @@
       <button class="main-tab" data-view="khoulagyView">📖 الخولاجي المقدس (الكتاب كامل)</button>
       <button class="main-tab" data-view="creedView">✝️ قانون الإيمان</button>
     </div>
+    <div class="mobile-current-label" id="mobileCurrentLabel">🎵 الألحان والتسبحة</div>
     <div style="display:flex;align-items:center;gap:8px;">
       <button class="main-tab" id="settingsBtn" type="button" style="padding:7px 12px;">⚙️ الإعدادات</button>
       <button class="mobile-menu-btn" id="mobileMenuBtn">☰ القائمة</button>
+      <button class="mobile-dots-btn" id="mobileDotsBtn" type="button" aria-label="القائمة">⋮</button>
       <img src="images/logo-choir.jpg" alt="شعار خورس إسمو إبشويس للأقباط الكاثوليك بالكويت" class="top-logo" />
     </div>
   </div>
+</div>
+
+<div class="mobile-drawer" id="mobileDrawer">
+  <button class="main-tab active" data-view="hymnsView">🎵 الألحان والتسبحة (بالصوت والكلمات)</button>
+  <button class="main-tab" data-view="hazzatView">🎶 الألحان بالهزات</button>
+  <button class="main-tab" data-view="khoulagyView">📖 الخولاجي المقدس (الكتاب كامل)</button>
+  <button class="main-tab" data-view="creedView">✝️ قانون الإيمان</button>
+  <button class="main-tab" id="drawerListBtn" type="button">☰ قائمة الألحان / الأبواب</button>
+  <button class="main-tab" id="drawerSettingsBtn" type="button">⚙️ الإعدادات (الوضع الليلي والخط)</button>
 </div>
 
 <div class="view-panel active" id="hymnsView">
@@ -592,9 +654,9 @@
         <img src="images/logo-choir.jpg" alt="شعار الخورس" class="card-logo" />
       </div>
       <div class="segments">
-        <p class="seg text-only" style="font-size: 24px; line-height: 2;">بالحقيقة نؤمن، بإلهٍ واحد، الله الآب، ضابط الكل، خالق السماء والأرض، ما يُرى وما لا يُرى، نؤمن بربٍّ واحد يسوع المسيح، ابن الله الوحيد، المولود من الآب قبل كل الدهور، نور من نور، إله حق من إله حق، مولود غير مخلوق، مساوٍ للآب في الجوهر، الذي به كان كل شيء، هذا الذي من أجلنا نحن البشر، ومن أجل خلاصنا، نزل من السماء، وتجسّد من الروح القدس ومن مريم العذراء، تأنس وصُلِبَ عنّا على عهد بيلاطس البنطي، تألّم ومات، وقُبِر وقام، من بين الأموات، في اليوم الثالث كما في الكتب، وصعد إلى السموات، وجلس عن يمين الآب، وأيضًا يأتي في مجده، ليدين الأحياء والأموات، الذي ليس لمُلكه انقضاء، نعم نؤمن بالروح القدس، الرب المحيي، المنبثق من الآب والابن، نسجد له ونمجده، مع الآب والابن، الناطق في الأنبياء، وبكنيسة واحدة، مقدسة جامعة رسولية، ونعترف بمعمودية واحدة لمغفرة الخطايا،</p>
-        <p class="seg text-only" style="font-size: 23px; color: var(--red); font-weight: 700; margin-top: 16px;">ثم يرتّل الشعب:</p>
-        <p class="seg text-only" style="font-size: 24px;">وننتظر قيامة الأموات وحياة الدهر الآتي آمين.</p>
+        <p class="seg text-only" style="line-height: 2;">بالحقيقة نؤمن، بإلهٍ واحد، الله الآب، ضابط الكل، خالق السماء والأرض، ما يُرى وما لا يُرى، نؤمن بربٍّ واحد يسوع المسيح، ابن الله الوحيد، المولود من الآب قبل كل الدهور، نور من نور، إله حق من إله حق، مولود غير مخلوق، مساوٍ للآب في الجوهر، الذي به كان كل شيء، هذا الذي من أجلنا نحن البشر، ومن أجل خلاصنا، نزل من السماء، وتجسّد من الروح القدس ومن مريم العذراء، تأنس وصُلِبَ عنّا على عهد بيلاطس البنطي، تألّم ومات، وقُبِر وقام، من بين الأموات، في اليوم الثالث كما في الكتب، وصعد إلى السموات، وجلس عن يمين الآب، وأيضًا يأتي في مجده، ليدين الأحياء والأموات، الذي ليس لمُلكه انقضاء، نعم نؤمن بالروح القدس، الرب المحيي، المنبثق من الآب والابن، نسجد له ونمجده، مع الآب والابن، الناطق في الأنبياء، وبكنيسة واحدة، مقدسة جامعة رسولية، ونعترف بمعمودية واحدة لمغفرة الخطايا،</p>
+        <p class="seg text-only" style="color: var(--red); font-weight: 700; margin-top: 16px;">ثم يرتّل الشعب:</p>
+        <p class="seg text-only">وننتظر قيامة الأموات وحياة الدهر الآتي آمين.</p>
       </div>
     </section>
   </div>
@@ -629,20 +691,25 @@
     return (t || '').replace(/\+/g, '<span class="plus">+</span>');
   }
 
-  // Top-level tabs
-  const tabs = document.querySelectorAll('.main-tab');
+  // Top-level tabs (desktop + mobile 3-dots drawer)
+  const tabs = document.querySelectorAll('.main-tab[data-view]');
   const panels = document.querySelectorAll('.view-panel');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  const mobileLabel = document.getElementById('mobileCurrentLabel');
   let activeView = 'hymnsView';
 
+  function switchView(viewId, labelText) {
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.view === viewId));
+    panels.forEach(p => p.classList.remove('active'));
+    activeView = viewId;
+    document.getElementById(viewId).classList.add('active');
+    if (mobileLabel && labelText) mobileLabel.textContent = labelText.replace(/\s*\(.*\)/, '');
+    if (mobileDrawer) mobileDrawer.classList.remove('open');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
-      panels.forEach(p => p.classList.remove('active'));
-      tab.classList.add('active');
-      activeView = tab.dataset.view;
-      document.getElementById(activeView).classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    tab.addEventListener('click', () => switchView(tab.dataset.view, tab.textContent));
   });
 
   document.getElementById('mobileMenuBtn').addEventListener('click', () => {
@@ -650,6 +717,25 @@
       ? document.getElementById('hymnsSidebar')
       : document.getElementById('khoulagySidebar');
     sb.classList.toggle('open');
+  });
+
+  document.getElementById('mobileDotsBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    mobileDrawer.classList.toggle('open');
+  });
+  document.addEventListener('click', (e) => {
+    if (mobileDrawer.classList.contains('open') && !mobileDrawer.contains(e.target) && e.target.id !== 'mobileDotsBtn') {
+      mobileDrawer.classList.remove('open');
+    }
+  });
+  document.getElementById('drawerListBtn').addEventListener('click', () => {
+    mobileDrawer.classList.remove('open');
+    if (activeView === 'hymnsView') document.getElementById('hymnsSidebar').classList.toggle('open');
+    else if (activeView === 'khoulagyView') document.getElementById('khoulagySidebar').classList.toggle('open');
+  });
+  document.getElementById('drawerSettingsBtn').addEventListener('click', () => {
+    mobileDrawer.classList.remove('open');
+    document.getElementById('settingsModal').classList.add('open');
   });
 
   // Render Hymns Section
@@ -881,10 +967,8 @@
   }
   function applyScale(scale) {
     const s = parseFloat(scale) || 1;
-    document.querySelectorAll('.seg, .kh-ar, .kh-cop').forEach(el => {
-      el.style.fontSize = Math.round(21 * s) + 'px';
-    });
-    sizeBtns.forEach(b => b.classList.toggle('on', parseFloat(b.dataset.scale) === s));
+    document.documentElement.style.setProperty('--text-scale', String(s));
+    sizeBtns.forEach(b => b.classList.toggle('on', Math.abs(parseFloat(b.dataset.scale) - s) < 0.01));
     try { localStorage.setItem('kiahk_scale', String(s)); } catch {}
   }
 
