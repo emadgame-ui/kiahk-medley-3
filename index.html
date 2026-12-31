@@ -234,13 +234,18 @@
     border-radius: 6px;
     flex-shrink: 0;
   }
-  .hazzat-img {
-    width: 100%;
-    height: auto;
-    border: 1.5px solid #e5e7eb;
-    border-radius: 10px;
-    margin-top: 10px;
-    display: block;
+  .hazzat-text {
+    font-family: "Amiri", "Traditional Arabic", serif;
+    font-size: 24px;
+    line-height: 2.2;
+    direction: rtl;
+  }
+  .hz {
+    color: var(--red);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 1px;
+    margin: 0 3px;
   }
   .status-pill {
     font-family: "Segoe UI", Tahoma, sans-serif;
@@ -417,20 +422,7 @@
   <div style="max-width: 960px; margin: 20px auto; padding: 0 14px 50px;">
     <div class="category-banner">🎶 الألحان بالهزات</div>
 
-    <section class="hymn">
-      <div class="hymn-header">
-        <img src="images/logo-church.jpg" alt="شعار الكنيسة" class="card-logo" />
-        <div class="hymn-header-center">
-          <span class="status-pill pill-audio">🎧 بالصوت + الهزات</span>
-          <h2>أسبزمس آدام - ألحان عيد الميلاد (بالهزات)</h2>
-        </div>
-        <img src="images/logo-choir.jpg" alt="شعار الخورس" class="card-logo" />
-      </div>
-      <audio controls preload="none" src="audio/16%20-%20Arbaa%20el-Naqos%20Eid%20el-Milad.mp3"></audio>
-      <img src="images/hazzat-pijinmisi.jpg" alt="بي جين ميسي وشيري بيت ليه إم بالهزات" class="hazzat-img" />
-    </section>
-
-    <section class="hymn">
+    <section class="hymn has-audio" id="hz_epouro">
       <div class="hymn-header">
         <img src="images/logo-church.jpg" alt="شعار الكنيسة" class="card-logo" />
         <div class="hymn-header-center">
@@ -439,8 +431,38 @@
         </div>
         <img src="images/logo-choir.jpg" alt="شعار الخورس" class="card-logo" />
       </div>
-      <audio controls preload="none" src="audio/09%20-%20Lahn%20Epouro%20el-Farayhi.mp3"></audio>
-      <img src="images/hazzat-epouro.jpg" alt="لحن إبؤرو الفرايحي بالهزات" class="hazzat-img" />
+      <audio id="audio-hz-epouro" controls preload="none" src="audio/09%20-%20Lahn%20Epouro%20el-Farayhi.mp3"></audio>
+      <div class="loop-bar">
+        <button type="button" class="loop-btn" data-audio="audio-hz-epouro">🔁 عيد الجزء: <span class="loop-state">مقفول</span></button>
+        <span class="hint">دوس على أي سطر لتشغيله فورًا</span>
+      </div>
+      <div class="segments hazzat-text">
+        <p class="seg" data-audio="audio-hz-epouro" data-start="0" data-end="22.5"><span class="plus">❖</span> إبؤرو <span class="hz">/</span> إنتيه <span class="hz">/</span> تي <span class="hz">أ</span> <span class="hz">\\\\\\</span> <span class="hz">\\↗\\</span> هيريـ <span class="hz">\\</span> إ <span class="hz">\\\\</span></p>
+        <p class="seg" data-audio="audio-hz-epouro" data-start="22.5" data-end="49.5">إ ني <span class="hz">\\\\</span> إ مو <span class="hz">أ</span> <span class="hz">أُو</span>ي نا <span class="hz">\\</span> <span class="hz">\\</span> ن إنتيه <span class="hz">///</span> <span class="hz">///</span></p>
+        <p class="seg" data-audio="audio-hz-epouro" data-start="49.5" data-end="74.5"><span class="hz">\\</span> ك هيريـ <span class="hz">\\\\</span> إ ني . سيـ<span class="hz">ع</span>ـمني <span class="hz">/</span> نان إنتيه <span class="hz">///</span></p>
+        <p class="seg" data-audio="audio-hz-epouro" data-start="74.5" data-end="97"><span class="hz">///</span> <span class="hz">////</span> ك هيريـ <span class="hz">\\</span> <span class="hz">\\\\</span> إ ني <span class="hz">\\\\</span> إ كا <span class="hz">/</span> <span class="hz">أ</span> نيهـ <span class="hz">⌒</span> ن نو <span class="hz">/</span> في نا <span class="hz">///</span> <span class="hz">///</span> <span class="hz">\\</span> ن إيفو <span class="hz">أُو أُو \\</span></p>
+      </div>
+    </section>
+
+    <section class="hymn has-audio" id="hz_aspasmos">
+      <div class="hymn-header">
+        <img src="images/logo-church.jpg" alt="شعار الكنيسة" class="card-logo" />
+        <div class="hymn-header-center">
+          <span class="status-pill pill-audio">🎧 بالصوت + الهزات (لحن واحد)</span>
+          <h2>أسبزمس آدام - ألحان عيد الميلاد: بي جين ميسي وشيري بيت ليه إم (بالهزات)</h2>
+        </div>
+        <img src="images/logo-choir.jpg" alt="شعار الخورس" class="card-logo" />
+      </div>
+      <audio id="audio-hz-aspasmos" controls preload="none" src="audio/20%20-%20Epouro%20and%20Aspasmos%20Hazzat.mp3"></audio>
+      <div class="loop-bar">
+        <button type="button" class="loop-btn" data-audio="audio-hz-aspasmos">🔁 عيد الجزء: <span class="loop-state">مقفول</span></button>
+        <span class="hint">دوس على أي سطر لتشغيله فورًا</span>
+      </div>
+      <div class="segments hazzat-text">
+        <p class="seg" data-audio="audio-hz-aspasmos" data-start="0" data-end="3"><span class="plus">❖</span> كيرياليسون.</p>
+        <p class="seg" data-audio="audio-hz-aspasmos" data-start="3" data-end="43.5"><span class="plus">❖</span> بي چين ميسي إمبارثيه <span class="hz">// /</span> ا نيكو <span class="hz">أُو↘//</span> <span class="hz">أُو أُو أُو</span> ا ا ا ن<br>أووه ني ناكهي إم بنڤما <span class="hz">// //</span> <span class="hz">//</span> تيكون<br>أو إشفيري إمباراذكصو<span class="hz">↖</span>ن كاطا ني إسمى إم إبروفيـ<span class="hz">⌒</span><span class="hz">/</span> تيكو<span class="hz">↙</span>ن</p>
+        <p class="seg" data-audio="audio-hz-aspasmos" data-start="43.5" data-end="81"><span class="plus">❖</span> شيه <span class="hz">/</span> ريه بي <span class="hz">// /</span> إ تليه إيه <span class="hz">/↘//</span> <span class="hz">// /</span> م<br>إيهـ<span class="hz">⌒</span>ت بوليس إني برو <span class="hz">أُو أُو // //</span> <span class="hz">أُو أُو /</span> فيتيس<br>ثي إيطاف ميه س بي خرستوس إنخيـ<span class="hz">↙</span>تس بي ماه إسناف إ <span class="hz">⌒</span> ن آدام</p>
+      </div>
     </section>
   </div>
 </div>

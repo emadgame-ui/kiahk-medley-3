@@ -41,6 +41,12 @@
       "md5": "82926F30C09C3DEC66C7AA36A3FDA8E6",
       "mapped_file": "audio/17 - Lahn Ei Parthenos.mp3, audio/18 - Lahn Pi Gin Misi.mp3, audio/19 - Mehayer Apenshois Full.mp3",
       "hymns": ["لحن إي بارثينوس لعيد الميلاد", "لحن بي جين ميسي لعيد الميلاد", "محير آبنشويس لعيد الميلاد"]
+    },
+    {
+      "original_name": "WhatsApp_Audio_2026-12-31_at_8.39.23_PM.mpeg",
+      "md5": "6EA40F13B6D5CE9ACB11831CA207FDB2",
+      "mapped_file": "audio/20 - Epouro and Aspasmos Hazzat.mp3",
+      "hymns": ["بي جين ميسي وشيري بيت ليه إم (بالهزات)"]
     }
   ]
 }
