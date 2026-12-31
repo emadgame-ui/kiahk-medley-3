@@ -192,16 +192,46 @@
   }
   .hymn-header {
     display: flex;
-    flex-direction: column;
     align-items: center;
+    justify-content: space-between;
+    gap: 10px;
     text-align: center;
     margin-bottom: 10px;
+    border-bottom: 1px dashed #fecaca;
+    padding-bottom: 8px;
+  }
+  .hymn-header-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
   .hymn-header h2 {
     margin: 4px 0 0;
     color: var(--red);
     font-size: 24px;
     font-weight: 700;
+  }
+  .top-logo {
+    height: 46px;
+    width: auto;
+    object-fit: contain;
+    border-radius: 6px;
+  }
+  .card-logo {
+    height: 42px;
+    width: auto;
+    object-fit: contain;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .hazzat-img {
+    width: 100%;
+    height: auto;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 10px;
+    margin-top: 10px;
+    display: block;
   }
   .status-pill {
     font-family: "Segoe UI", Tahoma, sans-serif;
@@ -327,12 +357,17 @@
 <body>
 <div class="top-bar">
   <div class="top-bar-inner">
+    <img src="images/logo-church.jpg" alt="شعار الكنيسة القبطية الكاثوليكية بالكويت" class="top-logo" />
     <div class="main-tabs">
       <button class="main-tab active" data-view="hymnsView">🎵 الألحان والتسبحة (بالصوت والكلمات)</button>
+      <button class="main-tab" data-view="hazzatView">🎶 الألحان بالهزات</button>
       <button class="main-tab" data-view="khoulagyView">📖 الخولاجي المقدس (الكتاب كامل)</button>
       <button class="main-tab" data-view="creedView">✝️ قانون الإيمان</button>
     </div>
-    <button class="mobile-menu-btn" id="mobileMenuBtn">☰ القائمة</button>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button class="mobile-menu-btn" id="mobileMenuBtn">☰ القائمة</button>
+      <img src="images/logo-choir.jpg" alt="شعار خورس إسمو إبشويس للأقباط الكاثوليك بالكويت" class="top-logo" />
+    </div>
   </div>
 </div>
 
@@ -369,11 +404,47 @@
   </div>
 </div>
 
+<div class="view-panel" id="hazzatView">
+  <div style="max-width: 960px; margin: 20px auto; padding: 0 14px 50px;">
+    <div class="category-banner">🎶 الألحان بالهزات</div>
+
+    <section class="hymn">
+      <div class="hymn-header">
+        <img src="images/logo-church.jpg" alt="شعار الكنيسة" class="card-logo" />
+        <div class="hymn-header-center">
+          <span class="status-pill pill-audio">🎧 بالصوت + الهزات</span>
+          <h2>أرباع الناقوس الفرايحي: بي جين ميسي وشيري بيت ليه إم (بالهزات)</h2>
+        </div>
+        <img src="images/logo-choir.jpg" alt="شعار الخورس" class="card-logo" />
+      </div>
+      <audio controls preload="none" src="audio/16%20-%20Arbaa%20el-Naqos%20Eid%20el-Milad.mp3"></audio>
+      <img src="images/hazzat-pijinmisi.jpg" alt="بي جين ميسي وشيري بيت ليه إم بالهزات" class="hazzat-img" />
+    </section>
+
+    <section class="hymn">
+      <div class="hymn-header">
+        <img src="images/logo-church.jpg" alt="شعار الكنيسة" class="card-logo" />
+        <div class="hymn-header-center">
+          <span class="status-pill pill-audio">🎧 بالصوت + الهزات</span>
+          <h2>لحن إبؤرو الفرايحي (بالهزات)</h2>
+        </div>
+        <img src="images/logo-choir.jpg" alt="شعار الخورس" class="card-logo" />
+      </div>
+      <audio controls preload="none" src="audio/09%20-%20Lahn%20Epouro%20el-Farayhi.mp3"></audio>
+      <img src="images/hazzat-epouro.jpg" alt="لحن إبؤرو الفرايحي بالهزات" class="hazzat-img" />
+    </section>
+  </div>
+</div>
+
 <div class="view-panel" id="creedView">
   <div style="max-width: 820px; margin: 24px auto; padding: 0 14px;">
     <section class="hymn" style="padding: 28px 30px;">
       <div class="hymn-header">
-        <h2 style="font-size: 30px; margin-bottom: 12px;">قانون الإيمان</h2>
+        <img src="images/logo-church.jpg" alt="شعار الكنيسة" class="card-logo" />
+        <div class="hymn-header-center">
+          <h2 style="font-size: 30px; margin-bottom: 4px;">قانون الإيمان</h2>
+        </div>
+        <img src="images/logo-choir.jpg" alt="شعار الخورس" class="card-logo" />
       </div>
       <div class="segments">
         <p class="seg text-only" style="font-size: 24px; line-height: 2;">بالحقيقة نؤمن، بإلهٍ واحد، الله الآب، ضابط الكل، خالق السماء والأرض، ما يُرى وما لا يُرى، نؤمن بربٍّ واحد يسوع المسيح، ابن الله الوحيد، المولود من الآب قبل كل الدهور، نور من نور، إله حق من إله حق، مولود غير مخلوق، مساوٍ للآب في الجوهر، الذي به كان كل شيء، هذا الذي من أجلنا نحن البشر، ومن أجل خلاصنا، نزل من السماء، وتجسّد من الروح القدس ومن مريم العذراء، تأنس وصُلِبَ عنّا على عهد بيلاطس البنطي، تألّم ومات، وقُبِر وقام، من بين الأموات، في اليوم الثالث كما في الكتب، وصعد إلى السموات، وجلس عن يمين الآب، وأيضًا يأتي في مجده، ليدين الأحياء والأموات، الذي ليس لمُلكه انقضاء، نعم نؤمن بالروح القدس، الرب المحيي، المنبثق من الآب والابن، نسجد له ونمجده، مع الآب والابن، الناطق في الأنبياء، وبكنيسة واحدة، مقدسة جامعة رسولية، ونعترف بمعمودية واحدة لمغفرة الخطايا،</p>
@@ -455,8 +526,12 @@
              </div>`;
         return `<section class="hymn ${hasAudio ? 'has-audio' : 'no-audio'}" id="${h.id}" data-has-audio="${hasAudio}">
           <div class="hymn-header">
-            <span class="status-pill ${hasAudio ? 'pill-audio' : 'pill-text'}">${hasAudio ? '🎧 بالصوت' : '📄 كلمات فقط'}</span>
-            <h2>${h.title}</h2>
+            <img src="images/logo-church.jpg" alt="شعار الكنيسة" class="card-logo" />
+            <div class="hymn-header-center">
+              <span class="status-pill ${hasAudio ? 'pill-audio' : 'pill-text'}">${hasAudio ? '🎧 بالصوت' : '📄 كلمات فقط'}</span>
+              <h2>${h.title}</h2>
+            </div>
+            <img src="images/logo-choir.jpg" alt="شعار الخورس" class="card-logo" />
           </div>
           ${body}
         </section>`;
@@ -582,8 +657,12 @@
       ${sec.items.map(it => `
         <section class="hymn" id="${it.id}">
           <div class="hymn-header">
-            <span class="status-pill pill-text">الخولاجي المقدس</span>
-            <h2>${it.title}</h2>
+            <img src="images/logo-church.jpg" alt="شعار الكنيسة" class="card-logo" />
+            <div class="hymn-header-center">
+              <span class="status-pill pill-text">الخولاجي المقدس</span>
+              <h2>${it.title}</h2>
+            </div>
+            <img src="images/logo-choir.jpg" alt="شعار الخورس" class="card-logo" />
           </div>
           ${it.blocks.map(b => `
             <div class="kh-block">
