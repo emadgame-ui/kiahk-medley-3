@@ -434,8 +434,7 @@
              <div class="segments">
                ${h.segments.map((s, i) => `<p class="seg" data-audio="audio-${h.id}" data-start="${s.start}" data-end="${s.end}" id="seg-${h.id}-${i}">${fmt(s.text)}</p>`).join('')}
              </div>`
-          : `<div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
-             <div class="segments">
+          : `<div class="segments">
                ${(h.lines || []).map(l => `<p class="seg text-only">${fmt(l)}</p>`).join('')}
              </div>`;
         return `<section class="hymn ${hasAudio ? 'has-audio' : 'no-audio'}" id="${h.id}" data-has-audio="${hasAudio}">
