@@ -1,0 +1,46 @@
+{
+  "description": "MD5 registry of all uploaded WhatsApp audio files to detect duplicates on future uploads.",
+  "files": [
+    {
+      "original_name": "WhatsApp_Audio_2026-12-31_at_10.15.39_AM.mpeg",
+      "md5": "A41E71CF04DA3960C213D24175F42BFA",
+      "hymns": ["ميدلي ألحان كيهك والميلاد 3 (11 لحن)"]
+    },
+    {
+      "original_name": "WhatsApp_Audio_2026-12-20_at_10.30.46_AM.mpeg",
+      "md5": "3F037C26846B752BA6014ACC49BC39B3",
+      "mapped_file": "audio/12 - Hiteniyat Eid el-Milad.mp3",
+      "hymns": ["الهيتينيات لعيد الميلاد"]
+    },
+    {
+      "original_name": "WhatsApp_Audio_2026-12-20_at_10.30.47_AM.mpeg",
+      "md5": "DEC5ECCB4BB71E1C3334B4A25DB6395F",
+      "mapped_file": "audio/13 - Marad Ebraxis Eid el-Milad.mp3",
+      "hymns": ["مرد الإبركسيس لعيد الميلاد"]
+    },
+    {
+      "original_name": "WhatsApp_Audio_2026-12-20_at_10.30.08_AM.mpeg",
+      "md5": "B1CCD1A551EE8343058C253D38E9ECFB",
+      "mapped_file": "audio/14 - Qanon el-Khetam Eid el-Milad.mp3",
+      "hymns": ["قانون الختام لعيد الميلاد"]
+    },
+    {
+      "original_name": "WhatsApp_Audio_2026-12-20_at_10.30.48_AM_(1).mpeg",
+      "md5": "8D4345275D29818397584808B9C51381",
+      "mapped_file": "audio/15 - Vol Evol Kho Evol.mp3",
+      "hymns": ["لحن حل واغفر واصفح (فول إيفول خو إيفول)"]
+    },
+    {
+      "original_name": "WhatsApp_Audio_2026-12-20_at_10.30.48_AM_(3).mpeg",
+      "md5": "846D1C90C95700D22504B2821F40E04F",
+      "mapped_file": "audio/16 - Arbaa el-Naqos Eid el-Milad.mp3",
+      "hymns": ["أرباع الناقوس الفرايحي لعيد الميلاد"]
+    },
+    {
+      "original_name": "WhatsApp_Audio_2026-12-20_at_10.30.47_AM_(1).mpeg",
+      "md5": "82926F30C09C3DEC66C7AA36A3FDA8E6",
+      "mapped_file": "audio/17 - Lahn Ei Parthenos.mp3, audio/18 - Lahn Pi Gin Misi.mp3, audio/19 - Mehayer Apenshois Full.mp3",
+      "hymns": ["لحن إي بارثينوس لعيد الميلاد", "لحن بي جين ميسي لعيد الميلاد", "محير آبنشويس لعيد الميلاد"]
+    }
+  ]
+}
