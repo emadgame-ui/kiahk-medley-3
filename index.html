@@ -13,17 +13,124 @@
     --red-dark: #991b1b;
     --red-light: #fef2f2;
     --border: #b91c1c;
-    --bg: #ffffff;
+    --bg: #fafafa;
+    --surface: #ffffff;
     --text: #000000;
+    --muted: #4b5563;
+    --input-border: #d1d5db;
+    --block-border: #e5e7eb;
+    --active-seg: #fee2e2;
+  }
+  body.dark {
+    --red: #f87171;
+    --red-dark: #ef4444;
+    --red-light: #2d181a;
+    --border: #dc2626;
+    --bg: #0f1115;
+    --surface: #181b22;
+    --text: #f3f4f6;
+    --muted: #9ca3af;
+    --input-border: #374151;
+    --block-border: #2a2f3a;
+    --active-seg: #3b191d;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    background: #fafafa;
+    background: var(--bg);
     color: var(--text);
     font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
     font-weight: 800;
     line-height: 1.9;
+    transition: background .2s, color .2s;
+  }
+  body.dark .top-bar,
+  body.dark .layout,
+  body.dark .sidebar,
+  body.dark .hymn,
+  body.dark .kh-block {
+    background: var(--surface);
+    color: var(--text);
+  }
+  body.dark .kh-block { border-color: var(--block-border); }
+  body.dark .kh-cop { color: #e5e7eb; border-right-color: #7f1d1d; }
+  body.dark .kh-role { border-bottom-color: #7f1d1d; }
+  body.dark .search-box {
+    background: #111318;
+    color: var(--text);
+    border-color: var(--input-border);
+  }
+  body.dark .main-tab,
+  body.dark .filter-btn,
+  body.dark .loop-btn {
+    background: var(--surface);
+    color: var(--red);
+  }
+  body.dark .main-tab.active,
+  body.dark .filter-btn.active,
+  body.dark .loop-btn.active {
+    background: var(--border);
+    color: #fff;
+  }
+  body.dark .nav-item { color: var(--text); }
+  body.dark .nav-item.no-audio { color: var(--muted); }
+  body.dark .pill-text { background: #262a34; color: #d1d5db; }
+  body.dark .pill-audio { background: #14532d; color: #bbf7d0; }
+  body.dark .brand .stats,
+  body.dark .hint { color: var(--muted); }
+  body.dark .top-logo,
+  body.dark .card-logo { background: #fff; padding: 2px; }
+  .settings-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .settings-backdrop.open { display: flex; }
+  .settings-modal {
+    background: var(--surface);
+    color: var(--text);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    width: 100%;
+    max-width: 380px;
+    font-family: "Cairo", Tahoma, sans-serif;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.35);
+  }
+  .settings-modal h3 {
+    margin: 0 0 14px;
+    color: var(--red);
+    font-size: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-top: 1px dashed var(--block-border);
+    font-size: 15px;
+  }
+  .toggle-btn {
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--red);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-weight: 800;
+    font-family: "Cairo", Tahoma, sans-serif;
+    cursor: pointer;
+  }
+  .toggle-btn.on {
+    background: var(--border);
+    color: #fff;
   }
   .main-tab, .mobile-menu-btn, .brand .stats, .search-box, .filter-btn, .nav-group-title, .nav-item, .status-pill, .loop-bar, .loop-btn, .kh-role {
     font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
@@ -385,6 +492,7 @@
       <button class="main-tab" data-view="creedView">✝️ قانون الإيمان</button>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
+      <button class="main-tab" id="settingsBtn" type="button" style="padding:7px 12px;">⚙️ الإعدادات</button>
       <button class="mobile-menu-btn" id="mobileMenuBtn">☰ القائمة</button>
       <img src="images/logo-choir.jpg" alt="شعار خورس إسمو إبشويس للأقباط الكاثوليك بالكويت" class="top-logo" />
     </div>
@@ -489,6 +597,27 @@
         <p class="seg text-only" style="font-size: 24px;">وننتظر قيامة الأموات وحياة الدهر الآتي آمين.</p>
       </div>
     </section>
+  </div>
+</div>
+
+<div class="settings-backdrop" id="settingsModal">
+  <div class="settings-modal">
+    <h3>
+      <span>⚙️ الإعدادات</span>
+      <button type="button" id="closeSettingsBtn" class="toggle-btn" style="padding:2px 10px;">✕</button>
+    </h3>
+    <div class="setting-row">
+      <span>🌙 الوضع الليلي (Dark Mode)</span>
+      <button type="button" id="darkModeToggle" class="toggle-btn">مقفول</button>
+    </div>
+    <div class="setting-row">
+      <span>🔠 حجم الخط</span>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="toggle-btn font-size-btn" data-scale="0.9">صغير</button>
+        <button type="button" class="toggle-btn font-size-btn on" data-scale="1">عادي</button>
+        <button type="button" class="toggle-btn font-size-btn" data-scale="1.18">كبير</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -739,6 +868,39 @@
       }
     });
   });
+  // Settings: Dark Mode & Font Size
+  const settingsModal = document.getElementById('settingsModal');
+  const darkBtn = document.getElementById('darkModeToggle');
+  const sizeBtns = document.querySelectorAll('.font-size-btn');
+
+  function applyTheme(isDark) {
+    document.body.classList.toggle('dark', isDark);
+    darkBtn.classList.toggle('on', isDark);
+    darkBtn.textContent = isDark ? 'شغّال 🌙' : 'مقفول ☀️';
+    try { localStorage.setItem('kiahk_dark', isDark ? '1' : '0'); } catch {}
+  }
+  function applyScale(scale) {
+    const s = parseFloat(scale) || 1;
+    document.querySelectorAll('.seg, .kh-ar, .kh-cop').forEach(el => {
+      el.style.fontSize = Math.round(21 * s) + 'px';
+    });
+    sizeBtns.forEach(b => b.classList.toggle('on', parseFloat(b.dataset.scale) === s));
+    try { localStorage.setItem('kiahk_scale', String(s)); } catch {}
+  }
+
+  document.getElementById('settingsBtn').addEventListener('click', () => settingsModal.classList.add('open'));
+  document.getElementById('closeSettingsBtn').addEventListener('click', () => settingsModal.classList.remove('open'));
+  settingsModal.addEventListener('click', (e) => {
+    if (e.target === settingsModal) settingsModal.classList.remove('open');
+  });
+  darkBtn.addEventListener('click', () => applyTheme(!document.body.classList.contains('dark')));
+  sizeBtns.forEach(b => b.addEventListener('click', () => applyScale(b.dataset.scale)));
+
+  try {
+    if (localStorage.getItem('kiahk_dark') === '1') applyTheme(true);
+    const savedScale = localStorage.getItem('kiahk_scale');
+    if (savedScale) applyScale(savedScale);
+  } catch {}
 })();
 </script>
 </body>
