@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>موسوعة ألحان كيهك وعيد الميلاد المجيد — بالصوت</title>
+<title>موسوعة ألحان كيهك وعيد الميلاد والخولاجي — بالصوت والكلمات</title>
 <style>
   :root {
     --red: #b91c1c;
@@ -23,9 +23,9 @@
   }
   .layout {
     display: grid;
-    grid-template-columns: 310px 1fr;
+    grid-template-columns: 320px 1fr;
     min-height: 100vh;
-    max-width: 1320px;
+    max-width: 1340px;
     margin: 0 auto;
     background: #fff;
     box-shadow: 0 0 24px rgba(0,0,0,0.06);
@@ -48,7 +48,7 @@
   .brand h1 {
     margin: 0;
     color: var(--red);
-    font-size: 21px;
+    font-size: 20px;
     line-height: 1.4;
   }
   .brand .stats {
@@ -90,7 +90,7 @@
   }
   .nav-group { margin-bottom: 14px; }
   .nav-group-title {
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 700;
     color: var(--red);
     background: var(--red-light);
@@ -109,7 +109,7 @@
     border: 1px solid transparent;
     border-radius: 8px;
     padding: 6px 8px;
-    font-size: 14px;
+    font-size: 13.5px;
     font-family: "Segoe UI", Tahoma, sans-serif;
     cursor: pointer;
     color: #111;
@@ -117,7 +117,7 @@
     transition: background .15s;
   }
   .nav-item:hover { background: var(--red-light); }
-  .nav-item.no-audio { color: #555; }
+  .nav-item.no-audio { color: #374151; }
   .main {
     padding: 20px 24px 60px;
     border-right: 2px solid var(--border);
@@ -192,6 +192,17 @@
     font-size: 12.5px;
     color: #555;
   }
+  .no-audio-banner {
+    background: #f9fafb;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    padding: 6px 12px;
+    margin-bottom: 10px;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    font-size: 13px;
+    color: #475569;
+    text-align: center;
+  }
   .seg {
     font-size: 21px;
     margin: 8px 0;
@@ -200,7 +211,10 @@
     cursor: pointer;
     transition: background .15s;
   }
-  .seg:hover { background: var(--red-light); }
+  .seg.text-only {
+    cursor: default;
+  }
+  .seg:not(.text-only):hover { background: var(--red-light); }
   .seg.active {
     background: #fee2e2;
     outline: 1.5px solid var(--red);
@@ -208,16 +222,6 @@
   .plus {
     color: var(--red);
     font-weight: 700;
-  }
-  .no-audio-box {
-    background: #f9fafb;
-    border: 1px dashed #cbd5e1;
-    border-radius: 8px;
-    padding: 10px 14px;
-    font-family: "Segoe UI", Tahoma, sans-serif;
-    font-size: 14px;
-    color: #475569;
-    text-align: center;
   }
   .mobile-menu-btn {
     display: none;
@@ -249,18 +253,18 @@
 </style>
 </head>
 <body>
-<button class="mobile-menu-btn" id="mobileMenuBtn">☰ قائمة الألحان (19 بالصوت / 39 إجمالي)</button>
+<button class="mobile-menu-btn" id="mobileMenuBtn">☰ قائمة الألحان (19 بالصوت / 38 إجمالي)</button>
 <div class="layout">
   <aside class="sidebar" id="sidebar">
     <div class="brand">
-      <h1>ألحان كيهك وعيد الميلاد</h1>
-      <div class="stats">🎧 19 لحن بالصوت • 📄 20 بدون صوت</div>
+      <h1>ألحان كيهك والميلاد والخولاجي</h1>
+      <div class="stats">🎧 19 بالصوت • 📄 19 كلمات فقط</div>
     </div>
     <input type="text" class="search-box" id="searchBox" placeholder="ابحث عن لحن...">
     <div class="filters">
-      <button class="filter-btn active" data-filter="all">الكل (39)</button>
+      <button class="filter-btn active" data-filter="all">الكل (38)</button>
       <button class="filter-btn" data-filter="audio">🎧 بالصوت (19)</button>
-      <button class="filter-btn" data-filter="no-audio">📄 بدون صوت</button>
+      <button class="filter-btn" data-filter="no-audio">📄 كلمات فقط</button>
     </div>
     <div class="nav-group">
     <div class="nav-group-title">ميدلي ألحان كيهك والميلاد 3</div>
@@ -321,7 +325,7 @@
     </button>
 <button class="nav-item no-audio" data-target="n_doxologies" data-has-audio="false">
       <span class="nav-icon">📄</span>
-      <span class="nav-title">الذكصولوجيات الثلاث لعيد الميلاد</span>
+      <span class="nav-title">الذكصولوجية الأولى لعيد الميلاد</span>
     </button>
 <button class="nav-item has-audio" data-target="n_hiten" data-has-audio="true">
       <span class="nav-icon">🎧</span>
@@ -357,7 +361,7 @@
     </button>
 <button class="nav-item no-audio" data-target="n_singary" data-has-audio="false">
       <span class="nav-icon">📄</span>
-      <span class="nav-title">المزمور السنجاري + مارو تشاسف لعيد الميلاد</span>
+      <span class="nav-title">المزمور السنجاري لعيد الميلاد</span>
     </button>
 <button class="nav-item has-audio" data-target="n_vol_evol" data-has-audio="true">
       <span class="nav-icon">🎧</span>
@@ -377,54 +381,53 @@
     </button>
   </div>
 <div class="nav-group">
-    <div class="nav-group-title">ألحان شهر كيهك (من الفهرس)</div>
+    <div class="nav-group-title">ألحان شهر كيهك (من الكتاب)</div>
     <button class="nav-item no-audio" data-target="k_arbaa" data-has-audio="false">
       <span class="nav-icon">📄</span>
       <span class="nav-title">أرباع الناقوس لشهر كيهك</span>
     </button>
 <button class="nav-item no-audio" data-target="k_dox1" data-has-audio="false">
       <span class="nav-icon">📄</span>
-      <span class="nav-title">الذكصولوجيات الستة لشهر كيهك (١ إلى ٦)</span>
-    </button>
-<button class="nav-item no-audio" data-target="k_mazmour" data-has-audio="false">
-      <span class="nav-icon">📄</span>
-      <span class="nav-title">مرد مزمور عشية وباكر لشهر كيهك</span>
+      <span class="nav-title">الذكصولوجية الأولى لشهر كيهك</span>
     </button>
 <button class="nav-item no-audio" data-target="k_engeel_ab" data-has-audio="false">
       <span class="nav-icon">📄</span>
-      <span class="nav-title">مردات إنجيل عشية وباكر الآحاد الأربعة</span>
+      <span class="nav-title">مردات إنجيل عشية وباكر الآحاد الأربعة لشهر كيهك</span>
     </button>
-<button class="nav-item no-audio" data-target="k_hiten" data-has-audio="false">
+  </div>
+<div class="nav-group">
+    <div class="nav-group-title">الخولاجي المقدس (باب الألحان والتناول)</div>
+    <button class="nav-item no-audio" data-target="kh_baraka" data-has-audio="false">
       <span class="nav-icon">📄</span>
-      <span class="nav-title">الهيتينيات لشهر كيهك</span>
+      <span class="nav-title">لحن البركة (لحن الثالوث الأقدس)</span>
     </button>
-<button class="nav-item no-audio" data-target="k_ebraxis" data-has-audio="false">
+<button class="nav-item no-audio" data-target="kh_berlex" data-has-audio="false">
       <span class="nav-icon">📄</span>
-      <span class="nav-title">مردات الإبركسيس للآحاد الأربعة في شهر كيهك</span>
+      <span class="nav-title">برلكس السلام لمريم (شيري ماريا تي أورو)</span>
     </button>
-<button class="nav-item no-audio" data-target="k_batshois" data-has-audio="false">
+<button class="nav-item no-audio" data-target="kh_ayad" data-has-audio="false">
       <span class="nav-icon">📄</span>
-      <span class="nav-title">محير باتشويس لشهر كيهك</span>
+      <span class="nav-title">لحن الأعياد (إفلوجيمينوس أو إرخومينوس)</span>
     </button>
-<button class="nav-item no-audio" data-target="k_maro" data-has-audio="false">
+<button class="nav-item no-audio" data-target="kh_ispatir" data-has-audio="false">
       <span class="nav-icon">📄</span>
-      <span class="nav-title">مارو تشاسف + مرد إنجيل قداس الآحاد الأربعة</span>
+      <span class="nav-title">آمين إسباتير (بعد دورة الحمل)</span>
     </button>
-<button class="nav-item no-audio" data-target="k_aspasmos_a" data-has-audio="false">
+<button class="nav-item no-audio" data-target="kh_epouro" data-has-audio="false">
       <span class="nav-icon">📄</span>
-      <span class="nav-title">آسبازموس آدام للآحاد الأربعة في شهر كيهك</span>
+      <span class="nav-title">يا ملك السلام — إبؤرو (الكامل)</span>
     </button>
-<button class="nav-item no-audio" data-target="k_aspasmos_w" data-has-audio="false">
+<button class="nav-item no-audio" data-target="kh_marad_ebraxis" data-has-audio="false">
       <span class="nav-icon">📄</span>
-      <span class="nav-title">الآسبازموس الواطس (الأول والثاني والثالث)</span>
+      <span class="nav-title">مردات الإبركسيس السنوي وفي الأعياد (من الخولاجي)</span>
     </button>
-<button class="nav-item no-audio" data-target="k_tawzia" data-has-audio="false">
+<button class="nav-item no-audio" data-target="kh_kiahk_aspasmos" data-has-audio="false">
       <span class="nav-icon">📄</span>
-      <span class="nav-title">التوزيع الكيهكي (بالأيام والآحاد) + مدائح التوزيع</span>
+      <span class="nav-title">أسبسمس آدام وواطس لشهر كيهك (من الخولاجي)</span>
     </button>
-<button class="nav-item no-audio" data-target="k_khetam" data-has-audio="false">
+<button class="nav-item no-audio" data-target="kh_taranim" data-has-audio="false">
       <span class="nav-icon">📄</span>
-      <span class="nav-title">قانون الختام في شهر كيهك</span>
+      <span class="nav-title">ترانيم التناول والقيامة (من آخر الخولاجي)</span>
     </button>
   </div>
   </aside>
@@ -622,22 +625,35 @@
          <div class="segments">
            <p class="seg" data-audio="audio-n_arbaa" data-start="0" data-end="37" id="seg-n_arbaa-0"><span class="plus">+</span> بي جين ميسي إم بارثينيكون: أووه ني ناكهي إم بنيفماتيكون: أو إشفيري إم باراذوكسون: كاطا ني إسمي إم إبروفيتيكون. (الميلاد البتولي والطلقات الروحانية عجب عجيب كالأخبار النبوية.)</p>
 <p class="seg" data-audio="audio-n_arbaa" data-start="37" data-end="65" id="seg-n_arbaa-1"><span class="plus">+</span> شيري بيت ليه إم إت بوليس إن ني إبروفيتيس: ثي إيطاف ميس بي خريستوس إن خيتس: بي ماه إسناف إن آدام. (السلام لبيت لحم مدينة الأنبياء التي وُلد فيها المسيح آدم الثاني.)</p>
-<p class="seg" data-audio="audio-n_arbaa" data-start="65" data-end="128" id="seg-n_arbaa-2"><span class="plus">+</span> شيري غابرييل بي نيشتي إن آرشي آنجيلوس... (السلام لغبريال رئيس الملائكة العظيم...)</p>
+<p class="seg" data-audio="audio-n_arbaa" data-start="65" data-end="128" id="seg-n_arbaa-2"><span class="plus">+</span> شيري غابرييل بي نيشتي إن آرشي آنجيلوس: شيري في إيطاف هي شيننوفي إم ماريا تي بارثينوس. (السلام لغبريال رئيس الملائكة العظيم، السلام للذي بشّر مريم العذراء.)</p>
          </div>
     </section>
 <section class="hymn no-audio" id="n_saba_taraiq" data-has-audio="false">
       <div class="hymn-header">
-        <span class="status-pill pill-text">📄 بدون صوت</span>
+        <span class="status-pill pill-text">📄 كلمات فقط</span>
         <h2>لحن السبع طرائق</h2>
       </div>
-      <div class="no-audio-box">📄 <strong>لسه من غير صوت:</strong> موجود في الكتاب (ص ٩٨) — لسه من غير تسجيل صوتي</div>
+      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
+        <div class="segments"><p class="seg text-only"><span class="plus">+</span> كيرياليسون.</p>
+<p class="seg text-only"><span class="plus">+</span> بي أو أويني إيه طا إفمي في إت إير أو أويني إيه رومي نيفين إثنيو إيه بي كوزموس. (أيها النور الحقيقي الذي يضيء لكل إنسان آتٍ إلى العالم.)</p>
+<p class="seg text-only"><span class="plus">+</span> آك إي إيه بي كوزموس هيتين تيك ميت ماي رومي آ تي إكتيسيس تيرس ثيليل خابيه ك جين إي. (أتيت إلى العالم بمحبتك للبشر وكل الخليقة تهللت بمجيئك.)</p>
+<p class="seg text-only"><span class="plus">+</span> آكسوتي إن آدام إيفول خين تي آبآتي أك إير إيفا إن ريمهيه خين ني ناكهي إنتيه إفمو. (خلصت آدم من الغواية وعتقت حواء من طلقات الموت.)</p>
+<p class="seg text-only"><span class="plus">+</span> آكتي نان إم بي بنفما إنتيه تي ميت شيري إن هوو إن إسمو إيروك نيم نيك آنجيلوس. (أعطيتنا روح البنوة نسبحك ونباركك مع ملائكتك.)</p></div>
     </section>
 <section class="hymn no-audio" id="n_doxologies" data-has-audio="false">
       <div class="hymn-header">
-        <span class="status-pill pill-text">📄 بدون صوت</span>
-        <h2>الذكصولوجيات الثلاث لعيد الميلاد</h2>
+        <span class="status-pill pill-text">📄 كلمات فقط</span>
+        <h2>الذكصولوجية الأولى لعيد الميلاد</h2>
       </div>
-      <div class="no-audio-box">📄 <strong>لسه من غير صوت:</strong> موجود في الكتاب (ص ١٢٤–١٣٠) — لسه من غير تسجيل صوتي</div>
+      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
+        <div class="segments"><p class="seg text-only"><span class="plus">+</span> توتيه رون أفموه إن راشي: أووه بين لاس خين أو ثيليل: جيه بين تشويس إيسوس بي خريستوس: آف ماسف خين بيت ليه إم. (حينئذ امتلأ فمنا فرحًا ولساننا تهليلًا لأن ربنا يسوع المسيح وُلد في بيت لحم.)</p>
+<p class="seg text-only"><span class="plus">+</span> شيري تي فاكي إم بين نوتي: إت بوليس إنتيه ني إتونخ: إفما إن شوبي إن ني ذيكيه أوس: إيه تيه ثاي تيه يروساليم. (السلام لمدينة إلهنا، مدينة الأحياء، مسكن الصديقين التي هي أورشليم.)</p>
+<p class="seg text-only"><span class="plus">+</span> شيري نيه أو بيت ليه إم: إت بوليس إن ني بروفيتيس: ني إيه طاف إر بروفيتيفين: إثفيه إبجين ميسي إن إممانوئيل. (السلام لكِ يا بيت لحم مدينة الأنبياء الذين تنبأوا عن ميلاد عمانوئيل.)</p>
+<p class="seg text-only"><span class="plus">+</span> آ بي أوأويني إنطا إفمي: آف شاي نان هون إم فوؤ: خين تي بارثينوس ماريام: تي شيه ليت إن كاثاروس. (النور الحقيقي أشرق لنا اليوم نحن أيضًا من العذراء مريم العروس النقية.)</p>
+<p class="seg text-only"><span class="plus">+</span> ماريا آس ميسي إم بين سوتير: بي ماي رومي إن آغاثوس: خين بيت ليه إم إنتيه تي يوذي آ: كاطا ني إسمي إنتيه ني بروفيتيس. (مريم ولدت مخلصنا محب البشر الصالح في بيت لحم اليهودية كأقوال الأنبياء.)</p>
+<p class="seg text-only"><span class="plus">+</span> إيسائياس بي بروفيتيس: أوش إيفول خين أو إسمي إن ثيه ليل: جيه إس إيه ميسي إن إممانوئيل: بين سوتير إن آغاثوس. (إشعياء النبي يصرخ بصوت التهليل قائلًا إنها تلد عمانوئيل مخلصنا الصالح.)</p>
+<p class="seg text-only"><span class="plus">+</span> إيس ني فيؤوي إف إيه أونوف: نيم إبكاهي ثيه ليل: جيه آس ميسي نان إن إممانوئيل: آنون خا ني خريستيانوس. (ها السماوات تفرح والأرض تتهلل لأنها ولدت لنا عمانوئيل نحن معشر المسيحيين.)</p>
+<p class="seg text-only"><span class="plus">+</span> الليلويا الليلويا الليلويا: إيسوس بي خريستوس إبشيري إم إفنوتي: آف ماسف خين بيت ليه إم. (هلليلويا يسوع المسيح ابن الله وُلد في بيت لحم.)</p></div>
     </section>
 <section class="hymn has-audio" id="n_hiten" data-has-audio="true">
       <div class="hymn-header">
@@ -688,10 +704,12 @@
     </section>
 <section class="hymn no-audio" id="n_ei_ge_nisis" data-has-audio="false">
       <div class="hymn-header">
-        <span class="status-pill pill-text">📄 بدون صوت</span>
+        <span class="status-pill pill-text">📄 كلمات فقط</span>
         <h2>لحن إي جيه نيسيس لعيد الميلاد</h2>
       </div>
-      <div class="no-audio-box">📄 <strong>لسه من غير صوت:</strong> موجود في الكتاب (ص ١٤٦) — لسه من غير تسجيل صوتي</div>
+      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
+        <div class="segments"><p class="seg text-only"><span class="plus">+</span> إي جيه نيسيس سو خريستيه أو ثيئوس إيمون: آنيه تيه إي ليه إيه طو كوزمو: طو فوس طوتيس غنوسيه أوس.</p>
+<p class="seg text-only"><span class="plus">+</span> إيه ن آفتي غار إيس تريس لاتريه فون تيه س: إيه بوأوس تيه روس إيذي ذاسكوندو: سيه بروس كيه نين طو إيليون تيس ذيكيه أوسينيس: كيه سيه جينو سكين آنا طولين كيريه ذوكصاصي.</p></div>
     </section>
 <section class="hymn has-audio" id="n_pi_gin_misi" data-has-audio="true">
       <div class="hymn-header">
@@ -710,10 +728,11 @@
     </section>
 <section class="hymn no-audio" id="n_ge_ne_thelion" data-has-audio="false">
       <div class="hymn-header">
-        <span class="status-pill pill-text">📄 بدون صوت</span>
+        <span class="status-pill pill-text">📄 كلمات فقط</span>
         <h2>لحن جيه نيه ثليون لعيد الميلاد</h2>
       </div>
-      <div class="no-audio-box">📄 <strong>لسه من غير صوت:</strong> موجود في الكتاب (ص ١٤٨) — لسه من غير تسجيل صوتي</div>
+      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
+        <div class="segments"><p class="seg text-only"><span class="plus">+</span> جيه نيه ثليون إيوآن... جيه نيه ثليون إيو... (يُقال بالهزات المعروفة في قداس عيد الميلاد المجيد قبل محير آبنشويس).</p></div>
     </section>
 <section class="hymn has-audio" id="n_mehayer_full" data-has-audio="true">
       <div class="hymn-header">
@@ -733,17 +752,22 @@
     </section>
 <section class="hymn no-audio" id="n_agios" data-has-audio="false">
       <div class="hymn-header">
-        <span class="status-pill pill-text">📄 بدون صوت</span>
+        <span class="status-pill pill-text">📄 كلمات فقط</span>
         <h2>آجيوس الفرايحي (الصغير والكبير)</h2>
       </div>
-      <div class="no-audio-box">📄 <strong>لسه من غير صوت:</strong> موجود في الكتاب (ص ١٥٢) والترتيب (ص ٤٣) — لسه من غير تسجيل صوتي</div>
+      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
+        <div class="segments"><p class="seg text-only"><span class="plus">+</span> آجيوس أوثيئوس، آجيوس إسشيروس، آجيوس أثاناتوس، أو إكبارثينو جينيتيس، إيليسون إيماس. (قدوس الله، قدوس القوي، قدوس الحي الذي لا يموت، الذي وُلد من العذراء ارحمنا.)</p>
+<p class="seg text-only"><span class="plus">+</span> آجيوس أوثيئوس، آجيوس إسشيروس، آجيوس أثاناتوس، أو إكبارثينو جينيتيس، إيليسون إيماس.</p>
+<p class="seg text-only"><span class="plus">+</span> آجيوس أوثيئوس، آجيوس إسشيروس، آجيوس أثاناتوس، أو إكبارثينو جينيتيس، إيليسون إيماس.</p></div>
     </section>
 <section class="hymn no-audio" id="n_singary" data-has-audio="false">
       <div class="hymn-header">
-        <span class="status-pill pill-text">📄 بدون صوت</span>
-        <h2>المزمور السنجاري + مارو تشاسف لعيد الميلاد</h2>
+        <span class="status-pill pill-text">📄 كلمات فقط</span>
+        <h2>المزمور السنجاري لعيد الميلاد</h2>
       </div>
-      <div class="no-audio-box">📄 <strong>لسه من غير صوت:</strong> موجود في الكتاب (ص ١٥٣) والترتيب (ص ٢٠) — لسه من غير تسجيل صوتي</div>
+      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
+        <div class="segments"><p class="seg text-only"><span class="plus">+</span> الليلويا الليلويا الليلويا: إبتشويس أفجوس ني جيه إنثوك بيه باشيري: آنوك آي إجفوك إم فوؤ: أري إيه تين إن طوت إن طاتي ناك إنهان إثنوس إيه تيه كليرونوميا: أووه بيك أماهي شا أفريجف إم إبكاهي.</p>
+<p class="seg text-only"><span class="plus">+</span> (الرب قال لي أنت ابني، أنا اليوم ولدتك. اسألني فأعطيك الأمم ميراثك، وسلطانك إلى أقصاء الأرض.)</p></div>
     </section>
 <section class="hymn has-audio" id="n_vol_evol" data-has-audio="true">
       <div class="hymn-header">
@@ -763,17 +787,27 @@
     </section>
 <section class="hymn no-audio" id="n_aspasmos" data-has-audio="false">
       <div class="hymn-header">
-        <span class="status-pill pill-text">📄 بدون صوت</span>
+        <span class="status-pill pill-text">📄 كلمات فقط</span>
         <h2>الأسبازموسات الآدام والواطس لعيد الميلاد</h2>
       </div>
-      <div class="no-audio-box">📄 <strong>لسه من غير صوت:</strong> موجود في الكتاب (ص ١٥٦–١٦١) — لسه من غير تسجيل صوتي</div>
+      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
+        <div class="segments"><p class="seg text-only"><span class="plus">+</span> (أسبسمس آدام أول): بي هييب إممي إنتيه إفنوتي إفيوت آري أوناي نيمان خين تيك ميت أورو: روف غار إم بيك يوت إتؤي إم ميثريه خاروك جيه إنثوك بيه باشيري آنوك آي إجفوك إم فوؤ. (أيها الحمل الحقيقي الذي لله الآب اصنع معنا رحمة في ملكوتك، لأن فم أبيك يشهد لك أنك أنت هو ابني وأنا اليوم ولدتك.)</p>
+<p class="seg text-only"><span class="plus">+</span> (أسبسمس آدام ثاني): جيه آف ميسي نان إن أو آلو: أفتي نان إن أو شيري: في إت إيه ريه تيف أرشي كي هيجين تيف ناهفي: إفنوتي في إت جور: إن إكسوسياس تيس: أووه بي آنجيلوس إنتيه بي نيشتي إن سوتشني. (إنه وُلد لنا ولد وأُعطينا ابنًا الذي رئاسته على منكبيه، الإله القوي المتسلط وملاك المشورة العظمى.)</p>
+<p class="seg text-only"><span class="plus">+</span> (أسبسمس آدام ثالث): شيري إتفيه إم في ري: إيه طاف شاي نان إيفول إنخيتس: إنجيه بي ري إنتيه تي ذيكيه أوسيني: إبتشويس إنتيه تي إكتيسيس تيرس. (السلام للسماء الجديدة التي أشرق لنا منها شمس البر، رب جميع البرية.)</p>
+<p class="seg text-only"><span class="plus">+</span> (أسبسمس واطس): آف إيني ناف إنهان ذورون: أونوب نيم أوليفانوس نيم أوشال إف إرهيمنوس نيم إبسيبي إف أوأوشت إمموف. الليلويا (٣): إيسوس بي خريستوس إبشيري إم إفنوتي: آس ماسف إنجيه تي بارثينوس خين بيت ليه إم إنتيه تي يوذي آ كاطا ني إسمي إم إبروفيتيكون. (قدموا له هدايا ذهبًا ولبانًا ومرًا مسبحين مع البقية ساجدين له. هلليلويا يسوع المسيح ابن الله ولدته العذراء في بيت لحم اليهودية كالأصوات النبوية.)</p></div>
     </section>
 <section class="hymn no-audio" id="n_tawzia" data-has-audio="false">
       <div class="hymn-header">
-        <span class="status-pill pill-text">📄 بدون صوت</span>
+        <span class="status-pill pill-text">📄 كلمات فقط</span>
         <h2>التوزيع الفرايحي لعيد الميلاد + مديح التوزيع</h2>
       </div>
-      <div class="no-audio-box">📄 <strong>لسه من غير صوت:</strong> موجود في الكتاب (ص ١٦٢–١٦٨) — لسه من غير تسجيل صوتي</div>
+      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
+        <div class="segments"><p class="seg text-only"><span class="plus">+</span> ذوكصاصي كيريه ذوكصاصي الليلويا. إيسوس بي خريستوس إبشيري إم إفنوتي في إيطاف ماسف خين بيت ليه إم. (المرد: يسوع المسيح ابن الله وُلد في بيت لحم.)</p>
+<p class="seg text-only"><span class="plus">+</span> إسمو إفنوتي خين ني إثؤواب تيرو إنطاف الليلويا. (سبحوا الله في جميع قديسيه هلليلويا.)</p>
+<p class="seg text-only"><span class="plus">+</span> إسمو إيروف خين بي طاجرو إنتيه تيف جوم الليلويا... (وتُكمل أرباع المزمور ١٥٠ بالمرد).</p>
+<p class="seg text-only"><span class="plus">+</span> (مديح التوزيع): ١- أنا أفتح فاي بمجد الله * وأرتل للمسيح على الدوام * لأنه أكمل وعده وأوفاه * في إيطاف ماسف خين بيت ليه إم.</p>
+<p class="seg text-only"><span class="plus">+</span> ٢- تراءى الملاك بصوت التهليل * وبشّر رعاة الأغنام * إثفيه إبجين ميسي إن إممانوئيل * في إيطاف ماسف خين بيت ليه إم.</p>
+<p class="seg text-only"><span class="plus">+</span> ٣- جميع اللغات تصرخ بصياح * المجد لله في العلا وعلى الأرض السلام * وفي الناس بهجة وأفراح * في إيطاف ماسف خين بيت ليه إم.</p></div>
     </section>
 <section class="hymn has-audio" id="n_khetam" data-has-audio="true">
       <div class="hymn-header">
@@ -793,90 +827,136 @@
     </section>
   </div>
 <div class="category-block" id="cat-kiahk">
-    <div class="category-banner">ألحان شهر كيهك (من الفهرس)</div>
+    <div class="category-banner">ألحان شهر كيهك (من الكتاب)</div>
     <section class="hymn no-audio" id="k_arbaa" data-has-audio="false">
       <div class="hymn-header">
-        <span class="status-pill pill-text">📄 بدون صوت</span>
+        <span class="status-pill pill-text">📄 كلمات فقط</span>
         <h2>أرباع الناقوس لشهر كيهك</h2>
       </div>
-      <div class="no-audio-box">📄 <strong>لسه من غير صوت:</strong> ص ٥ في كتاب كيهك والميلاد</div>
+      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
+        <div class="segments"><p class="seg text-only"><span class="plus">+</span> شيري غابرييل بي نيشتي إن آرشي آنجيلوس: شيري في إيه طاف هي شين نوفي: إم ماريا تي بارثينوس. (السلام لغبريال رئيس الملائكة العظيم، السلام للذي بشّر مريم العذراء.)</p>
+<p class="seg text-only"><span class="plus">+</span> شيري يوآنس بي نيشتي إم إبرودروموس: شيري بي أوويب إب سينجينيس: إن إممانوئيل. (السلام ليوحنا السابق العظيم، السلام للكاهن نسيب عمانوئيل.)</p>
+<p class="seg text-only"><span class="plus">+</span> آكي شين نوفي أون إنتي بارثينوس: جيه شيري ثي إثميه إن إهموت: إبتشويس نيه ميه تيه راميسي: إم إبسوتير إم بي كوزموس تيرف. (وبشرت أيضًا العذراء قائلًا: السلام لكِ يا ممتلئة نعمة، الرب معكِ، ستلدين مخلص العالم كله.)</p>
+<p class="seg text-only"><span class="plus">+</span> آري إبريسفيفين إيه إهري إيجون: أو بي آرشي آنجيلوس إثؤواب غابرييل بي فاي شين نوفي: إنتيف كانين نوفي نان إيفول. (اشفع فينا يا رئيس الملائكة الطاهر غبريال المبشّر ليغفر لنا خطايانا.)</p></div>
     </section>
 <section class="hymn no-audio" id="k_dox1" data-has-audio="false">
       <div class="hymn-header">
-        <span class="status-pill pill-text">📄 بدون صوت</span>
-        <h2>الذكصولوجيات الستة لشهر كيهك (١ إلى ٦)</h2>
+        <span class="status-pill pill-text">📄 كلمات فقط</span>
+        <h2>الذكصولوجية الأولى لشهر كيهك</h2>
       </div>
-      <div class="no-audio-box">📄 <strong>لسه من غير صوت:</strong> ص ٦–١٩ في كتاب كيهك والميلاد</div>
-    </section>
-<section class="hymn no-audio" id="k_mazmour" data-has-audio="false">
-      <div class="hymn-header">
-        <span class="status-pill pill-text">📄 بدون صوت</span>
-        <h2>مرد مزمور عشية وباكر لشهر كيهك</h2>
-      </div>
-      <div class="no-audio-box">📄 <strong>لسه من غير صوت:</strong> ص ٢٠ في كتاب كيهك والميلاد</div>
+      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
+        <div class="segments"><p class="seg text-only"><span class="plus">+</span> كيه غار آي شان صاجي إثفيتي: أو بي هارما إن شيروبيمي كون: بالاس ناخيسي آن إيه نيه: تين إير ماكاريزين إممو. (لأني إذا ما تكلمت من أجلكِ أيتها المركبة الشاروبيمية فإن لساني لا يتعب أبدًا في تطويبكِ.)</p>
+<p class="seg text-only"><span class="plus">+</span> جيه أونضوس غار تينا شيه ني: شا ني آفليو إنتيه إبئي إن دافيد: إن طاتشي إن أو إسمي إيفول هيطوطف: إثري صاجي إم بيه طايو. (لأني أمضي حقًا إلى ديار بيت داود لأحظى بصوت به أنطق بكرامتكِ.)</p>
+<p class="seg text-only"><span class="plus">+</span> جيه آ إفنوتي أوهي إيه راتف: خين ني ثوش إنتيه تي يوذي آ: آفتي إنتيف إسمي خين أو ثيه ليل: آ إتفيلي إن يودا شوبف إيه روس. (لأن الله وقف في حدود اليهودية وأعطى صوته بتهليل فقبله سبط يهوذا.)</p>
+<p class="seg text-only"><span class="plus">+</span> إتفيلي إن يودا تيه تي بارثينوس: ثي إيه طاس ميسي إم بين سوتير: أووه أون ميه نينصا إثريس ماسف: آس أوهي إس أوي إم بارثينوس. (العذراء هي سبط يهوذا التي ولدت مخلصنا وبعد ولادته أيضًا بقيت عذراء.)</p>
+<p class="seg text-only"><span class="plus">+</span> إيفول غار هيتين تي فوني إنتيه غابرييل بي آنجيلوس: تين تي نيه إم بي شيريه تيزموس: أو تي ثيؤطوكوس ماريا. (وبصوت الملاك غبريال نعطيكِ السلام يا والدة الإله مريم.)</p>
+<p class="seg text-only"><span class="plus">+</span> شيريه نيه إيفول هيتين إفنوتي: شيريه نيه إيفول هيتين غابرييل: شيريه نيه إيفول هيتوتين: جيه شيريه نيه تين تشيسي إممو. (السلام لكِ من قِبل الله، السلام لكِ من قِبل غبريال، السلام لكِ من قِبلنا، نعظمكِ قائلين السلام لكِ.)</p></div>
     </section>
 <section class="hymn no-audio" id="k_engeel_ab" data-has-audio="false">
       <div class="hymn-header">
-        <span class="status-pill pill-text">📄 بدون صوت</span>
-        <h2>مردات إنجيل عشية وباكر الآحاد الأربعة</h2>
+        <span class="status-pill pill-text">📄 كلمات فقط</span>
+        <h2>مردات إنجيل عشية وباكر الآحاد الأربعة لشهر كيهك</h2>
       </div>
-      <div class="no-audio-box">📄 <strong>لسه من غير صوت:</strong> ص ٢١–٢٣ في كتاب كيهك والميلاد</div>
+      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
+        <div class="segments"><p class="seg text-only"><span class="plus">+</span> (عشية الأحد ١): تين تيهو إيه روك أو بي خريستوس: إم إفريتي إيه طاك كو إيفول: إنتي إسهيمي إن ريف إرنوفي: كونان إيفول أو بي ماي رومي. (نطلب إليك أيها المسيح مثلما غفرت للمرأة الخاطئة اغفر لنا يا محب البشر.)</p>
+<p class="seg text-only"><span class="plus">+</span> (عشية الأحد ٢): يببيه تي إسهيمي إم بورني: آس ريمي ناهراك آكا إن إس نوفي: إثفيه فاي تي طوبه إمموك: موي ني إبتشويس إن أو إرمو أووى. (هذه المرأة الزانية بكت عندك غفرت خطاياها، لأجل هذا أطلب إليك أعطني يا رب دموعًا.)</p>
+<p class="seg text-only"><span class="plus">+</span> (عشية الأحد ٣): شومي غار إنتيه سيمون: ثي إيه طا شوبي خين بي إخموم: آف نوهيم إمموس أووه صاطوتس: آس أوهي آس شيمشي خين تيس جوم. (لأن حماة سمعان التي صارت في الحمى وفي الحال وقفت خدمت بقوة.)</p>
+<p class="seg text-only"><span class="plus">+</span> (عشية الأحد ٤): زيه أوش إنجيه ني إشفيري: ني إيه طاف إيري إم موؤ: تي ناهتي إيه طاف ميت جوري: جيه إنثوف بيه إبؤرو إنتيه إب أوأو. (كثيرة المعجزات التي صنعها، أؤمن بجبروته أنه ملك المجد.)</p>
+<p class="seg text-only"><span class="plus">+</span> (باكر الأحد ١): شوبي إيه روك إن نين إفشي: إم إفريتي إيه طاك شوب إيه روك: إنتي تيه بي إسنوتي إنتيه تي شيرا: جيه آنوك بيه بيك فوك آنوك. (اقبل إليك صلواتنا كما قبلت إليك فلسي الأرملة لأني أنا عبدك.)</p>
+<p class="seg text-only"><span class="plus">+</span> (باكر الأحد ٢): آف آموني إن نيه إمنوتي: آريه تي إيه روتي إيه خون إيه روف: كيه غار إنثوف بيه بين نوتي: أووه إبسوتير إنتيه أوأون نيفين. (أمسك بثدييك، أرضعتيه، وهو أيضًا إلهنا ومخلص كل أحد.)</p>
+<p class="seg text-only"><span class="plus">+</span> (باكر الأحد ٣): إك إسمارؤوت إبتشويس نوهيم إممون: إيفول ها ني إهفيؤوي إن آرشيه أوس: كاطا إفريتي إيه طاك نوهيم: إن إت شيري إنتي إسهيمي إن كانانيه أوس. (مبارك الرب نجّنا من أعمالنا الشريرة مثلما نجيت ابنة المرأة الكنعانية.)</p>
+<p class="seg text-only"><span class="plus">+</span> (باكر الأحد ٤): ذولوس نيفين نيم جيه أوآ: إف إيه كاف إن ني شيري إنتيه ني رومي: في إثنا جيه أو آبنفما إن نو كوناف إيفول: إيس جين تينو نيم شا إيفول. (وتجديف سيتركوها أبناء البشر، الذي سيجدف سوف يغفر له الروح من الآن وإلى الأبد.)</p></div>
     </section>
-<section class="hymn no-audio" id="k_hiten" data-has-audio="false">
+  </div>
+<div class="category-block" id="cat-khoulagy">
+    <div class="category-banner">الخولاجي المقدس (باب الألحان والتناول)</div>
+    <section class="hymn no-audio" id="kh_baraka" data-has-audio="false">
       <div class="hymn-header">
-        <span class="status-pill pill-text">📄 بدون صوت</span>
-        <h2>الهيتينيات لشهر كيهك</h2>
+        <span class="status-pill pill-text">📄 كلمات فقط</span>
+        <h2>لحن البركة (لحن الثالوث الأقدس)</h2>
       </div>
-      <div class="no-audio-box">📄 <strong>لسه من غير صوت:</strong> ص ٢٦ في كتاب كيهك والميلاد</div>
+      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
+        <div class="segments"><p class="seg text-only"><span class="plus">+</span> تين أوأوشت إم إفيوت إنتي بي أوأويني نيم بيف شيري إم مونوجينيس نيم بي إبنيفما إمباراكليتون تي إترياس إن أومو أوسيوس. (نسجد لآب النور وابنه الوحيد والروح القدس المعزي الثالوث المساوي.)</p></div>
     </section>
-<section class="hymn no-audio" id="k_ebraxis" data-has-audio="false">
+<section class="hymn no-audio" id="kh_berlex" data-has-audio="false">
       <div class="hymn-header">
-        <span class="status-pill pill-text">📄 بدون صوت</span>
-        <h2>مردات الإبركسيس للآحاد الأربعة في شهر كيهك</h2>
+        <span class="status-pill pill-text">📄 كلمات فقط</span>
+        <h2>برلكس السلام لمريم (شيري ماريا تي أورو)</h2>
       </div>
-      <div class="no-audio-box">📄 <strong>لسه من غير صوت:</strong> ص ٣٠–٣٢ في كتاب كيهك والميلاد</div>
+      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
+        <div class="segments"><p class="seg text-only"><span class="plus">+</span> شيري ماريا تي أورو تي قوآن آلو لي آن آت إير خيللو ثي إيتي إم بي أوأوي إير أوأوي إيروس آف جيم بي إسماه إنتي إبؤنه إنخيتس. (السلام لمريم الملكة التي هي مثل الكرمة، التي لم تشخ ولم تظمأ ولم يفلحها أحد ما وُجد فيها عنقود الحياة.)</p>
+<p class="seg text-only"><span class="plus">+</span> إبشيري إم إفنوتي خين أو ميثمي إي آف تشي ساركس خين تي بارثينوس. أسميسي إمموف أفسوتي إممون. آف كانين نوفي نان إيفول. (ابن الله بالحقيقة ذو القدرة، أتى وتجسد من العذراء ولدته وخلصنا نحن الأسرى وغفر لنا خطايانا المرة.)</p>
+<p class="seg text-only"><span class="plus">+</span> آري إبريسفيفين إيه إهري إيجون. أو تين تشويس إن نيف تيرين تي ثيؤطوكوس. ماريا إثماف إن إيسوس بي إخرستوس. إنتيف كانين نوفي نان إيفول. (اشفعي فينا يا سيدتنا كلنا السيدة والدة الإله مريم أم يسوع المسيح ليغفر لنا خطايانا.)</p></div>
     </section>
-<section class="hymn no-audio" id="k_batshois" data-has-audio="false">
+<section class="hymn no-audio" id="kh_ayad" data-has-audio="false">
       <div class="hymn-header">
-        <span class="status-pill pill-text">📄 بدون صوت</span>
-        <h2>محير باتشويس لشهر كيهك</h2>
+        <span class="status-pill pill-text">📄 كلمات فقط</span>
+        <h2>لحن الأعياد (إفلوجيمينوس أو إرخومينوس)</h2>
       </div>
-      <div class="no-audio-box">📄 <strong>لسه من غير صوت:</strong> ص ٣٣ في كتاب كيهك والميلاد</div>
+      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
+        <div class="segments"><p class="seg text-only"><span class="plus">+</span> إفلوجيمينوس أو إرخومينوس إن أو نوماتي كيريو بالين إن أو نوماتي كيريو. (مبارك الآتي باسم الرب وأيضًا باسم الرب.)</p>
+<p class="seg text-only"><span class="plus">+</span> أوصانا تو إيو دافيد بالين تو إيو دافيد. أوصانا إن تيس إبسيس تيس بالين إن تيس إبسيس تيس. (أوصنا لابن داود، أوصنا في الأعالي.)</p>
+<p class="seg text-only"><span class="plus">+</span> أوصانا فاسيلي تو إسرائيل. تين إير إبسالمين إن جو إمموس جيه الليلويا (٣). بي أوأو فا بين نوتي بي. (أوصنا ملك إسرائيل، فلنرتل قائلين هلليلويا، المجد لإلهنا.)</p>
+<p class="seg text-only"><span class="plus">+</span> إفلوجيمينوس أو إرخومينوس خين إفران إم إبتشويس إنتي ني جوم. (مبارك الآتي باسم رب القوات.)</p></div>
     </section>
-<section class="hymn no-audio" id="k_maro" data-has-audio="false">
+<section class="hymn no-audio" id="kh_ispatir" data-has-audio="false">
       <div class="hymn-header">
-        <span class="status-pill pill-text">📄 بدون صوت</span>
-        <h2>مارو تشاسف + مرد إنجيل قداس الآحاد الأربعة</h2>
+        <span class="status-pill pill-text">📄 كلمات فقط</span>
+        <h2>آمين إسباتير (بعد دورة الحمل)</h2>
       </div>
-      <div class="no-audio-box">📄 <strong>لسه من غير صوت:</strong> ص ٣٥–٣٨ في كتاب كيهك والميلاد</div>
+      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
+        <div class="segments"><p class="seg text-only"><span class="plus">+</span> آمين آمين آمين. إيس باتير آجيوس إيس إيوس آجيوس إن إبنيفما آجيون آمين. (آمين، واحد هو الآب القدوس، واحد هو الابن القدوس، واحد هو الروح القدس آمين.)</p>
+<p class="seg text-only"><span class="plus">+</span> إس شوب نيماك إنجي تي أرشي خين إب إيهوؤ إنتي تيك جوم... (معك الرياسة في يوم قوتك في بهاء القديسين من البطن قبل كوكب الصبح ولدتك.)</p>
+<p class="seg text-only"><span class="plus">+</span> آف أورك إنجي إبتشويس أووه إنتيف أو أوم إيهثيف جيه إنثوك بي إف أوويب شا إينيه كاطا إبتاكسيس إم ميلشيساديك. (أقسم الرب ولن يندم أنك أنت الكاهن إلى الأبد على طقس ملكي صادق.)</p></div>
     </section>
-<section class="hymn no-audio" id="k_aspasmos_a" data-has-audio="false">
+<section class="hymn no-audio" id="kh_epouro" data-has-audio="false">
       <div class="hymn-header">
-        <span class="status-pill pill-text">📄 بدون صوت</span>
-        <h2>آسبازموس آدام للآحاد الأربعة في شهر كيهك</h2>
+        <span class="status-pill pill-text">📄 كلمات فقط</span>
+        <h2>يا ملك السلام — إبؤرو (الكامل)</h2>
       </div>
-      <div class="no-audio-box">📄 <strong>لسه من غير صوت:</strong> ص ٣٨–٤٥ في كتاب كيهك والميلاد</div>
+      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
+        <div class="segments"><p class="seg text-only"><span class="plus">+</span> إبؤرو إنتي تي هيريني موي نان إنتيك هيريني سيم ني نان إنتيك هيريني كانين نوفي نان إيفول. (يا ملك السلام أعطنا سلامك قرر لنا سلامك واغفر لنا خطايانا.)</p>
+<p class="seg text-only"><span class="plus">+</span> جور إيفول إن ني جاجي إنتي تي إكليسيا آري صوبت إيروس إننيسكيم شا إينيه. (فرق أعداء الكنيسة وحصنها فلا تتزعزع إلى الأبد.)</p>
+<p class="seg text-only"><span class="plus">+</span> إممانوئيل بين نوتي خين تين ميتي تينو خين إب أوأو إنتي بيف يوت نيم بي إبنيفما إثؤواب. (عمانوئيل إلهنا في وسطنا الآن بمجد أبيه والروح القدس.)</p>
+<p class="seg text-only"><span class="plus">+</span> إنتيف إزمو إيرون تيرين إنتيف طوفو إننين هيت إنتيف طالتشو إن ني شوني إنتي نين إبسيكي نيم نين سوما. (ليباركنا كلنا ويطهر قلوبنا ويشفي أمراض نفوسنا وأجسادنا.)</p></div>
     </section>
-<section class="hymn no-audio" id="k_aspasmos_w" data-has-audio="false">
+<section class="hymn no-audio" id="kh_marad_ebraxis" data-has-audio="false">
       <div class="hymn-header">
-        <span class="status-pill pill-text">📄 بدون صوت</span>
-        <h2>الآسبازموس الواطس (الأول والثاني والثالث)</h2>
+        <span class="status-pill pill-text">📄 كلمات فقط</span>
+        <h2>مردات الإبركسيس السنوي وفي الأعياد (من الخولاجي)</h2>
       </div>
-      <div class="no-audio-box">📄 <strong>لسه من غير صوت:</strong> ص ٤٦–٥٠ في كتاب كيهك والميلاد</div>
+      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
+        <div class="segments"><p class="seg text-only"><span class="plus">+</span> (السنوي): شيري ني ماريا تي إتشرومبي إثنيسوس ثي إيطاس ميسي نان إم إفنوتي بي لوغوس. (السلام لك يا مريم الحمامة الحسنة التي ولدت لنا الله الكلمة.)</p>
+<p class="seg text-only"><span class="plus">+</span> (النيروز): إزمو إبي إكلوم إنتي تي رومبي هيتين تيك ميت إخرستوس إبتشويس ني ياروؤ نيم ني مومي نيم ني سيتي نيم ني كاربوس. (بارك إكليل السنة بصلاحك يا رب الأنهار والعيون والزروع والثمار.)</p>
+<p class="seg text-only"><span class="plus">+</span> (عيد يوحنا والغطاس): شيري يوآنس بي نيشتي إم إبرودروموس شيري بي أوويب إب سينجينيس إن إممانوئيل. (السلام ليوحنا السابق العظيم السلام للكاهن نسيب عمانوئيل.)</p>
+<p class="seg text-only"><span class="plus">+</span> (أعياد الصليب): شيري بي إسطافروس في إيطاف إيش باشويس إيروف شا إنتيف سوتي إممون إيفول خين نين نوفي. (السلام للصليب الذي صلب عليه ربي حتى خلصنا من خطايانا.)</p>
+<p class="seg text-only"><span class="plus">+</span> (شهر كيهك والملاك غبريال): شيري غابرييل بي نيشتي إن آرشي آنجيلوس شيري في إيطاف هي شين نوفي إم ماريا تي بارثينوس. (السلام لغبريال رئيس الملائكة العظيم، السلام للذي بشر مريم العذراء.)</p>
+<p class="seg text-only"><span class="plus">+</span> (أحد الشعانين): أوصانا خين ني إتشوسي فاي بي إبؤرو إم بي إسرائيل إف إزمارؤوت إنجي في إثنيو خين إفران إم إبتشويس إنتي ني جوم. (أوصنا في الأعالي هذا هو ملك إسرائيل مبارك الآتي باسم رب القوات.)</p>
+<p class="seg text-only"><span class="plus">+</span> (عيد القيامة): شيري تيف آناستاسيس إيطاف تونف إيفول خين ني إثموؤوت شا إنتيف سوتي إممون إيفول خين نين نوفي. (السلام لقيامته لما قام من الأموات حتى خلصنا من خطايانا.)</p>
+<p class="seg text-only"><span class="plus">+</span> (عيد الصعود): شيري تيف آناليم إبسيس آف شيناف إيه إبشوي إيه ني فيؤوي آف أوأورب نان إم بي باراكليتون بي إبنيفما إنتي تي ميثمي. (السلام لصعوده صعد إلى السماوات وأرسل لنا المعزي روح الحق.)</p></div>
     </section>
-<section class="hymn no-audio" id="k_tawzia" data-has-audio="false">
+<section class="hymn no-audio" id="kh_kiahk_aspasmos" data-has-audio="false">
       <div class="hymn-header">
-        <span class="status-pill pill-text">📄 بدون صوت</span>
-        <h2>التوزيع الكيهكي (بالأيام والآحاد) + مدائح التوزيع</h2>
+        <span class="status-pill pill-text">📄 كلمات فقط</span>
+        <h2>أسبسمس آدام وواطس لشهر كيهك (من الخولاجي)</h2>
       </div>
-      <div class="no-audio-box">📄 <strong>لسه من غير صوت:</strong> ص ٥١–٨٣ في كتاب كيهك والميلاد</div>
+      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
+        <div class="segments"><p class="seg text-only"><span class="plus">+</span> (أسبسمس آدام): زخارياس بي أوويب إبشيري إم فاراشياس إفكي خين بي إرفي إفتالي أو إستوي نوفي إيه إبشوي إيطاف ناف إيه بي أوأويني إتكي خين بيف هو أفثير هوتي أووه آف هي خاراتو إن نيف تشالافج. هيتين ني إبريسفيا...</p>
+<p class="seg text-only"><span class="plus">+</span> (زكريا الكاهن ابن براخيا بينما هو في الهيكل يرفع البخور لما رأى النور الكائن في وجهه خاف وسقط تحت رجليه. بشفاعات...)</p>
+<p class="seg text-only"><span class="plus">+</span> (أسبسمس واطس): غافريئيل أنجيلوس آف هي شين نوفي إنتي بارثينوس جيه شيري ثي إثميه إن إهموت أووه إبتشويس شوب نيميه. تيرا إرفوكي أووه إنتي ميسي إن أو شيري إف إيه موتي إيه بيف ران جيه إيسوس. الليلويا (٣) بي ميسي إيفول خين إفيوت خاجوؤ إن ني أوؤن تيرو سوتي إممون أووه ناي نان.</p></div>
     </section>
-<section class="hymn no-audio" id="k_khetam" data-has-audio="false">
+<section class="hymn no-audio" id="kh_taranim" data-has-audio="false">
       <div class="hymn-header">
-        <span class="status-pill pill-text">📄 بدون صوت</span>
-        <h2>قانون الختام في شهر كيهك</h2>
+        <span class="status-pill pill-text">📄 كلمات فقط</span>
+        <h2>ترانيم التناول والقيامة (من آخر الخولاجي)</h2>
       </div>
-      <div class="no-audio-box">📄 <strong>لسه من غير صوت:</strong> ص ٨٤ في كتاب كيهك والميلاد</div>
+      <div class="no-audio-banner">📄 بدون تسجيل صوتي حاليًا — ابعت الصوت وهنربطه بالكلمات فورًا</div>
+        <div class="segments"><p class="seg text-only"><span class="plus">+</span> (قرار ترنيمة التناول ١): أوصنا يا ابن داود يا من أتحفنا بالجود * وأعطانا خبز الخلود أوصنا في الأعالي.</p>
+<p class="seg text-only"><span class="plus">+</span> ١- هذا هو سر الأسرار، هذا هو فخر الأبرار * هذا هو فرح الأطهار، هذا هو السر العالي.</p>
+<p class="seg text-only"><span class="plus">+</span> ٢- هذا هو خبز السماء، هذا هو قوت الحكماء * هذا هو حياة الفهماء، من يناله لا يبالي.</p>
+<p class="seg text-only"><span class="plus">+</span> (ترنيمة التناول ٢): إن فادينا دعانا كلنا نحيا به * معطيًا عهدًا جديدًا ضمن سر حبه.</p>
+<p class="seg text-only"><span class="plus">+</span> أخذ الخبز وباركه ثم شكرا * جسدي هذا كلوه قال ذا وكسرا.</p>
+<p class="seg text-only"><span class="plus">+</span> (ترنيمة القيامة): يا ربنا مولى السلام ثبّته فينا على الدوام. ١- يا بيعة مطهرة وبالمزايا مزهرة * الرسولية الظافرة المستقيمة النظام. ٢- يا بيعة قد أسست من المسيح شيدت * بدمه قد أصبغت قومي افرحي بالذي قام.</p></div>
     </section>
   </div>
   </main>
@@ -936,8 +1016,7 @@
     });
   });
 
-  // Audio playback, click-to-seek, and loop segment toggle
-  const activeLoops = {}; // audioId -> { enabled, start, end }
+  const activeLoops = {};
   const audios = document.querySelectorAll('audio');
 
   audios.forEach(audio => {
@@ -981,7 +1060,7 @@
     });
   });
 
-  document.querySelectorAll('.seg').forEach(seg => {
+  document.querySelectorAll('.seg:not(.text-only)').forEach(seg => {
     seg.addEventListener('click', () => {
       const audioId = seg.dataset.audio;
       const audio = document.getElementById(audioId);
