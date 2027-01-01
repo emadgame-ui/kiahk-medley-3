@@ -103,36 +103,6 @@
     --track: #252830;
     --input-bg: #0f1014;
   }
-  body[data-mode="dark"][data-dark-theme="crimson"] {
-    --bg: #070709;
-    --bg-glow: radial-gradient(circle at 80% 0%, rgba(166, 28, 44, 0.26), transparent 45%), radial-gradient(circle at 15% 90%, rgba(245, 215, 142, 0.12), transparent 50%);
-    --panel: #14151a;
-    --sidebar: #0d0e12;
-    --header: rgba(12, 13, 17, 0.88);
-    --banner-bg: linear-gradient(120deg, #6e121d 0%, #9c1b2a 50%, #5e0e18 100%);
-    --banner-text: #fff7e6;
-    --accent: #9c1b2a;
-    --accent-dark: #5e0e18;
-    --gold: #f5d78e;
-    --gold-soft: #e0c580;
-    --line: rgba(245, 215, 142, 0.22);
-    --line-strong: rgba(245, 215, 142, 0.85);
-    --text: #f5f6fa;
-    --muted: #a8aec0;
-    --active-bg: linear-gradient(90deg, rgba(156, 27, 42, 0.36), rgba(245, 215, 142, 0.08));
-    --track: #1f222a;
-    --input-bg: #0c0d11;
-  }
-  body[data-mode="dark"][data-dark-theme="crimson"] .hymn:not(.focused) {
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.045) 0%, rgba(20, 21, 26, 0.80) 40%, rgba(20, 21, 26, 0.88) 100%);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: inset 0 1px 0 rgba(245, 215, 142, 0.16), 0 8px 24px rgba(0, 0, 0, 0.38);
-  }
-  body[data-mode="dark"][data-dark-theme="crimson"] .category-banner {
-    border: 1.5px solid var(--line-strong);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
-  }
   * { box-sizing: border-box; }
   html, body {
     margin: 0;
@@ -1549,15 +1519,17 @@
       <button type="button" id="closeSettingsBtn" class="toggle-btn" style="padding:2px 10px;">✕</button>
     </h3>
     <div class="setting-row">
-      <span>🌙 الوضع الداكن</span>
-      <button type="button" id="darkModeToggle" class="toggle-btn">متوقف ☀️</button>
+      <span>🌓 المظهر</span>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="toggle-btn mode-btn on" data-mode="light">☀️ أبيض</button>
+        <button type="button" class="toggle-btn mode-btn" data-mode="dark">🌙 داكن</button>
+      </div>
     </div>
-    <div class="setting-row">
+    <div class="setting-row" id="darkThemeRow" hidden>
       <span>🎨 ثيم الدارك</span>
       <div style="display:flex;gap:6px;">
         <button type="button" class="toggle-btn theme-btn on" data-dark-theme="royal">ملكي</button>
         <button type="button" class="toggle-btn theme-btn" data-dark-theme="calm">هادئ</button>
-        <button type="button" class="toggle-btn theme-btn" data-dark-theme="crimson">قرمزي</button>
       </div>
     </div>
     <div class="setting-row">
@@ -2024,18 +1996,19 @@
       }
     });
   });
-  // Settings: Light/Dark Mode (independent) & Dark Themes (royal, calm, crimson) & Font Size
+  // Settings: Light/Dark Mode & Dark Themes (royal, calm) & Font Size
   const settingsModal = document.getElementById('settingsModal');
-  const darkBtn = document.getElementById('darkModeToggle');
+  const modeBtns = document.querySelectorAll('.mode-btn');
+  const darkThemeRow = document.getElementById('darkThemeRow');
   const themeBtns = document.querySelectorAll('.theme-btn');
   const sizeBtns = document.querySelectorAll('.font-size-btn');
-  const VALID_DARK_THEMES = new Set(['royal', 'calm', 'crimson']);
+  const VALID_DARK_THEMES = new Set(['royal', 'calm']);
 
   function applyMode(mode) {
     const m = mode === 'dark' ? 'dark' : 'light';
     document.body.setAttribute('data-mode', m);
-    darkBtn.classList.toggle('on', m === 'dark');
-    darkBtn.textContent = m === 'dark' ? 'مفعّل 🌙' : 'متوقف ☀️';
+    modeBtns.forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+    if (darkThemeRow) darkThemeRow.hidden = (m !== 'dark');
     try {
       localStorage.setItem('kiahk_mode', m);
       localStorage.setItem('kiahk_dark', m === 'dark' ? '1' : '0');
@@ -2059,10 +2032,7 @@
   settingsModal.addEventListener('click', (e) => {
     if (e.target === settingsModal) settingsModal.classList.remove('open');
   });
-  darkBtn.addEventListener('click', () => {
-    const next = document.body.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
-    applyMode(next);
-  });
+  modeBtns.forEach(b => b.addEventListener('click', () => applyMode(b.dataset.mode)));
   themeBtns.forEach(b => b.addEventListener('click', () => applyDarkTheme(b.dataset.darkTheme)));
   sizeBtns.forEach(b => b.addEventListener('click', () => applyScale(b.dataset.scale)));
 
@@ -2477,7 +2447,7 @@
     });
     const list = Array.from(urls);
     try {
-      const cache = await caches.open('kiahk-alhan-v13');
+      const cache = await caches.open('kiahk-alhan-v14');
       let done = 0;
       let cachedCount = 0;
       for (const u of list) {
