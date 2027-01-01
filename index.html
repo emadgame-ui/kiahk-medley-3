@@ -714,11 +714,11 @@
       <audio id="audio-hz-epouro" controls preload="none" src="audio/09%20-%20Lahn%20Epouro%20el-Farayhi.mp3"></audio>
       <div class="loop-bar">
         <div class="card-actions" style="margin-bottom:0;">
-          <button type="button" class="loop-btn" data-audio="audio-hz-epouro">🔁 عيد الجزء: <span class="loop-state">مقفول</span></button>
+          <button type="button" class="loop-btn" data-audio="audio-hz-epouro">🔁 تكرار المقطع: <span class="loop-state">متوقف</span></button>
           <button type="button" class="action-btn hide-audio-btn">🔇 إخفاء الصوت</button>
-          <button type="button" class="action-btn focus-hymn-btn">⛶ تكبير اللحن</button>
+          <button type="button" class="action-btn focus-hymn-btn">⛶ عرض كامل</button>
         </div>
-        <span class="hint">دوس على أي سطر لتشغيله فورًا</span>
+        <span class="hint">اضغط على أي سطر للتشغيل</span>
       </div>
       <div class="segments hazzat-text">
         <p class="seg" data-audio="audio-hz-epouro" data-start="0" data-end="22.5"><span class="plus">❖</span> إبؤرو <span class="hz">/</span> إنتيه <span class="hz">/</span> تي <span class="hz">أ</span> <span class="hz">\\\\\\</span> <span class="hz">\\↗\\</span> هيريـ <span class="hz">\\</span> إ <span class="hz">\\\\</span></p>
@@ -740,11 +740,11 @@
       <audio id="audio-hz-aspasmos" controls preload="none" src="audio/20%20-%20Epouro%20and%20Aspasmos%20Hazzat.mp3"></audio>
       <div class="loop-bar">
         <div class="card-actions" style="margin-bottom:0;">
-          <button type="button" class="loop-btn" data-audio="audio-hz-aspasmos">🔁 عيد الجزء: <span class="loop-state">مقفول</span></button>
+          <button type="button" class="loop-btn" data-audio="audio-hz-aspasmos">🔁 تكرار المقطع: <span class="loop-state">متوقف</span></button>
           <button type="button" class="action-btn hide-audio-btn">🔇 إخفاء الصوت</button>
-          <button type="button" class="action-btn focus-hymn-btn">⛶ تكبير اللحن</button>
+          <button type="button" class="action-btn focus-hymn-btn">⛶ عرض كامل</button>
         </div>
-        <span class="hint">دوس على أي سطر لتشغيله فورًا</span>
+        <span class="hint">اضغط على أي سطر للتشغيل</span>
       </div>
       <div class="segments hazzat-text">
         <p class="seg" data-audio="audio-hz-aspasmos" data-start="0" data-end="3"><span class="plus">❖</span> كيرياليسون.</p>
@@ -781,8 +781,8 @@
       <button type="button" id="closeSettingsBtn" class="toggle-btn" style="padding:2px 10px;">✕</button>
     </h3>
     <div class="setting-row">
-      <span>🌙 الوضع الليلي (Dark Mode)</span>
-      <button type="button" id="darkModeToggle" class="toggle-btn">مقفول</button>
+      <span>🌙 الوضع الداكن</span>
+      <button type="button" id="darkModeToggle" class="toggle-btn">متوقف ☀️</button>
     </div>
     <div class="setting-row">
       <span>🔠 حجم الخط</span>
@@ -857,7 +857,7 @@
     totalAll += c.hymns.length;
     totalAudio += c.hymns.filter(h => h.file).length;
   });
-  document.getElementById('hymnsStats').textContent = `🎧 ${totalAudio} بالصوت • 📄 ${totalAll - totalAudio} كلمات فقط`;
+  document.getElementById('hymnsStats').textContent = `🎧 ${totalAudio} بالصوت • 📄 ${totalAll - totalAudio} نص فقط`;
 
   document.getElementById('hymnsNav').innerHTML = hymnsCats.map(cat => `
     <div class="nav-group">
@@ -880,17 +880,17 @@
           ? `<audio id="audio-${h.id}" controls preload="none" src="${encodeURI(h.file)}"></audio>
              <div class="loop-bar">
                <div class="card-actions" style="margin-bottom:0;">
-                 <button type="button" class="loop-btn" data-audio="audio-${h.id}">🔁 عيد الجزء: <span class="loop-state">مقفول</span></button>
+                 <button type="button" class="loop-btn" data-audio="audio-${h.id}">🔁 تكرار المقطع: <span class="loop-state">متوقف</span></button>
                  <button type="button" class="action-btn hide-audio-btn">🔇 إخفاء الصوت</button>
-                 <button type="button" class="action-btn focus-hymn-btn">⛶ تكبير اللحن</button>
+                 <button type="button" class="action-btn focus-hymn-btn">⛶ عرض كامل</button>
                </div>
-               <span class="hint">دوس على أي سطر لتشغيله فورًا</span>
+               <span class="hint">اضغط على أي سطر للتشغيل</span>
              </div>
              <div class="segments">
                ${h.segments.map((s, i) => `<p class="seg" data-audio="audio-${h.id}" data-start="${s.start}" data-end="${s.end}" id="seg-${h.id}-${i}">${fmt(s.text)}</p>`).join('')}
              </div>`
           : `<div class="card-actions">
-               <button type="button" class="action-btn focus-hymn-btn">⛶ تكبير اللحن</button>
+               <button type="button" class="action-btn focus-hymn-btn">⛶ عرض كامل</button>
              </div>
              <div class="segments">
                ${(h.lines || []).map(l => `<p class="seg text-only">${fmt(l)}</p>`).join('')}
@@ -899,7 +899,7 @@
           <div class="hymn-header">
             <img src="images/logo-church.jpg" alt="شعار الكنيسة" class="card-logo" />
             <div class="hymn-header-center">
-              <span class="status-pill ${hasAudio ? 'pill-audio' : 'pill-text'}">${hasAudio ? '🎧 بالصوت' : '📄 كلمات فقط'}</span>
+              <span class="status-pill ${hasAudio ? 'pill-audio' : 'pill-text'}">${hasAudio ? '🎧 صوت وكلمات' : '📄 نص فقط'}</span>
               <h2>${h.title}</h2>
             </div>
             <img src="images/logo-choir.jpg" alt="شعار الخورس" class="card-logo" />
@@ -983,7 +983,7 @@
       const state = activeLoops[audioId];
       state.enabled = !state.enabled;
       btn.classList.toggle('active', state.enabled);
-      btn.querySelector('.loop-state').textContent = state.enabled ? 'شغّال' : 'مقفول';
+      btn.querySelector('.loop-state').textContent = state.enabled ? 'مفعّل' : 'متوقف';
       if (state.enabled && state.end <= state.start) {
         const firstSeg = document.querySelector('.seg[data-audio="' + audioId + '"]');
         if (firstSeg) {
@@ -1111,7 +1111,7 @@
   function applyTheme(isDark) {
     document.body.classList.toggle('dark', isDark);
     darkBtn.classList.toggle('on', isDark);
-    darkBtn.textContent = isDark ? 'شغّال 🌙' : 'مقفول ☀️';
+    darkBtn.textContent = isDark ? 'مفعّل 🌙' : 'متوقف ☀️';
     try { localStorage.setItem('kiahk_dark', isDark ? '1' : '0'); } catch {}
   }
   function applyScale(scale) {
@@ -1143,7 +1143,7 @@
       const isFocused = card.classList.toggle('focused');
       document.body.classList.toggle('hymn-focus-mode', isFocused);
       focusBtn.classList.toggle('active', isFocused);
-      focusBtn.textContent = isFocused ? '✕ رجوع' : '⛶ تكبير اللحن';
+      focusBtn.textContent = isFocused ? '✕ إغلاق' : '⛶ عرض كامل';
       if (isFocused) card.scrollTop = 0;
       return;
     }
