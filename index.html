@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="theme-color" content="#b91c1c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>خورس Ⲥ̀ⲙⲟⲩ ⲉ̀Ⲡ̀ϭⲟⲓⲥ</title>
@@ -1577,9 +1580,9 @@
   </div>
 </div>
 
-<script src="data/hymns_data.js"></script>
-<script src="data/khoulagy_data.js"></script>
-<script src="data/lame.min.js"></script>
+<script src="data/hymns_data.js?v=16"></script>
+<script src="data/khoulagy_data.js?v=16"></script>
+<script src="data/lame.min.js?v=16"></script>
 <script>
 (function() {
   function fmt(t) {
@@ -2414,7 +2417,9 @@
 
   // PWA Service Worker + Automatic Offline audio downloader + Install prompt
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=16', { updateViaCache: 'none' }).then((reg) => {
+      try { reg.update(); } catch {}
+    }).catch(() => {});
   }
   let deferredInstallPrompt = null;
   const installRow = document.getElementById('installAppRow');
@@ -2447,7 +2452,7 @@
     });
     const list = Array.from(urls);
     try {
-      const cache = await caches.open('kiahk-alhan-v15');
+      const cache = await caches.open('kiahk-alhan-v16');
       let done = 0;
       let cachedCount = 0;
       for (const u of list) {

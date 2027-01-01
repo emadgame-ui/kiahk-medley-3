@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kiahk-alhan-v15';
+const CACHE_NAME = 'kiahk-alhan-v16';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -65,7 +65,7 @@ self.addEventListener('fetch', (event) => {
   const isAppShell = req.mode === 'navigate' || /\.(html|js|webmanifest)(\?.*)?$/i.test(url.pathname) || url.pathname.endsWith('/');
   if (isAppShell) {
     event.respondWith(
-      fetch(req).then((resp) => {
+      fetch(req, { cache: 'no-store' }).then((resp) => {
         if (resp && resp.status === 200) {
           const clone = resp.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
