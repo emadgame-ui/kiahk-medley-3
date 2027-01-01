@@ -893,9 +893,269 @@
     .kh-cop { border-right: 1.5px solid var(--border); padding-right: 8px; border-top: none; padding-top: 0; }
     .kh-toolbar { top: 48px; padding: 6px 8px; }
   }
+  /* Chorus Samou E-Pchois 3D Splash Screen */
+  body.splash-active {
+    overflow: hidden !important;
+    height: 100dvh;
+  }
+  .splash-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 100dvh;
+    background: radial-gradient(circle at 50% 42%, #ffffff 0%, #fffdf8 58%, #fef2f2 100%);
+    box-shadow: inset 0 0 0 6px #ffffff, inset 0 0 0 9px rgba(185, 28, 28, 0.85);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(14px, 3vh, 26px);
+    padding: clamp(16px, 4vw, 32px);
+    overflow: hidden;
+    transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .splash-overlay.is-exiting {
+    opacity: 0;
+    transform: scale(1.03);
+    pointer-events: none;
+  }
+  .splash-overlay[hidden] {
+    display: none !important;
+  }
+  .splash-stage {
+    perspective: 1200px;
+    transform-style: preserve-3d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .splash-camera {
+    position: relative;
+    width: clamp(270px, 78vw, 430px);
+    aspect-ratio: 1 / 1;
+    transform-style: preserve-3d;
+    transform: scale(1.16) translate3d(0, 10px, 0);
+    transition: transform 820ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+  .splash-overlay.is-pulled-back .splash-camera {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  .splash-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+  .splash-vestment {
+    opacity: 0;
+    transform: translate3d(0, -115vh, 140px) rotateX(52deg) rotateY(-20deg) rotateZ(-8deg);
+    transition: transform 1120ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease;
+    filter: drop-shadow(0 18px 26px rgba(153, 27, 27, 0.20));
+  }
+  .splash-overlay.is-landed .splash-vestment {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  .vestment-glint {
+    opacity: 0;
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  .splash-overlay.is-landed .vestment-glint {
+    animation: goldGlint 950ms cubic-bezier(0.22, 1, 0.36, 1) 720ms 1 forwards;
+  }
+  @keyframes goldGlint {
+    0% { opacity: 0; transform: translateX(-120%) skewX(-22deg); }
+    35% { opacity: 0.72; }
+    100% { opacity: 0; transform: translateX(145%) skewX(-22deg); }
+  }
+  .splash-notes,
+  .splash-word {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.95);
+    transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .splash-notes {
+    transform: translate3d(0, -12px, 0) scale(0.88);
+  }
+  .splash-overlay.is-pulled-back .splash-notes {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition-delay: 160ms;
+  }
+  .splash-overlay.is-pulled-back .splash-word-chorus {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition-delay: 300ms;
+  }
+  .splash-overlay.is-pulled-back .splash-word-cmou {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition-delay: 460ms;
+  }
+  .splash-overlay.is-pulled-back .splash-word-pchois {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition-delay: 620ms;
+  }
+  .splash-overlay.is-pulled-back .splash-word-sub {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition-delay: 780ms;
+  }
+  .splash-cta {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    pointer-events: none;
+    border: 2px solid #991b1b;
+    background: linear-gradient(135deg, #c81e2b 0%, #991b1b 100%);
+    color: #fff;
+    font-family: "Cairo", Tahoma, sans-serif;
+    font-weight: 800;
+    font-size: clamp(17px, 2.8vw, 21px);
+    padding: clamp(10px, 1.8vh, 13px) clamp(28px, 6vw, 44px);
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(185, 28, 28, 0.28), 0 0 0 3px rgba(245, 197, 24, 0.45);
+    transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+    will-change: opacity, transform;
+  }
+  .splash-overlay.is-ready .splash-cta {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    pointer-events: auto;
+  }
+  .splash-cta:hover {
+    transform: translate3d(0, -2px, 0);
+    box-shadow: 0 14px 32px rgba(185, 28, 28, 0.36), 0 0 0 4px rgba(245, 197, 24, 0.72);
+  }
+  .splash-cta:active {
+    transform: scale(0.97);
+  }
+  .splash-cta:focus-visible {
+    outline: 3px solid #1e3a6d;
+    outline-offset: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .splash-vestment, .splash-camera, .splash-notes, .splash-word, .splash-cta, .splash-overlay {
+      transition: none !important;
+      animation: none !important;
+      transform: none !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+    }
+    .vestment-glint { display: none !important; }
+  }
 </style>
 </head>
-<body>
+<body class="splash-active">
+<div class="splash-overlay" id="splashOverlay" role="dialog" aria-modal="true" aria-label="شاشة بداية خورس إسمو إبشويس">
+  <div class="splash-stage">
+    <div class="splash-camera" dir="ltr">
+      <!-- 1. Liturgical Vestment / Scarf SVG (3D drop-in from -115vh + gold glint) -->
+      <svg class="splash-layer splash-vestment" viewBox="0 0 500 500" aria-hidden="true">
+        <defs>
+          <clipPath id="vestmentClip">
+            <path d="M135 110 L185 110 L185 430 L135 430 Z" />
+            <path d="M185 118 L244 236 L256 226 L195 118 Z" />
+            <path d="M236 222 C276 205, 294 125, 294 26 L342 46 C334 166, 296 250, 244 242 Z" />
+          </clipPath>
+          <linearGradient id="crimsonGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#d62229"/>
+            <stop offset="100%" stop-color="#a8161d"/>
+          </linearGradient>
+          <linearGradient id="glintGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="rgba(255,235,130,0)"/>
+            <stop offset="50%" stop-color="rgba(255,244,175,0.65)"/>
+            <stop offset="100%" stop-color="rgba(255,235,130,0)"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Back diagonal fold under the shoulder curve -->
+        <path d="M183 114 L254 232 L242 238 L183 176 Z" fill="#8f1217" stroke="#f5d11d" stroke-width="2.5" stroke-linejoin="round"/>
+
+        <!-- Vertical left strap with gold trim -->
+        <rect x="135" y="108" width="52" height="322" rx="3" fill="url(#crimsonGrad)" stroke="#f5d11d" stroke-width="7"/>
+
+        <!-- Bottom fringe tassels -->
+        <g stroke="#f5d11d" stroke-width="2.2" stroke-linecap="round">
+          <line x1="138" y1="432" x2="138" y2="452"/><line x1="143" y1="432" x2="143" y2="452"/>
+          <line x1="148" y1="432" x2="148" y2="452"/><line x1="153" y1="432" x2="153" y2="452"/>
+          <line x1="158" y1="432" x2="158" y2="452"/><line x1="163" y1="432" x2="163" y2="452"/>
+          <line x1="168" y1="432" x2="168" y2="452"/><line x1="173" y1="432" x2="173" y2="452"/>
+          <line x1="178" y1="432" x2="178" y2="452"/><line x1="183" y1="432" x2="183" y2="452"/>
+        </g>
+
+        <!-- Sweeping upper-right vestment tail with gold trim -->
+        <path d="M238 228 C276 206, 294 128, 295 26 L342 46 C333 174, 294 248, 245 236 Z" fill="url(#crimsonGrad)" stroke="#f5d11d" stroke-width="7" stroke-linejoin="round"/>
+
+        <!-- Bottom gold Coptic cross -->
+        <g transform="translate(161, 366)" fill="#f5d11d">
+          <polygon points="-4,-15 4,-15 2,-4 15,-4 15,4 2,2 4,15 -4,15 -2,2 -15,4 -15,-4 -2,-2"/>
+          <circle cx="0" cy="-14" r="2.2"/><circle cx="0" cy="14" r="2.2"/>
+          <circle cx="-14" cy="0" r="2.2"/><circle cx="14" cy="0" r="2.2"/>
+        </g>
+
+        <!-- Upper-right gold Coptic cross -->
+        <g transform="translate(291, 145) rotate(12)" fill="#f5d11d">
+          <polygon points="-4,-14 4,-14 2,-3 14,-4 14,4 2,2 4,14 -4,14 -2,2 -14,4 -14,-4 -2,-2"/>
+          <circle cx="0" cy="-13" r="2"/><circle cx="0" cy="13" r="2"/>
+          <circle cx="-13" cy="0" r="2"/><circle cx="13" cy="0" r="2"/>
+        </g>
+
+        <!-- Soft gold glint sweep -->
+        <g clip-path="url(#vestmentClip)">
+          <rect class="vestment-glint" x="110" y="0" width="90" height="480" fill="url(#glintGrad)" />
+        </g>
+      </svg>
+
+      <!-- 2. Music Notes above fold -->
+      <svg class="splash-layer splash-notes" viewBox="0 0 500 500" aria-hidden="true">
+        <g fill="#111111">
+          <!-- Main beamed sixteenth/eighth note -->
+          <ellipse cx="204" cy="112" rx="10" ry="7" transform="rotate(-20 204 112)"/>
+          <ellipse cx="236" cy="120" rx="10" ry="7" transform="rotate(-20 236 120)"/>
+          <path d="M212 110 L212 80 L244 88 L244 118 L239 118 L239 94 L217 88 L217 110 Z"/>
+          <!-- Small top left eighth note -->
+          <ellipse cx="212" cy="70" rx="5.5" ry="4" transform="rotate(-20 212 70)"/>
+          <path d="M216 69 L216 51 C222 54, 224 59, 221 63 C220 59, 218 57, 216 57 Z"/>
+          <!-- Small upper right note -->
+          <ellipse cx="232" cy="57" rx="4" ry="2.8" transform="rotate(-18 232 57)"/>
+          <ellipse cx="247" cy="60" rx="4" ry="2.8" transform="rotate(-18 247 60)"/>
+          <path d="M235 56 L235 42 L250 45 L250 59 L248 59 L248 48 L237 45 L237 56 Z"/>
+        </g>
+      </svg>
+
+      <!-- 3. Typography layers (Arabic, Coptic Blue, Coptic Crimson, Subtitle) -->
+      <svg class="splash-layer splash-word splash-word-chorus" viewBox="0 0 500 500" aria-hidden="true">
+        <text x="342" y="252" text-anchor="middle" fill="#c81e2b" font-family="'Amiri', 'Traditional Arabic', serif" font-size="48" font-weight="700" direction="rtl">خورس</text>
+      </svg>
+
+      <svg class="splash-layer splash-word splash-word-cmou" viewBox="0 0 500 500" aria-hidden="true">
+        <!-- Blue apostrophe accent + Coptic Cmou -->
+        <path d="M276 244 C282 246, 286 250, 287 254 C282 254, 278 250, 276 244 Z" fill="#1b3f73"/>
+        <text x="338" y="294" text-anchor="middle" fill="#1b3f73" font-family="'Georgia', 'Times New Roman', serif" font-size="48" font-weight="700" letter-spacing="1">Ⲥⲙⲟⲩ</text>
+      </svg>
+
+      <svg class="splash-layer splash-word splash-word-pchois" viewBox="0 0 500 500" aria-hidden="true">
+        <!-- Red apostrophe accent + è + bold crimson Coptic Pchois -->
+        <path d="M230 292 C236 294, 240 298, 241 303 C235 303, 231 298, 230 292 Z" fill="#c81e2b"/>
+        <text x="218" y="348" text-anchor="middle" fill="#111111" font-family="'Cairo', sans-serif" font-size="25" font-weight="800">ⲉ̀</text>
+        <text x="320" y="352" text-anchor="middle" fill="#c81e2b" font-family="'Georgia', 'Times New Roman', serif" font-size="60" font-weight="800" letter-spacing="1">Ⲡϭⲟⲓⲥ</text>
+      </svg>
+
+      <svg class="splash-layer splash-word splash-word-sub" viewBox="0 0 500 500" aria-hidden="true">
+        <text x="304" y="384" text-anchor="middle" fill="#1b3f73" font-family="'Cairo', sans-serif" font-size="20.5" font-weight="800" direction="rtl">للأقباط الكاثوليك بالكويت</text>
+      </svg>
+    </div>
+  </div>
+
+  <button type="button" class="splash-cta" id="splashEnterBtn">ابدأ الترتيل</button>
+</div>
 <div class="top-bar">
   <div class="top-bar-inner">
     <img src="images/logo-church.jpg" alt="شعار الكنيسة القبطية الكاثوليكية بالكويت" class="top-logo" />
@@ -1858,7 +2118,7 @@
         if (s && !s.startsWith('blob:') && !s.startsWith('data:')) urls.add(s);
       });
       const list = Array.from(urls);
-      const cache = await caches.open('kiahk-alhan-v2');
+      const cache = await caches.open('kiahk-alhan-v3');
       let done = 0;
       for (const u of list) {
         try { await cache.add(u); } catch {}
@@ -1907,6 +2167,30 @@
         });
       });
     });
+  }
+
+  // Chorus Samou E-Pchois Automatic 3D Splash Sequence
+  const splashEl = document.getElementById('splashOverlay');
+  const splashBtn = document.getElementById('splashEnterBtn');
+  if (splashEl && splashBtn) {
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      splashEl.classList.add('is-landed', 'is-pulled-back', 'is-ready');
+    } else {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          splashEl.classList.add('is-landed');
+          setTimeout(() => splashEl.classList.add('is-pulled-back'), 920);
+          setTimeout(() => splashEl.classList.add('is-ready'), 2150);
+        });
+      });
+    }
+    const closeSplash = () => {
+      splashEl.classList.add('is-exiting');
+      document.body.classList.remove('splash-active');
+      setTimeout(() => { splashEl.hidden = true; }, 430);
+    };
+    splashBtn.addEventListener('click', closeSplash);
   }
 })();
 </script>
