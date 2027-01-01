@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kiahk-alhan-v5';
+const CACHE_NAME = 'kiahk-alhan-v6';
 const CORE_ASSETS = [
   './',
   './index.html',
