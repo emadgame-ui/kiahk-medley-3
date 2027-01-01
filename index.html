@@ -625,9 +625,12 @@
     pointer-events: none;
   }
   .nav-item > span:first-child,
-  .top-logo, .card-logo, .proj-logo {
+  .top-logo, .card-logo, .proj-logo, .btn-ico {
     display: inline-block;
     transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .seg:not(.text-only):active {
+    transform: translateX(-2px) scale(0.992);
   }
   .main-tab:active, .filter-btn:active, .loop-btn:active, .action-btn:active, .toggle-btn:active, .proj-btn:active, .kh-lang-btn:active, .speed-btn:active, .ab-btn:active {
     transform: scale(0.98);
@@ -637,22 +640,35 @@
     .hymn:not(.focused):hover {
       transform: translateY(-2px);
       border-color: #c78b1b;
-      box-shadow: 0 10px 26px rgba(185, 28, 28, 0.11), 0 0 0 3px rgba(217, 155, 24, 0.16);
+      box-shadow: 0 10px 26px rgba(185, 28, 28, 0.14), 0 0 0 3px rgba(217, 155, 24, 0.18);
     }
     body.dark .hymn:not(.focused):hover {
       border-color: #d99b18;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(217, 155, 24, 0.20);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(217, 155, 24, 0.22);
     }
     .hymn:not(.focused):hover::before { opacity: 1; }
+    .seg:not(.text-only) {
+      transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1), transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
     .seg:not(.text-only):hover {
       background-color: var(--red-light);
-      box-shadow: inset -3px 0 0 rgba(201, 138, 18, 0.72);
+      transform: translateX(-4px);
+      box-shadow: inset -3.5px 0 0 rgba(185, 28, 28, 0.72);
     }
     .seg:not(.text-only):hover::before { opacity: 1; }
-    .main-tab:hover, .filter-btn:hover, .loop-btn:hover, .action-btn:hover, .toggle-btn:hover, .proj-btn:hover, .kh-lang-btn:hover {
+    .main-tab:hover {
       transform: translateY(-2px);
       border-color: #c78b1b;
-      box-shadow: 0 6px 16px rgba(185, 28, 28, 0.15), 0 0 0 2.5px rgba(217, 155, 24, 0.24);
+      box-shadow: 0 6px 16px rgba(185, 28, 28, 0.16), 0 0 0 3px rgba(185, 28, 28, 0.11);
+    }
+    .filter-btn:hover, .loop-btn:hover, .action-btn:hover, .toggle-btn:hover, .proj-btn:hover, .kh-lang-btn:hover {
+      transform: translateY(-2.5px);
+      transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+      border-color: var(--red-dark);
+      box-shadow: 0 6px 16px rgba(185, 28, 28, 0.18), 0 0 0 3px rgba(185, 28, 28, 0.12);
+    }
+    .loop-btn:hover .btn-ico, .action-btn:hover .btn-ico, .filter-btn:hover .btn-ico, .toggle-btn:hover .btn-ico {
+      transform: scale(1.18) rotate(-8deg);
     }
     .main-tab:hover::before { transform: scaleX(1); }
     .main-tab:hover::after, .filter-btn:hover::after, .loop-btn:hover::after, .action-btn:hover::after, .toggle-btn:hover::after, .proj-btn:hover::after, .kh-lang-btn:hover::after {
@@ -661,11 +677,12 @@
     }
     .speed-btn:hover, .ab-btn:hover {
       background-color: var(--red-light);
-      transform: translateY(-1.5px);
-      box-shadow: 0 3px 9px rgba(185, 28, 28, 0.14);
+      transform: translateY(-2px);
+      transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 4px 10px rgba(185, 28, 28, 0.16);
     }
     .nav-item:hover {
-      transform: translateX(-4px);
+      transform: translateX(-5px);
       background-color: var(--red-light);
     }
     .nav-item:hover::before {
@@ -673,7 +690,7 @@
       opacity: 1;
     }
     .nav-item:hover > span:first-child {
-      transform: scale(1.05) rotate(-2deg);
+      transform: scale(1.15) rotate(-2deg);
     }
     .top-logo:hover, .card-logo:hover, .proj-logo:hover {
       transform: scale(1.045) rotate(-1.5deg);
@@ -2210,7 +2227,7 @@
         if (s && !s.startsWith('blob:') && !s.startsWith('data:')) urls.add(s);
       });
       const list = Array.from(urls);
-      const cache = await caches.open('kiahk-alhan-v4');
+      const cache = await caches.open('kiahk-alhan-v5');
       let done = 0;
       for (const u of list) {
         try { await cache.add(u); } catch {}
@@ -2314,6 +2331,21 @@
       if (!rafId) rafId = requestAnimationFrame(updateSpot);
     }, { passive: true });
   }
+
+  // Wrap leading emoji icon inside control pills cleanly so only the icon scales/rotates on hover
+  document.querySelectorAll('.loop-btn, .action-btn, .filter-btn, .toggle-btn').forEach(btn => {
+    const first = btn.firstChild;
+    if (first && first.nodeType === 3) {
+      const m = first.nodeValue.match(/^(\S+\s+)/);
+      if (m) {
+        const sp = document.createElement('span');
+        sp.className = 'btn-ico';
+        sp.textContent = m[1].trim();
+        first.nodeValue = ' ' + first.nodeValue.slice(m[1].length);
+        btn.insertBefore(sp, first);
+      }
+    }
+  });
 })();
 </script>
 </body>
