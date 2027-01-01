@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#b91c1c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>موسوعة ألحان كيهك وعيد الميلاد + الخولاجي المقدس</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="images/logo-choir.jpg">
-<link rel="apple-touch-icon" href="images/logo-choir.jpg">
+<link rel="manifest" href="manifest.webmanifest?v=2">
+<link rel="icon" href="images/logo-choir.jpg?v=2">
+<link rel="apple-touch-icon" href="images/logo-choir.jpg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
@@ -1858,7 +1858,7 @@
         if (s && !s.startsWith('blob:') && !s.startsWith('data:')) urls.add(s);
       });
       const list = Array.from(urls);
-      const cache = await caches.open('kiahk-alhan-v1');
+      const cache = await caches.open('kiahk-alhan-v2');
       let done = 0;
       for (const u of list) {
         try { await cache.add(u); } catch {}
