@@ -368,9 +368,23 @@
     position: sticky;
     top: 0;
     z-index: 30;
-    background: #fff;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
     border-bottom: 3px solid var(--border);
     box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    transition: box-shadow .22s ease, background .22s ease;
+  }
+  .top-bar.scrolled {
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 8px 26px rgba(0,0,0,0.12);
+  }
+  body.dark .top-bar {
+    background: rgba(24, 27, 34, 0.84) !important;
+  }
+  body.dark .top-bar.scrolled {
+    background: rgba(24, 27, 34, 0.93) !important;
+    box-shadow: 0 8px 26px rgba(0,0,0,0.45);
   }
   .top-bar-inner {
     max-width: 1340px;
@@ -532,6 +546,50 @@
     padding: 16px 20px;
     margin-bottom: 20px;
     background: #fff;
+    transition: transform .22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .22s ease, border-color .22s ease;
+  }
+  .hymn:not(.focused):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(185, 28, 28, 0.10);
+  }
+  body.dark .hymn:not(.focused):hover {
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  }
+  /* Interactive button & link hover / active polish */
+  .main-tab, .filter-btn, .loop-btn, .action-btn, .toggle-btn, .proj-btn, .speed-btn, .ab-btn, .kh-lang-btn {
+    transition: transform .16s ease, box-shadow .18s ease, background .18s ease, color .18s ease, border-color .18s ease;
+  }
+  .main-tab:hover, .filter-btn:hover, .loop-btn:hover, .action-btn:hover, .toggle-btn:hover, .proj-btn:hover, .kh-lang-btn:hover {
+    transform: translateY(-1.5px);
+    box-shadow: 0 4px 12px rgba(185, 28, 28, 0.18);
+  }
+  .speed-btn:hover, .ab-btn:hover {
+    background: var(--red-light);
+    transform: translateY(-1px);
+  }
+  .main-tab:active, .filter-btn:active, .loop-btn:active, .action-btn:active, .toggle-btn:active, .proj-btn:active, .kh-lang-btn:active, .speed-btn:active, .ab-btn:active {
+    transform: scale(0.96);
+  }
+  .nav-item {
+    transition: background .16s ease, transform .16s ease, color .16s ease, border-color .16s ease;
+  }
+  .nav-item:hover {
+    transform: translateX(-4px);
+    border-color: rgba(185, 28, 28, 0.25);
+  }
+  /* Smooth scroll-reveal animations */
+  .reveal-el {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .42s cubic-bezier(0.22, 1, 0.36, 1), transform .42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .22s ease;
+  }
+  .reveal-el.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-el { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .hymn, .main-tab, .action-btn, .nav-item { transition: none !important; }
   }
   .hymn-header {
     display: flex;
@@ -1778,6 +1836,43 @@
       offlineBtn.classList.add('on');
       offlineBtn.textContent = '✅ محفوظ بدون نت';
       if (offlineStatus) offlineStatus.textContent = `تم حفظ ${done} ملف على جهازك للعمل بدون إنترنت!`;
+    });
+  }
+
+  // Sticky glass header shadow on scroll + smooth scroll-reveal observer
+  const topBarEl = document.querySelector('.top-bar');
+  window.addEventListener('scroll', () => {
+    if (topBarEl) topBarEl.classList.toggle('scrolled', window.scrollY > 12);
+  }, { passive: true });
+
+  const revealTargets = document.querySelectorAll('.hymn, .category-banner');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -30px 0px', threshold: 0.04 });
+    revealTargets.forEach(el => {
+      el.classList.add('reveal-el');
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 60) {
+        el.classList.add('is-visible');
+      } else {
+        io.observe(el);
+      }
+    });
+    document.querySelectorAll('.main-tab[data-view]').forEach(t => {
+      t.addEventListener('click', () => {
+        requestAnimationFrame(() => {
+          document.querySelectorAll('.view-panel.active .reveal-el').forEach(el => {
+            const r = el.getBoundingClientRect();
+            if (r.top < window.innerHeight + 80) el.classList.add('is-visible');
+          });
+        });
+      });
     });
   }
 })();
