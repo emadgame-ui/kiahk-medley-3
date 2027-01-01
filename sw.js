@@ -1,10 +1,11 @@
-const CACHE_NAME = 'kiahk-alhan-v7';
+const CACHE_NAME = 'kiahk-alhan-v8';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './data/hymns_data.js',
   './data/khoulagy_data.js',
+  './data/lame.min.js',
   './images/logo-church.jpg',
   './images/logo-choir.jpg'
 ];

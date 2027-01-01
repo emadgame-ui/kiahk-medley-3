@@ -1057,7 +1057,7 @@
   .note-item {
     transform-box: fill-box;
     transform-origin: center;
-    will-change: transform, opacity;
+    will-change: transform;
   }
   .note-1 {
     animation: noteFloat1 3.1s ease-in-out infinite;
@@ -1069,18 +1069,20 @@
     animation: noteFloat3 3.5s ease-in-out -1.7s infinite;
   }
   @keyframes noteFloat1 {
-    0%, 100% { transform: translate3d(0px, 0px, 0) rotate(0deg); opacity: 1; }
-    50% { transform: translate3d(2px, -5px, 0) rotate(-4.5deg); opacity: 0.86; }
+    0%, 100% { transform: translate3d(0px, 0px, 0) rotate(0deg); }
+    50% { transform: translate3d(2px, -5px, 0) rotate(-4.5deg); }
   }
   @keyframes noteFloat2 {
-    0%, 100% { transform: translate3d(0px, 0px, 0) rotate(0deg); opacity: 1; }
-    50% { transform: translate3d(-2.5px, -4px, 0) rotate(5.5deg); opacity: 0.85; }
+    0%, 100% { transform: translate3d(0px, 0px, 0) rotate(0deg); }
+    50% { transform: translate3d(-2.5px, -4px, 0) rotate(5.5deg); }
   }
   @keyframes noteFloat3 {
-    0%, 100% { transform: translate3d(0px, 0px, 0) rotate(0deg); opacity: 1; }
-    50% { transform: translate3d(1.5px, -6px, 0) rotate(-5.5deg); opacity: 0.87; }
+    0%, 100% { transform: translate3d(0px, 0px, 0) rotate(0deg); }
+    50% { transform: translate3d(1.5px, -6px, 0) rotate(-5.5deg); }
   }
   .splash-cta {
+    position: relative;
+    overflow: hidden;
     border: 2px solid #991b1b;
     background: linear-gradient(135deg, #c81e2b 0%, #991b1b 100%);
     color: #fff;
@@ -1091,6 +1093,32 @@
     border-radius: 999px;
     cursor: pointer;
     box-shadow: 0 10px 26px rgba(185, 28, 28, 0.28), 0 0 0 3px rgba(245, 197, 24, 0.45);
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .splash-cta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(112deg, transparent 22%, rgba(245, 208, 66, 0.38) 50%, transparent 78%);
+    transform: translateX(-130%);
+    opacity: 0;
+    transition: transform 440ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+  }
+  @media (hover: hover) {
+    .splash-cta:hover {
+      transform: translateY(-2.5px);
+      transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+      border-color: #d99b18;
+      box-shadow: 0 14px 32px rgba(185, 28, 28, 0.34), 0 0 0 4px rgba(245, 197, 24, 0.55);
+    }
+    .splash-cta:hover::after {
+      opacity: 1;
+      transform: translateX(130%);
+    }
+  }
+  .splash-cta:active {
+    transform: scale(0.98);
   }
   .splash-cta:focus-visible {
     outline: 3px solid #1e3a6d;
@@ -1100,7 +1128,10 @@
     .note-item {
       animation: none !important;
       transform: none !important;
-      opacity: 1 !important;
+    }
+    .splash-cta, .splash-cta::after {
+      transition: none !important;
+      transform: none !important;
     }
     .splash-overlay { transition: none !important; }
   }
@@ -1110,30 +1141,13 @@
 <div class="splash-overlay" id="splashOverlay" role="dialog" aria-modal="true" aria-label="شاشة بداية خورس إسمو إبشويس">
   <div class="splash-stage">
     <div class="splash-camera" dir="ltr">
-      <!-- 1. Liturgical Vestment / Scarf SVG (3D drop-in from -115vh + gold glint) -->
+      <!-- 1. Liturgical Vestment / Scarf SVG (crisp solid original crimson & gold trim) -->
       <svg class="splash-layer splash-vestment" viewBox="0 0 500 500" aria-hidden="true">
-        <defs>
-          <clipPath id="vestmentClip">
-            <path d="M135 110 L185 110 L185 430 L135 430 Z" />
-            <path d="M185 118 L244 236 L256 226 L195 118 Z" />
-            <path d="M236 222 C276 205, 294 125, 294 26 L342 46 C334 166, 296 250, 244 242 Z" />
-          </clipPath>
-          <linearGradient id="crimsonGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#d62229"/>
-            <stop offset="100%" stop-color="#a8161d"/>
-          </linearGradient>
-          <linearGradient id="glintGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="rgba(255,235,130,0)"/>
-            <stop offset="50%" stop-color="rgba(255,244,175,0.65)"/>
-            <stop offset="100%" stop-color="rgba(255,235,130,0)"/>
-          </linearGradient>
-        </defs>
-
         <!-- Back diagonal fold under the shoulder curve -->
         <path d="M183 114 L254 232 L242 238 L183 176 Z" fill="#8f1217" stroke="#f5d11d" stroke-width="2.5" stroke-linejoin="round"/>
 
         <!-- Vertical left strap with gold trim -->
-        <rect x="135" y="108" width="52" height="322" rx="3" fill="url(#crimsonGrad)" stroke="#f5d11d" stroke-width="7"/>
+        <rect x="135" y="108" width="52" height="322" rx="3" fill="#c8141c" stroke="#f5d11d" stroke-width="7"/>
 
         <!-- Bottom fringe tassels -->
         <g stroke="#f5d11d" stroke-width="2.2" stroke-linecap="round">
@@ -1145,7 +1159,7 @@
         </g>
 
         <!-- Sweeping upper-right vestment tail with gold trim -->
-        <path d="M238 228 C276 206, 294 128, 295 26 L342 46 C333 174, 294 248, 245 236 Z" fill="url(#crimsonGrad)" stroke="#f5d11d" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M238 228 C276 206, 294 128, 295 26 L342 46 C333 174, 294 248, 245 236 Z" fill="#c8141c" stroke="#f5d11d" stroke-width="7" stroke-linejoin="round"/>
 
         <!-- Bottom gold Coptic cross -->
         <g transform="translate(161, 366)" fill="#f5d11d">
@@ -1159,11 +1173,6 @@
           <polygon points="-4,-14 4,-14 2,-3 14,-4 14,4 2,2 4,14 -4,14 -2,2 -14,4 -14,-4 -2,-2"/>
           <circle cx="0" cy="-13" r="2"/><circle cx="0" cy="13" r="2"/>
           <circle cx="-13" cy="0" r="2"/><circle cx="13" cy="0" r="2"/>
-        </g>
-
-        <!-- Soft gold glint sweep -->
-        <g clip-path="url(#vestmentClip)">
-          <rect class="vestment-glint" x="110" y="0" width="90" height="480" fill="url(#glintGrad)" />
         </g>
       </svg>
 
@@ -1457,6 +1466,7 @@
 
 <script src="data/hymns_data.js"></script>
 <script src="data/khoulagy_data.js"></script>
+<script src="data/lame.min.js"></script>
 <script>
 (function() {
   function fmt(t) {
@@ -2055,9 +2065,12 @@
           activeRec = null;
           if (!chunks.length) return;
           const mimeType = recorder.mimeType || 'audio/webm';
-          const blob = new Blob(chunks, { type: mimeType });
-          await saveRecordingToDB(card.id, blob);
-          renderSavedRecording(card, blob, true);
+          const rawBlob = new Blob(chunks, { type: mimeType });
+          resultBox.hidden = false;
+          resultBox.innerHTML = '<span>⏳ جاري تجهيز وحفظ التسجيل بصيغة MP3...</span>';
+          const finalBlob = await convertBlobToMp3(rawBlob);
+          await saveRecordingToDB(card.id, finalBlob);
+          renderSavedRecording(card, finalBlob, true);
         };
         recorder.start(1000);
       } catch {
@@ -2197,6 +2210,43 @@
       });
     } catch {}
   }
+  function floatToInt16(f32) {
+    const i16 = new Int16Array(f32.length);
+    for (let i = 0; i < f32.length; i++) {
+      const s = Math.max(-1, Math.min(1, f32[i]));
+      i16[i] = s < 0 ? (s * 0x8000) : (s * 0x7FFF);
+    }
+    return i16;
+  }
+  async function convertBlobToMp3(blob) {
+    if (!blob || blob.type === 'audio/mpeg' || typeof lamejs === 'undefined' || !lamejs.Mp3Encoder) return blob;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return blob;
+    const ctx = new AudioCtx();
+    try {
+      const ab = await blob.arrayBuffer();
+      const audioBuf = await ctx.decodeAudioData(ab);
+      const channels = Math.min(2, audioBuf.numberOfChannels || 1);
+      const left = floatToInt16(audioBuf.getChannelData(0));
+      const right = channels > 1 ? floatToInt16(audioBuf.getChannelData(1)) : null;
+      const enc = new lamejs.Mp3Encoder(channels, audioBuf.sampleRate, 128);
+      const mp3Chunks = [];
+      const blockSize = 1152;
+      for (let i = 0; i < left.length; i += blockSize) {
+        const lChunk = left.subarray(i, i + blockSize);
+        const rChunk = right ? right.subarray(i, i + blockSize) : undefined;
+        const buf = channels > 1 ? enc.encodeBuffer(lChunk, rChunk) : enc.encodeBuffer(lChunk);
+        if (buf.length > 0) mp3Chunks.push(buf);
+      }
+      const endBuf = enc.flush();
+      if (endBuf.length > 0) mp3Chunks.push(endBuf);
+      return new Blob(mp3Chunks, { type: 'audio/mpeg' });
+    } catch {
+      return blob;
+    } finally {
+      try { await ctx.close(); } catch {}
+    }
+  }
   function renderSavedRecording(card, blob, justSaved) {
     const resultBox = card && card.querySelector('.rec-result');
     if (!resultBox || !blob) return;
@@ -2204,10 +2254,11 @@
     if (oldUrl) { try { URL.revokeObjectURL(oldUrl); } catch {} }
     const url = URL.createObjectURL(blob);
     resultBox.dataset.url = url;
-    const ext = (blob.type || '').includes('mp4') ? 'm4a' : ((blob.type || '').includes('ogg') ? 'ogg' : 'webm');
+    const isMp3 = (blob.type || '').includes('mpeg');
+    const ext = isMp3 ? 'mp3' : ((blob.type || '').includes('mp4') ? 'm4a' : ((blob.type || '').includes('ogg') ? 'ogg' : 'webm'));
     const safeTitle = (card.querySelector('h2')?.textContent || card.id || 'hymn').replace(/[\\/:*?"<>|]/g, '').trim();
     resultBox.hidden = false;
-    resultBox.innerHTML = `<span>🎤 ${justSaved ? 'تم حفظ تسجيلك تلقائيًا ✅:' : 'تسجيلك المحفوظ ✅:'}</span><audio controls src="${url}"></audio><a class="action-btn" href="${url}" download="${safeTitle}.${ext}" style="text-decoration:none;">⬇️ تنزيل</a><button type="button" class="action-btn del-rec-btn">🗑️ مسح</button>`;
+    resultBox.innerHTML = `<span>🎤 ${justSaved ? 'تم حفظ تسجيلك تلقائيًا ✅:' : 'تسجيلك المحفوظ ✅:'}</span><audio controls src="${url}"></audio><a class="action-btn" href="${url}" download="${safeTitle}.${ext}" style="text-decoration:none;">⬇️ تنزيل MP3</a><button type="button" class="action-btn del-rec-btn">🗑️ مسح</button>`;
   }
   (async function restoreAllRecordings() {
     try {
@@ -2218,10 +2269,17 @@
         req.onsuccess = () => res(req.result || []);
         req.onerror = rej;
       });
-      items.forEach(item => {
+      for (const item of items) {
         const card = item && item.id && document.getElementById(item.id);
-        if (card && item.blob) renderSavedRecording(card, item.blob, false);
-      });
+        if (card && item.blob) {
+          let blob = item.blob;
+          if (!(blob.type || '').includes('mpeg')) {
+            blob = await convertBlobToMp3(blob);
+            if ((blob.type || '').includes('mpeg')) await saveRecordingToDB(item.id, blob);
+          }
+          renderSavedRecording(card, blob, false);
+        }
+      }
     } catch {}
   })();
 
@@ -2253,14 +2311,14 @@
     if (!('caches' in window) || offlineSyncRunning) return;
     offlineSyncRunning = true;
     if (offlineBtn) offlineBtn.disabled = true;
-    const urls = new Set(['./', './index.html', './manifest.webmanifest', './data/hymns_data.js', './data/khoulagy_data.js']);
+    const urls = new Set(['./', './index.html', './manifest.webmanifest', './data/hymns_data.js', './data/khoulagy_data.js', './data/lame.min.js']);
     document.querySelectorAll('audio[src], img[src]').forEach(el => {
       const s = el.getAttribute('src');
       if (s && !s.startsWith('blob:') && !s.startsWith('data:')) urls.add(s);
     });
     const list = Array.from(urls);
     try {
-      const cache = await caches.open('kiahk-alhan-v7');
+      const cache = await caches.open('kiahk-alhan-v8');
       let done = 0;
       let cachedCount = 0;
       for (const u of list) {
