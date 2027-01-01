@@ -36,8 +36,11 @@
     --active-seg: #3b191d;
   }
   * { box-sizing: border-box; }
-  body {
+  html, body {
     margin: 0;
+    padding: 0;
+    max-width: 100%;
+    overflow-x: hidden;
     background: var(--bg);
     color: var(--text);
     font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
@@ -484,15 +487,17 @@
   }
   .kh-cols {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 10px;
     align-items: start;
   }
-  .kh-cols.single { grid-template-columns: 1fr; }
+  .kh-cols.single { grid-template-columns: minmax(0, 1fr); }
   .kh-ar, .kh-cop {
     font-size: calc(19px * var(--text-scale));
     white-space: pre-line;
     line-height: 1.85;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .kh-cop {
     border-right: 1.5px solid var(--border);
@@ -534,7 +539,8 @@
   .kh-lang-btn.active { background: var(--border); color: #fff; }
   .kh-jump-select {
     flex: 1;
-    min-width: 170px;
+    min-width: 0;
+    max-width: 100%;
     padding: 5px 10px;
     border: 1.5px solid var(--border);
     border-radius: 10px;
@@ -613,8 +619,9 @@
     .hymn-header h2 { font-size: 20px; }
     .seg { font-size: calc(18px * var(--text-scale)); padding: 5px 7px; }
     .hazzat-text, .hazzat-text .seg { font-size: calc(18px * var(--text-scale)); }
+    .layout, .main, .hymn, .category-block { max-width: 100%; min-width: 0; }
     .kh-ar, .kh-cop { font-size: calc(15.5px * var(--text-scale)); line-height: 1.75; }
-    .kh-cols { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .kh-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
     .kh-cop { border-right: 1.5px solid var(--border); padding-right: 8px; border-top: none; padding-top: 0; }
     .kh-toolbar { top: 48px; padding: 6px 8px; }
   }
