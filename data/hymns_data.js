@@ -1,7 +1,7 @@
 window.HYMNS_CATEGORIES = [
   {
     id: 'medley3',
-    title: 'ميدلي ألحان كيهك والميلاد 3',
+    title: 'ميدلي ألحان كيهك والميلاد',
     hymns: [
       {
         id: 'm1',
