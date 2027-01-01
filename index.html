@@ -3,7 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#b91c1c">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>موسوعة ألحان كيهك وعيد الميلاد + الخولاجي المقدس</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="images/logo-choir.jpg">
+<link rel="apple-touch-icon" href="images/logo-choir.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
@@ -220,6 +225,58 @@
     font-size: 13px;
   }
   .rec-result audio { flex: 1; min-width: 190px; height: 34px; margin: 0; }
+  /* Speed & A-B Loop controls */
+  .speed-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    padding: 2px 6px;
+    background: var(--surface);
+  }
+  .speed-btn, .ab-btn {
+    border: none;
+    background: transparent;
+    color: var(--red);
+    font-family: "Cairo", Tahoma, sans-serif;
+    font-weight: 800;
+    font-size: 12px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .speed-btn.active, .ab-btn.active {
+    background: var(--border);
+    color: #fff;
+  }
+  /* Personal notes box */
+  .note-box {
+    margin: 8px 0 10px;
+    background: var(--red-light);
+    border: 1.5px dashed var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .note-box textarea {
+    width: 100%;
+    min-height: 68px;
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-family: "Cairo", Tahoma, sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    background: var(--surface);
+    color: var(--text);
+    resize: vertical;
+  }
+  .note-status {
+    font-family: "Cairo", Tahoma, sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
   /* Projector / Data Show overlay */
   .projector-overlay {
     position: fixed;
@@ -842,14 +899,27 @@
       <div class="loop-bar">
         <div class="card-actions" style="margin-bottom:0;">
           <button type="button" class="loop-btn" data-audio="audio-hz-epouro">🔁 تكرار المقطع: <span class="loop-state">متوقف</span></button>
+          <span class="speed-group" data-audio="audio-hz-epouro">
+            <button type="button" class="speed-btn" data-rate="0.75">0.75x</button>
+            <button type="button" class="speed-btn" data-rate="0.85">0.85x</button>
+            <button type="button" class="speed-btn active" data-rate="1">1x</button>
+            <button type="button" class="speed-btn" data-rate="1.15">1.15x</button>
+          </span>
+          <span class="speed-group ab-group" data-audio="audio-hz-epouro">
+            <button type="button" class="ab-btn ab-a" title="تحديد بداية الهزة">A</button>
+            <button type="button" class="ab-btn ab-b" title="تحديد نهاية الهزة">B</button>
+            <button type="button" class="ab-btn ab-clear" hidden title="إلغاء A-B">✕</button>
+          </span>
           <button type="button" class="action-btn hide-audio-btn">🔇 إخفاء الصوت</button>
           <button type="button" class="action-btn quiz-btn">🧠 اختبر حفظك</button>
           <button type="button" class="action-btn rec-btn">🎙️ سجل صوتك</button>
+          <button type="button" class="action-btn note-btn" data-note-id="hz_epouro">📝 ملاحظاتي</button>
           <button type="button" class="action-btn projector-btn">📽️ الشاشة</button>
           <button type="button" class="action-btn focus-hymn-btn">⛶ عرض كامل</button>
         </div>
         <span class="hint">اضغط على أي كلمة أو سطر للتشغيل</span>
       </div>
+      <div class="note-box" hidden><textarea placeholder="اكتب ملاحظتك الخاصة لهذا اللحن (تُحفظ تلقائيًا على جهازك)..."></textarea><div class="note-status"></div></div>
       <div class="rec-result" hidden></div>
       <div class="segments hazzat-text">
         <p class="seg" data-audio="audio-hz-epouro" data-start="0" data-end="22.5"><span class="plus">❖</span> إبؤرو <span class="hz">/</span> إنتيه <span class="hz">/</span> تي <span class="hz">أ</span> <span class="hz">\\\\\\</span> <span class="hz">\\↗\\</span> هيريـ <span class="hz">\\</span> إ <span class="hz">\\\\</span></p>
@@ -872,14 +942,27 @@
       <div class="loop-bar">
         <div class="card-actions" style="margin-bottom:0;">
           <button type="button" class="loop-btn" data-audio="audio-hz-aspasmos">🔁 تكرار المقطع: <span class="loop-state">متوقف</span></button>
+          <span class="speed-group" data-audio="audio-hz-aspasmos">
+            <button type="button" class="speed-btn" data-rate="0.75">0.75x</button>
+            <button type="button" class="speed-btn" data-rate="0.85">0.85x</button>
+            <button type="button" class="speed-btn active" data-rate="1">1x</button>
+            <button type="button" class="speed-btn" data-rate="1.15">1.15x</button>
+          </span>
+          <span class="speed-group ab-group" data-audio="audio-hz-aspasmos">
+            <button type="button" class="ab-btn ab-a" title="تحديد بداية الهزة">A</button>
+            <button type="button" class="ab-btn ab-b" title="تحديد نهاية الهزة">B</button>
+            <button type="button" class="ab-btn ab-clear" hidden title="إلغاء A-B">✕</button>
+          </span>
           <button type="button" class="action-btn hide-audio-btn">🔇 إخفاء الصوت</button>
           <button type="button" class="action-btn quiz-btn">🧠 اختبر حفظك</button>
           <button type="button" class="action-btn rec-btn">🎙️ سجل صوتك</button>
+          <button type="button" class="action-btn note-btn" data-note-id="hz_aspasmos">📝 ملاحظاتي</button>
           <button type="button" class="action-btn projector-btn">📽️ الشاشة</button>
           <button type="button" class="action-btn focus-hymn-btn">⛶ عرض كامل</button>
         </div>
         <span class="hint">اضغط على أي كلمة أو سطر للتشغيل</span>
       </div>
+      <div class="note-box" hidden><textarea placeholder="اكتب ملاحظتك الخاصة لهذا اللحن (تُحفظ تلقائيًا على جهازك)..."></textarea><div class="note-status"></div></div>
       <div class="rec-result" hidden></div>
       <div class="segments hazzat-text">
         <p class="seg" data-audio="audio-hz-aspasmos" data-start="0" data-end="3"><span class="plus">❖</span> كيرياليسون.</p>
@@ -926,6 +1009,15 @@
         <button type="button" class="toggle-btn font-size-btn on" data-scale="1">عادي</button>
         <button type="button" class="toggle-btn font-size-btn" data-scale="1.18">كبير</button>
       </div>
+    </div>
+    <div class="setting-row">
+      <span>📥 العمل بدون نت</span>
+      <button type="button" id="offlineCacheBtn" class="toggle-btn">حفظ الألحان</button>
+    </div>
+    <div id="offlineCacheStatus" style="font-size:12px;color:var(--muted);text-align:center;margin-bottom:6px;"></div>
+    <div class="setting-row" id="installAppRow" hidden>
+      <span>📲 تثبيت التطبيق</span>
+      <button type="button" id="installAppBtn" class="toggle-btn on">تثبيت على الموبايل</button>
     </div>
   </div>
 </div>
@@ -1075,14 +1167,27 @@
              <div class="loop-bar">
                <div class="card-actions" style="margin-bottom:0;">
                  <button type="button" class="loop-btn" data-audio="audio-${h.id}">🔁 تكرار المقطع: <span class="loop-state">متوقف</span></button>
+                 <span class="speed-group" data-audio="audio-${h.id}">
+                   <button type="button" class="speed-btn" data-rate="0.75">0.75x</button>
+                   <button type="button" class="speed-btn" data-rate="0.85">0.85x</button>
+                   <button type="button" class="speed-btn active" data-rate="1">1x</button>
+                   <button type="button" class="speed-btn" data-rate="1.15">1.15x</button>
+                 </span>
+                 <span class="speed-group ab-group" data-audio="audio-${h.id}">
+                   <button type="button" class="ab-btn ab-a" title="تحديد بداية الهزة">A</button>
+                   <button type="button" class="ab-btn ab-b" title="تحديد نهاية الهزة">B</button>
+                   <button type="button" class="ab-btn ab-clear" hidden title="إلغاء A-B">✕</button>
+                 </span>
                  <button type="button" class="action-btn hide-audio-btn">🔇 إخفاء الصوت</button>
                  <button type="button" class="action-btn quiz-btn">🧠 اختبر حفظك</button>
                  <button type="button" class="action-btn rec-btn">🎙️ سجل صوتك</button>
+                 <button type="button" class="action-btn note-btn" data-note-id="${h.id}">📝 ملاحظاتي</button>
                  <button type="button" class="action-btn projector-btn">📽️ الشاشة</button>
                  <button type="button" class="action-btn focus-hymn-btn">⛶ عرض كامل</button>
                </div>
                <span class="hint">اضغط على أي كلمة أو سطر للتشغيل</span>
              </div>
+             <div class="note-box" hidden><textarea placeholder="اكتب ملاحظتك الخاصة لهذا اللحن (تُحفظ تلقائيًا على جهازك)..."></textarea><div class="note-status"></div></div>
              <div class="rec-result" hidden></div>
              <div class="segments">
                ${h.segments.map((s, i) => `<p class="seg" data-audio="audio-${h.id}" data-start="${s.start}" data-end="${s.end}" id="seg-${h.id}-${i}">${fmtWords(s.text)}</p>`).join('')}
@@ -1090,9 +1195,11 @@
           : `<div class="card-actions">
                <button type="button" class="action-btn quiz-btn">🧠 اختبر حفظك</button>
                <button type="button" class="action-btn rec-btn">🎙️ سجل صوتك</button>
+               <button type="button" class="action-btn note-btn" data-note-id="${h.id}">📝 ملاحظاتي</button>
                <button type="button" class="action-btn projector-btn">📽️ الشاشة</button>
                <button type="button" class="action-btn focus-hymn-btn">⛶ عرض كامل</button>
              </div>
+             <div class="note-box" hidden><textarea placeholder="اكتب ملاحظتك الخاصة لهذا اللحن (تُحفظ تلقائيًا على جهازك)..."></textarea><div class="note-status"></div></div>
              <div class="rec-result" hidden></div>
              <div class="segments">
                ${(h.lines || []).map(l => `<p class="seg text-only">${fmt(l)}</p>`).join('')}
@@ -1158,15 +1265,26 @@
     });
   });
 
-  // Audio playback & loop
+  // Audio playback, segment loop, A-B hazzat loop, & playback speed
   const activeLoops = {};
+  const abLoops = {};
   const audios = document.querySelectorAll('audio');
+  function fmtSec(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  }
   audios.forEach(audio => {
+    audio.preservesPitch = true;
     audio.addEventListener('play', () => {
       audios.forEach(other => { if (other !== audio && !other.paused) other.pause(); });
     });
     audio.addEventListener('timeupdate', () => {
       const t = audio.currentTime;
+      const ab = abLoops[audio.id];
+      if (ab && ab.a !== null && ab.b !== null && ab.b > ab.a && t >= ab.b) {
+        audio.currentTime = ab.a;
+        return;
+      }
       const loopInfo = activeLoops[audio.id];
       if (loopInfo && loopInfo.enabled && loopInfo.end > loopInfo.start && t >= loopInfo.end) {
         audio.currentTime = loopInfo.start;
@@ -1529,8 +1647,139 @@
     if (delRecBtn) {
       const box = delRecBtn.closest('.rec-result');
       if (box) { box.innerHTML = ''; box.hidden = true; }
+      return;
+    }
+    const speedBtn = e.target.closest('.speed-btn');
+    if (speedBtn) {
+      const grp = speedBtn.closest('.speed-group');
+      const audio = grp && document.getElementById(grp.dataset.audio);
+      const rate = parseFloat(speedBtn.dataset.rate) || 1;
+      if (audio) {
+        audio.playbackRate = rate;
+        audio.preservesPitch = true;
+      }
+      if (grp) grp.querySelectorAll('.speed-btn').forEach(b => b.classList.toggle('active', b === speedBtn));
+      return;
+    }
+    const abBtn = e.target.closest('.ab-btn');
+    if (abBtn) {
+      const grp = abBtn.closest('.ab-group');
+      const audioId = grp && grp.dataset.audio;
+      const audio = audioId && document.getElementById(audioId);
+      if (!audio) return;
+      if (!abLoops[audioId]) abLoops[audioId] = { a: null, b: null };
+      const st = abLoops[audioId];
+      const aBtn = grp.querySelector('.ab-a');
+      const bBtn = grp.querySelector('.ab-b');
+      const clrBtn = grp.querySelector('.ab-clear');
+      if (abBtn.classList.contains('ab-a')) {
+        st.a = audio.currentTime;
+        if (st.b !== null && st.b <= st.a) st.b = null;
+        aBtn.classList.add('active');
+        aBtn.textContent = `A ${fmtSec(st.a)}`;
+        if (st.b === null) { bBtn.classList.remove('active'); bBtn.textContent = 'B'; }
+        clrBtn.hidden = false;
+      } else if (abBtn.classList.contains('ab-b')) {
+        if (st.a === null) st.a = 0;
+        st.b = Math.max(st.a + 1, audio.currentTime);
+        aBtn.classList.add('active');
+        aBtn.textContent = `A ${fmtSec(st.a)}`;
+        bBtn.classList.add('active');
+        bBtn.textContent = `B ${fmtSec(st.b)}`;
+        clrBtn.hidden = false;
+        audio.currentTime = st.a;
+        audio.play().catch(() => {});
+      } else if (abBtn.classList.contains('ab-clear')) {
+        st.a = null; st.b = null;
+        aBtn.classList.remove('active'); aBtn.textContent = 'A';
+        bBtn.classList.remove('active'); bBtn.textContent = 'B';
+        clrBtn.hidden = true;
+      }
+      return;
+    }
+    const noteBtn = e.target.closest('.note-btn');
+    if (noteBtn) {
+      const card = noteBtn.closest('section.hymn');
+      const box = card && card.querySelector('.note-box');
+      if (!box) return;
+      const isOpen = !box.hidden;
+      box.hidden = isOpen;
+      noteBtn.classList.toggle('active', !isOpen);
     }
   });
+
+  // Load & auto-save personal hymn notes
+  document.querySelectorAll('.note-btn').forEach(btn => {
+    const id = btn.dataset.noteId;
+    const card = btn.closest('section.hymn');
+    const ta = card && card.querySelector('.note-box textarea');
+    const st = card && card.querySelector('.note-status');
+    if (!id || !ta) return;
+    try {
+      const saved = localStorage.getItem('kiahk_note_' + id) || '';
+      if (saved) {
+        ta.value = saved;
+        btn.textContent = '📝 ملاحظاتي ●';
+      }
+    } catch {}
+    ta.addEventListener('input', () => {
+      try {
+        localStorage.setItem('kiahk_note_' + id, ta.value);
+        btn.textContent = ta.value.trim() ? '📝 ملاحظاتي ●' : '📝 ملاحظاتي';
+        if (st) st.textContent = '✅ تم الحفظ تلقائيًا';
+      } catch {}
+    });
+  });
+
+  // PWA Service Worker + Offline audio saver + Install prompt
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+  let deferredInstallPrompt = null;
+  const installRow = document.getElementById('installAppRow');
+  const installBtn = document.getElementById('installAppBtn');
+  window.addEventListener('beforeinstallprompt', (ev) => {
+    ev.preventDefault();
+    deferredInstallPrompt = ev;
+    if (installRow) installRow.hidden = false;
+  });
+  if (installBtn) {
+    installBtn.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      if (installRow) installRow.hidden = true;
+    });
+  }
+  const offlineBtn = document.getElementById('offlineCacheBtn');
+  const offlineStatus = document.getElementById('offlineCacheStatus');
+  if (offlineBtn) {
+    offlineBtn.addEventListener('click', async () => {
+      if (!('caches' in window)) {
+        if (offlineStatus) offlineStatus.textContent = 'المتصفح لا يدعم التخزين بدون نت.';
+        return;
+      }
+      offlineBtn.disabled = true;
+      const urls = new Set(['./', './index.html', './manifest.webmanifest', './data/hymns_data.js', './data/khoulagy_data.js']);
+      document.querySelectorAll('audio[src], img[src]').forEach(el => {
+        const s = el.getAttribute('src');
+        if (s && !s.startsWith('blob:') && !s.startsWith('data:')) urls.add(s);
+      });
+      const list = Array.from(urls);
+      const cache = await caches.open('kiahk-alhan-v1');
+      let done = 0;
+      for (const u of list) {
+        try { await cache.add(u); } catch {}
+        done++;
+        if (offlineStatus) offlineStatus.textContent = `جاري الحفظ للأوفلاين: ${done} / ${list.length}`;
+      }
+      offlineBtn.disabled = false;
+      offlineBtn.classList.add('on');
+      offlineBtn.textContent = '✅ محفوظ بدون نت';
+      if (offlineStatus) offlineStatus.textContent = `تم حفظ ${done} ملف على جهازك للعمل بدون إنترنت!`;
+    });
+  }
 })();
 </script>
 </body>

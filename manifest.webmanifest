@@ -1,0 +1,27 @@
+{
+  "name": "موسوعة ألحان كيهك وعيد الميلاد والخولاجي",
+  "short_name": "ألحان الخورس",
+  "description": "ألحان كيهك وعيد الميلاد بالصوت والهزات + الخولاجي المقدس كاملًا أوفلاين",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#ffffff",
+  "theme_color": "#b91c1c",
+  "icons": [
+    {
+      "src": "images/logo-choir.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/logo-church.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
