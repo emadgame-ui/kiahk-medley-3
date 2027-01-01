@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kiahk-alhan-v6';
+const CACHE_NAME = 'kiahk-alhan-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -23,17 +23,46 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+async function serveRangeFromCache(req) {
+  const cached = await caches.match(req.url, { ignoreVary: true }) || await caches.match(encodeURI(decodeURI(req.url)), { ignoreVary: true });
+  if (!cached) {
+    return fetch(req);
+  }
+  const rangeHeader = req.headers.get('range') || '';
+  const m = /bytes=(\d+)-(\d*)/i.exec(rangeHeader);
+  if (!m) return cached;
+
+  const buf = await cached.arrayBuffer();
+  const total = buf.byteLength;
+  const start = Math.min(total - 1, Math.max(0, parseInt(m[1], 10)));
+  const end = m[2] ? Math.min(total - 1, parseInt(m[2], 10)) : total - 1;
+  const sliced = buf.slice(start, end + 1);
+
+  return new Response(sliced, {
+    status: 206,
+    statusText: 'Partial Content',
+    headers: {
+      'Content-Type': cached.headers.get('Content-Type') || 'audio/mpeg',
+      'Content-Range': `bytes ${start}-${end}/${total}`,
+      'Accept-Ranges': 'bytes',
+      'Content-Length': String(sliced.byteLength)
+    }
+  });
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  // For audio range requests, bypass cache mismatch cleanly and let full non-range fetches cache
-  if (req.headers.has('range')) return;
+  if (req.headers.has('range')) {
+    event.respondWith(serveRangeFromCache(req));
+    return;
+  }
 
   event.respondWith(
-    caches.match(req).then((cached) => {
+    caches.match(req, { ignoreVary: true }).then((cached) => {
       if (cached) return cached;
       return fetch(req).then((resp) => {
         if (resp && resp.status === 200) {
@@ -41,7 +70,7 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
         }
         return resp;
-      }).catch(() => cached);
+      }).catch(() => caches.match(req.url, { ignoreVary: true }));
     })
   );
 });

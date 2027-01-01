@@ -152,6 +152,7 @@
     background: var(--surface);
   }
   body.hymn-focus-mode { overflow: hidden; }
+  [hidden] { display: none !important; }
   section.hymn.audio-hidden audio { display: none !important; }
   .card-actions {
     display: flex;
@@ -194,6 +195,11 @@
     padding: 1px 6px;
     border-radius: 6px;
     box-shadow: 0 2px 8px rgba(220,38,38,0.35);
+  }
+  .seg .tr {
+    color: var(--muted);
+    font-size: 0.9em;
+    font-weight: 600;
   }
   /* Quiz mode ("اختبر حفظك") */
   .hymn.quiz-mode .seg:not(.revealed) {
@@ -1320,10 +1326,10 @@
       <div class="note-box" hidden><textarea placeholder="اكتب ملاحظتك الخاصة لهذا اللحن (تُحفظ تلقائيًا على جهازك)..."></textarea><div class="note-status"></div></div>
       <div class="rec-result" hidden></div>
       <div class="segments hazzat-text">
-        <p class="seg" data-audio="audio-hz-epouro" data-start="0" data-end="22.5"><span class="plus">❖</span> إبؤرو <span class="hz">/</span> إنتيه <span class="hz">/</span> تي <span class="hz">أ</span> <span class="hz">\\\\\\</span> <span class="hz">\\↗\\</span> هيريـ <span class="hz">\\</span> إ <span class="hz">\\\\</span></p>
-        <p class="seg" data-audio="audio-hz-epouro" data-start="22.5" data-end="49.5">إ ني <span class="hz">\\\\</span> إ مو <span class="hz">أ</span> <span class="hz">أُو</span>ي نا <span class="hz">\\</span> <span class="hz">\\</span> ن إنتيه <span class="hz">///</span> <span class="hz">///</span></p>
-        <p class="seg" data-audio="audio-hz-epouro" data-start="49.5" data-end="74.5"><span class="hz">\\</span> ك هيريـ <span class="hz">\\\\</span> إ ني . سيـ<span class="hz">ع</span>ـمني <span class="hz">/</span> نان إنتيه <span class="hz">///</span></p>
-        <p class="seg" data-audio="audio-hz-epouro" data-start="74.5" data-end="97"><span class="hz">///</span> <span class="hz">////</span> ك هيريـ <span class="hz">\\</span> <span class="hz">\\\\</span> إ ني <span class="hz">\\\\</span> إ كا <span class="hz">/</span> <span class="hz">أ</span> نيهـ <span class="hz">⌒</span> ن نو <span class="hz">/</span> في نا <span class="hz">///</span> <span class="hz">///</span> <span class="hz">\\</span> ن إيفو <span class="hz">أُو أُو \\</span></p>
+        <p class="seg" data-audio="audio-hz-epouro" data-start="0" data-end="21.5"><span class="plus">❖</span> إبؤرو <span class="hz">/</span> إنتيه <span class="hz">/</span> تي <span class="hz">أ</span> <span class="hz">\\\\\\</span> <span class="hz">\\↗\\</span> هيريـ <span class="hz">\\</span> إ <span class="hz">\\\\</span></p>
+        <p class="seg" data-audio="audio-hz-epouro" data-start="21.5" data-end="45.5">إ ني <span class="hz">\\\\</span> إ مو <span class="hz">أ</span> <span class="hz">أُو</span>ي نا <span class="hz">\\</span> <span class="hz">\\</span> ن إنتيه <span class="hz">///</span> <span class="hz">///</span></p>
+        <p class="seg" data-audio="audio-hz-epouro" data-start="45.5" data-end="70"><span class="hz">\\</span> ك هيريـ <span class="hz">\\\\</span> إ ني . سيـ<span class="hz">ع</span>ـمني <span class="hz">/</span> نان إنتيه <span class="hz">///</span></p>
+        <p class="seg" data-audio="audio-hz-epouro" data-start="70" data-end="97"><span class="hz">///</span> <span class="hz">////</span> ك هيريـ <span class="hz">\\</span> <span class="hz">\\\\</span> إ ني <span class="hz">\\\\</span> إ كا <span class="hz">/</span> <span class="hz">أ</span> نيهـ <span class="hz">⌒</span> ن نو <span class="hz">/</span> في نا <span class="hz">///</span> <span class="hz">///</span> <span class="hz">\\</span> ن إيفو <span class="hz">أُو أُو \\</span></p>
       </div>
     </section>
 
@@ -1363,9 +1369,13 @@
       <div class="note-box" hidden><textarea placeholder="اكتب ملاحظتك الخاصة لهذا اللحن (تُحفظ تلقائيًا على جهازك)..."></textarea><div class="note-status"></div></div>
       <div class="rec-result" hidden></div>
       <div class="segments hazzat-text">
-        <p class="seg" data-audio="audio-hz-aspasmos" data-start="0" data-end="3"><span class="plus">❖</span> كيرياليسون.</p>
-        <p class="seg" data-audio="audio-hz-aspasmos" data-start="3" data-end="43.5"><span class="plus">❖</span> بي چين ميسي إمبارثيه <span class="hz">// /</span> ا نيكو <span class="hz">أُو↘//</span> <span class="hz">أُو أُو أُو</span> ا ا ا ن<br>أووه ني ناكهي إم بنڤما <span class="hz">// //</span> <span class="hz">//</span> تيكون<br>أو إشفيري إمباراذكصو<span class="hz">↖</span>ن كاطا ني إسمى إم إبروفيـ<span class="hz">⌒</span><span class="hz">/</span> تيكو<span class="hz">↙</span>ن</p>
-        <p class="seg" data-audio="audio-hz-aspasmos" data-start="43.5" data-end="81"><span class="plus">❖</span> شيه <span class="hz">/</span> ريه بي <span class="hz">// /</span> إ تليه إيه <span class="hz">/↘//</span> <span class="hz">// /</span> م<br>إيهـ<span class="hz">⌒</span>ت بوليس إني برو <span class="hz">أُو أُو // //</span> <span class="hz">أُو أُو /</span> فيتيس<br>ثي إيطاف ميه س بي خرستوس إنخيـ<span class="hz">↙</span>تس بي ماه إسناف إ <span class="hz">⌒</span> ن آدام</p>
+        <p class="seg" data-audio="audio-hz-aspasmos" data-start="0" data-end="3.5"><span class="plus">❖</span> كيرياليسون.</p>
+        <p class="seg" data-audio="audio-hz-aspasmos" data-start="3.5" data-end="14"><span class="plus">❖</span> بي چين ميسي إمبارثيه <span class="hz">// /</span> ا نيكو <span class="hz">أُو↘//</span> <span class="hz">أُو أُو أُو</span> ا ا ا ن</p>
+        <p class="seg" data-audio="audio-hz-aspasmos" data-start="14" data-end="26.5">أووه ني ناكهي إم بنڤما <span class="hz">// //</span> <span class="hz">//</span> تيكون</p>
+        <p class="seg" data-audio="audio-hz-aspasmos" data-start="26.5" data-end="44">أو إشفيري إمباراذكصو<span class="hz">↖</span>ن كاطا ني إسمى إم إبروفيـ<span class="hz">⌒</span><span class="hz">/</span> تيكو<span class="hz">↙</span>ن</p>
+        <p class="seg" data-audio="audio-hz-aspasmos" data-start="44" data-end="58.5"><span class="plus">❖</span> شيه <span class="hz">/</span> ريه بي <span class="hz">// /</span> إ تليه إيه <span class="hz">/↘//</span> <span class="hz">// /</span> م</p>
+        <p class="seg" data-audio="audio-hz-aspasmos" data-start="58.5" data-end="67.5">إيهـ<span class="hz">⌒</span>ت بوليس إني برو <span class="hz">أُو أُو // //</span> <span class="hz">أُو أُو /</span> فيتيس</p>
+        <p class="seg" data-audio="audio-hz-aspasmos" data-start="67.5" data-end="81.2">ثي إيطاف ميه س بي خرستوس إنخيـ<span class="hz">↙</span>تس بي ماه إسناف إ <span class="hz">⌒</span> ن آدام</p>
       </div>
     </section>
   </div>
@@ -1454,11 +1464,17 @@
   }
   function fmtWords(t) {
     let wi = 0;
-    return (t || '').split(/(\s+)/).map(tok => {
-      if (!tok || /^\s+$/.test(tok)) return tok;
-      if (tok === '+' || tok === '❖') return `<span class="plus">${tok}</span>`;
-      const htmlTok = tok.replace(/\+/g, '<span class="plus">+</span>');
-      return `<span class="w" data-wi="${wi++}">${htmlTok}</span>`;
+    return (t || '').split(/(\([^)]*\s+[^)]*\))/g).map(part => {
+      if (!part) return '';
+      if (/^\([^)]*\s+[^)]*\)$/.test(part)) {
+        return `<span class="tr">${fmt(part)}</span>`;
+      }
+      return part.split(/(\s+)/).map(tok => {
+        if (!tok || /^\s+$/.test(tok)) return tok;
+        if (tok === '+' || tok === '❖') return `<span class="plus">${tok}</span>`;
+        const htmlTok = tok.replace(/\+/g, '<span class="plus">+</span>');
+        return `<span class="w" data-wi="${wi++}">${htmlTok}</span>`;
+      }).join('');
     }).join('');
   }
   // Wrap words inside existing Hazzat segments too
@@ -1589,6 +1605,7 @@
              <div class="rec-result" hidden></div>
              <div class="segments">
                ${h.segments.map((s, i) => `<p class="seg" data-audio="audio-${h.id}" data-start="${s.start}" data-end="${s.end}" id="seg-${h.id}-${i}">${fmtWords(s.text)}</p>`).join('')}
+               ${(h.extraLines || []).map(l => `<p class="seg text-only">${fmt(l)}</p>`).join('')}
              </div>`
           : `<div class="card-actions">
                <button type="button" class="action-btn quiz-btn">🧠 اختبر حفظك</button>
@@ -2030,19 +2047,19 @@
         activeRec = { btn: recBtn, recorder, stream };
 
         recorder.ondataavailable = (ev) => { if (ev.data.size > 0) chunks.push(ev.data); };
-        recorder.onstop = () => {
+        recorder.onstop = async () => {
           clearInterval(activeRecTimer);
           stream.getTracks().forEach(t => t.stop());
           recBtn.classList.remove('active');
           recBtn.textContent = '🎙️ سجل صوتك';
           activeRec = null;
           if (!chunks.length) return;
-          const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
-          const url = URL.createObjectURL(blob);
-          resultBox.hidden = false;
-          resultBox.innerHTML = `<span>🎤 تسجيلك:</span><audio controls src="${url}"></audio><button type="button" class="action-btn del-rec-btn">🗑️ مسح</button>`;
+          const mimeType = recorder.mimeType || 'audio/webm';
+          const blob = new Blob(chunks, { type: mimeType });
+          await saveRecordingToDB(card.id, blob);
+          renderSavedRecording(card, blob, true);
         };
-        recorder.start();
+        recorder.start(1000);
       } catch {
         alert('تعذر الوصول للميكروفون — اسمح للمتصفح باستخدام المايك وجرب تاني.');
       }
@@ -2050,8 +2067,15 @@
     }
     const delRecBtn = e.target.closest('.del-rec-btn');
     if (delRecBtn) {
+      const card = delRecBtn.closest('section.hymn');
       const box = delRecBtn.closest('.rec-result');
-      if (box) { box.innerHTML = ''; box.hidden = true; }
+      if (card) await deleteRecordingFromDB(card.id);
+      if (box) {
+        const oldUrl = box.dataset.url;
+        if (oldUrl) { try { URL.revokeObjectURL(oldUrl); } catch {} delete box.dataset.url; }
+        box.innerHTML = '';
+        box.hidden = true;
+      }
       return;
     }
     const speedBtn = e.target.closest('.speed-btn');
@@ -2136,7 +2160,72 @@
     });
   });
 
-  // PWA Service Worker + Offline audio saver + Install prompt
+  // Auto-save & restore mic recordings in IndexedDB
+  const REC_DB_NAME = 'kiahk_recordings_db';
+  const REC_STORE = 'recordings';
+  function openRecDB() {
+    return new Promise((resolve, reject) => {
+      if (!('indexedDB' in window)) return reject(new Error('no-idb'));
+      const req = indexedDB.open(REC_DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(REC_STORE)) db.createObjectStore(REC_STORE, { keyPath: 'id' });
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+  async function saveRecordingToDB(id, blob) {
+    try {
+      const db = await openRecDB();
+      await new Promise((res, rej) => {
+        const tx = db.transaction(REC_STORE, 'readwrite');
+        tx.objectStore(REC_STORE).put({ id, blob, mimeType: blob.type || 'audio/webm', savedAt: Date.now() });
+        tx.oncomplete = res;
+        tx.onerror = rej;
+      });
+    } catch {}
+  }
+  async function deleteRecordingFromDB(id) {
+    try {
+      const db = await openRecDB();
+      await new Promise((res, rej) => {
+        const tx = db.transaction(REC_STORE, 'readwrite');
+        tx.objectStore(REC_STORE).delete(id);
+        tx.oncomplete = res;
+        tx.onerror = rej;
+      });
+    } catch {}
+  }
+  function renderSavedRecording(card, blob, justSaved) {
+    const resultBox = card && card.querySelector('.rec-result');
+    if (!resultBox || !blob) return;
+    const oldUrl = resultBox.dataset.url;
+    if (oldUrl) { try { URL.revokeObjectURL(oldUrl); } catch {} }
+    const url = URL.createObjectURL(blob);
+    resultBox.dataset.url = url;
+    const ext = (blob.type || '').includes('mp4') ? 'm4a' : ((blob.type || '').includes('ogg') ? 'ogg' : 'webm');
+    const safeTitle = (card.querySelector('h2')?.textContent || card.id || 'hymn').replace(/[\\/:*?"<>|]/g, '').trim();
+    resultBox.hidden = false;
+    resultBox.innerHTML = `<span>🎤 ${justSaved ? 'تم حفظ تسجيلك تلقائيًا ✅:' : 'تسجيلك المحفوظ ✅:'}</span><audio controls src="${url}"></audio><a class="action-btn" href="${url}" download="${safeTitle}.${ext}" style="text-decoration:none;">⬇️ تنزيل</a><button type="button" class="action-btn del-rec-btn">🗑️ مسح</button>`;
+  }
+  (async function restoreAllRecordings() {
+    try {
+      const db = await openRecDB();
+      const items = await new Promise((res, rej) => {
+        const tx = db.transaction(REC_STORE, 'readonly');
+        const req = tx.objectStore(REC_STORE).getAll();
+        req.onsuccess = () => res(req.result || []);
+        req.onerror = rej;
+      });
+      items.forEach(item => {
+        const card = item && item.id && document.getElementById(item.id);
+        if (card && item.blob) renderSavedRecording(card, item.blob, false);
+      });
+    } catch {}
+  })();
+
+  // PWA Service Worker + Automatic Offline audio downloader + Install prompt
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
@@ -2159,31 +2248,57 @@
   }
   const offlineBtn = document.getElementById('offlineCacheBtn');
   const offlineStatus = document.getElementById('offlineCacheStatus');
-  if (offlineBtn) {
-    offlineBtn.addEventListener('click', async () => {
-      if (!('caches' in window)) {
-        if (offlineStatus) offlineStatus.textContent = 'المتصفح لا يدعم التخزين بدون نت.';
-        return;
-      }
-      offlineBtn.disabled = true;
-      const urls = new Set(['./', './index.html', './manifest.webmanifest', './data/hymns_data.js', './data/khoulagy_data.js']);
-      document.querySelectorAll('audio[src], img[src]').forEach(el => {
-        const s = el.getAttribute('src');
-        if (s && !s.startsWith('blob:') && !s.startsWith('data:')) urls.add(s);
-      });
-      const list = Array.from(urls);
-      const cache = await caches.open('kiahk-alhan-v6');
-      let done = 0;
-      for (const u of list) {
-        try { await cache.add(u); } catch {}
-        done++;
-        if (offlineStatus) offlineStatus.textContent = `جاري الحفظ للأوفلاين: ${done} / ${list.length}`;
-      }
-      offlineBtn.disabled = false;
-      offlineBtn.classList.add('on');
-      offlineBtn.textContent = '✅ محفوظ بدون نت';
-      if (offlineStatus) offlineStatus.textContent = `تم حفظ ${done} ملف على جهازك للعمل بدون إنترنت!`;
+  let offlineSyncRunning = false;
+  async function cacheAllOfflineAssets(forceRefresh) {
+    if (!('caches' in window) || offlineSyncRunning) return;
+    offlineSyncRunning = true;
+    if (offlineBtn) offlineBtn.disabled = true;
+    const urls = new Set(['./', './index.html', './manifest.webmanifest', './data/hymns_data.js', './data/khoulagy_data.js']);
+    document.querySelectorAll('audio[src], img[src]').forEach(el => {
+      const s = el.getAttribute('src');
+      if (s && !s.startsWith('blob:') && !s.startsWith('data:')) urls.add(s);
     });
+    const list = Array.from(urls);
+    try {
+      const cache = await caches.open('kiahk-alhan-v7');
+      let done = 0;
+      let cachedCount = 0;
+      for (const u of list) {
+        try {
+          const hit = !forceRefresh && await cache.match(u, { ignoreVary: true });
+          if (hit) {
+            cachedCount++;
+          } else if (navigator.onLine !== false) {
+            await cache.add(u);
+            cachedCount++;
+          }
+        } catch {}
+        done++;
+        if (offlineStatus && forceRefresh) {
+          offlineStatus.textContent = `جاري تنزيل الألحان للأوفلاين: ${done} / ${list.length}`;
+        }
+      }
+      if (offlineBtn) {
+        offlineBtn.disabled = false;
+        offlineBtn.classList.toggle('on', cachedCount >= list.length);
+        offlineBtn.textContent = cachedCount >= list.length ? '✅ محفوظ بدون نت' : 'حفظ الألحان';
+      }
+      if (offlineStatus) {
+        offlineStatus.textContent = cachedCount >= list.length
+          ? `✅ تم تنزيل وحفظ ${cachedCount} ملف صوت وصورة للعمل بدون نت!`
+          : `محفوظ ${cachedCount} من ${list.length} ملف — وصّل بالنت لاستكمال التحميل.`;
+      }
+    } catch {}
+    if (offlineBtn) offlineBtn.disabled = false;
+    offlineSyncRunning = false;
+  }
+  if (offlineBtn) {
+    offlineBtn.addEventListener('click', () => cacheAllOfflineAssets(true));
+  }
+  // Automatically download & cache audio files in the background for offline use
+  if ('caches' in window) {
+    setTimeout(() => { cacheAllOfflineAssets(false); }, 800);
+    window.addEventListener('online', () => { cacheAllOfflineAssets(false); });
   }
 
   // Sticky glass header shadow on scroll + smooth scroll-reveal observer
