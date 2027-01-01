@@ -466,36 +466,89 @@
     font-weight: 700;
   }
   .kh-block {
-    border: 1px solid #e5e7eb;
-    border-radius: 10px;
-    padding: 10px 14px;
-    margin-bottom: 12px;
-    background: #fff;
+    border: none;
+    border-bottom: 1px dashed var(--block-border);
+    border-radius: 0;
+    padding: 10px 6px;
+    margin-bottom: 6px;
+    background: transparent;
   }
   .kh-role {
     color: var(--red);
-    font-weight: 700;
+    font-weight: 800;
     font-size: 16px;
-    font-family: "Segoe UI", Tahoma, sans-serif;
-    margin-bottom: 4px;
-    border-bottom: 1px dashed #fecaca;
-    padding-bottom: 2px;
+    font-family: "Cairo", Tahoma, sans-serif;
+    margin-bottom: 6px;
+    border-bottom: none;
+    text-align: center;
   }
   .kh-cols {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 14px;
+    gap: 10px;
+    align-items: start;
   }
   .kh-cols.single { grid-template-columns: 1fr; }
   .kh-ar, .kh-cop {
-    font-size: calc(20px * var(--text-scale));
+    font-size: calc(19px * var(--text-scale));
     white-space: pre-line;
+    line-height: 1.85;
   }
   .kh-cop {
-    border-right: 2px solid #fecaca;
-    padding-right: 12px;
-    color: #111827;
+    border-right: 1.5px solid var(--border);
+    padding-right: 10px;
+    color: #0e7490;
   }
+  body.dark .kh-cop {
+    color: #38bdf8;
+    border-right-color: #334155;
+  }
+  .kh-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: var(--red-light);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    position: sticky;
+    top: 56px;
+    z-index: 15;
+  }
+  body.dark .kh-toolbar { background: #1f1416; }
+  .kh-lang-toggles { display: flex; gap: 6px; }
+  .kh-lang-btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--red);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 800;
+    font-family: "Cairo", Tahoma, sans-serif;
+    cursor: pointer;
+  }
+  .kh-lang-btn.active { background: var(--border); color: #fff; }
+  .kh-jump-select {
+    flex: 1;
+    min-width: 170px;
+    padding: 5px 10px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    font-family: "Cairo", Tahoma, sans-serif;
+    font-weight: 700;
+    font-size: 13.5px;
+  }
+  body.kh-hide-ar .kh-ar { display: none; }
+  body.kh-hide-ar .kh-cols { grid-template-columns: 1fr; }
+  body.kh-hide-ar .kh-cop { border-right: none; padding-right: 0; }
+  body.kh-hide-cop .kh-cop { display: none; }
+  body.kh-hide-cop .kh-cols { grid-template-columns: 1fr; }
   .view-panel { display: none; }
   .view-panel.active { display: block; }
   .mobile-dots-btn {
@@ -560,9 +613,10 @@
     .hymn-header h2 { font-size: 20px; }
     .seg { font-size: calc(18px * var(--text-scale)); padding: 5px 7px; }
     .hazzat-text, .hazzat-text .seg { font-size: calc(18px * var(--text-scale)); }
-    .kh-ar, .kh-cop { font-size: calc(18px * var(--text-scale)); }
-    .kh-cols { grid-template-columns: 1fr; }
-    .kh-cop { border-right: none; padding-right: 0; border-top: 1px dashed #fecaca; padding-top: 6px; }
+    .kh-ar, .kh-cop { font-size: calc(15.5px * var(--text-scale)); line-height: 1.75; }
+    .kh-cols { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .kh-cop { border-right: 1.5px solid var(--border); padding-right: 8px; border-top: none; padding-top: 0; }
+    .kh-toolbar { top: 48px; padding: 6px 8px; }
   }
 </style>
 </head>
@@ -624,7 +678,16 @@
       <input type="text" class="search-box" id="khoulagySearch" placeholder="ابحث في الخولاجي...">
       <div id="khoulagyNav"></div>
     </aside>
-    <main class="main" id="khoulagyMain"></main>
+    <main class="main">
+      <div class="kh-toolbar">
+        <select class="kh-jump-select" id="khJumpSelect"></select>
+        <div class="kh-lang-toggles">
+          <button type="button" class="kh-lang-btn active" id="khToggleAr">ع (عربي)</button>
+          <button type="button" class="kh-lang-btn active" id="khToggleCop">م (معرّب)</button>
+        </div>
+      </div>
+      <div id="khoulagyMain"></div>
+    </main>
   </div>
 </div>
 
@@ -940,6 +1003,36 @@
 
   // Render Khoulagy Section
   const khSecs = window.KHOULAGY_SECTIONS || [];
+  const khJump = document.getElementById('khJumpSelect');
+  if (khJump) {
+    khJump.innerHTML = khSecs.map(sec =>
+      `<optgroup label="${sec.title}">${sec.items.map(it => `<option value="${it.id}">${it.title}</option>`).join('')}</optgroup>`
+    ).join('');
+    khJump.addEventListener('change', () => {
+      const target = document.getElementById(khJump.value);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+  const khToggleAr = document.getElementById('khToggleAr');
+  const khToggleCop = document.getElementById('khToggleCop');
+  if (khToggleAr && khToggleCop) {
+    khToggleAr.addEventListener('click', () => {
+      const hide = document.body.classList.toggle('kh-hide-ar');
+      khToggleAr.classList.toggle('active', !hide);
+      if (hide && document.body.classList.contains('kh-hide-cop')) {
+        document.body.classList.remove('kh-hide-cop');
+        khToggleCop.classList.add('active');
+      }
+    });
+    khToggleCop.addEventListener('click', () => {
+      const hide = document.body.classList.toggle('kh-hide-cop');
+      khToggleCop.classList.toggle('active', !hide);
+      if (hide && document.body.classList.contains('kh-hide-ar')) {
+        document.body.classList.remove('kh-hide-ar');
+        khToggleAr.classList.add('active');
+      }
+    });
+  }
   document.getElementById('khoulagyNav').innerHTML = khSecs.map(sec => `
     <div class="nav-group">
       <div class="nav-group-title">${sec.title}</div>
