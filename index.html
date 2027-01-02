@@ -2738,10 +2738,24 @@
 
   function getCopticRiteInfo(dateObj) {
     const c = getCopticDate(dateObj);
-    const dow = dateObj.getDay(); // 0=Sun, 3=Wed, 5=Fri
+    const dow = dateObj.getDay(); // 0=Sun, 1=Mon, 3=Wed, 5=Fri, 6=Sat
     const curUTC = Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
     const easterUTC = getOrthodoxEasterUTC(dateObj.getFullYear());
     const relEaster = Math.round((curUTC - easterUTC) / 86400000);
+
+    // Helper: day-of-week of 29 Kiahk & 11 Touba in the same Coptic season
+    const nativityDow = new Date(curUTC + (29 - c.day) * 86400000).getUTCDay();
+    const epiphanyDow = new Date(curUTC + (11 - c.day) * 86400000).getUTCDay();
+    const isNativityParamoun = c.month === 4 && (
+      (nativityDow === 1 && (c.day === 26 || c.day === 27 || c.day === 28)) ||
+      (nativityDow === 0 && (c.day === 27 || c.day === 28)) ||
+      (nativityDow !== 0 && nativityDow !== 1 && c.day === 28)
+    );
+    const isEpiphanyParamoun = c.month === 5 && (
+      (epiphanyDow === 1 && (c.day === 8 || c.day === 9 || c.day === 10)) ||
+      (epiphanyDow === 0 && (c.day === 9 || c.day === 10)) ||
+      (epiphanyDow !== 0 && epiphanyDow !== 1 && c.day === 10)
+    );
 
     let season = 'الطقس السنوي المعتاد';
     let tune = 'سنوي';
@@ -2749,22 +2763,32 @@
     let note = 'تُقال الألحان باللحن السنوي المعتاد مع ذكصولوجيات اليوم.';
     let suggestedKeywords = [];
 
-    // 1. Movable Seasons around Easter
+    // 1. Movable Seasons around Easter (only in the Easter window)
     if (relEaster >= -69 && relEaster <= -67) {
       season = 'صوم يونان النبي';
       tune = 'صيامي';
       tuneClass = 'tune-fast';
-      note = 'تُقال ألحان الصوم الكبير (أبو غالمسيس / ذكصولوجيات الصوم) بنغمة الصيامي.';
+      note = 'صوم انقطاعي 3 أيام — تُقال ألحان الصوم الكبير بنغمة الصيامي.';
     } else if (relEaster === -66) {
       season = 'فصح يونان';
       tune = 'فرايحي';
       tuneClass = 'tune-joy';
       note = 'فطر وفرح بعد صوم يونان، وتُقال ألحان الفرح.';
     } else if (relEaster >= -55 && relEaster <= -9) {
-      season = 'الصوم الكبير المقدس';
-      tune = 'صيامي';
-      tuneClass = 'tune-fast';
-      note = 'تُقال ألحان الصوم الكبير (ني إثنوس تيرو، اللحن الصيامي، وسبت وأحد بنغمة الصيامي الفرايحي).';
+      if (c.month === 7 && c.day === 29) {
+        season = 'عيد البشارة المجيد (أثناء الصوم الكبير)';
+        tune = 'فرايحي';
+        tuneClass = 'tune-joy';
+        note = 'عيد سيدي كبير — يُصلى بالطقس الفرايحي ما لم يقع في أسبوع الآلام.';
+      } else {
+        const isWeekend = dow === 0 || dow === 6;
+        season = isWeekend ? 'الصوم الكبير المقدس (سبت / أحد)' : 'الصوم الكبير المقدس (الأيام)';
+        tune = 'صيامي';
+        tuneClass = 'tune-fast';
+        note = isWeekend
+          ? 'تُقال ألحان السبوت والآحاد في الصوم الكبير بدون صوم انقطاعي.'
+          : 'تُقال ألحان أيام الصوم الكبير (صيامي) مع صوم انقطاعي ومطانيات.';
+      }
     } else if (relEaster === -8) {
       season = 'سبت لعازر';
       tune = 'سنوي';
@@ -2774,12 +2798,17 @@
       season = 'أحد الشعانين المبارك';
       tune = 'شعانيني';
       tuneClass = 'tune-joy';
-      note = 'عيد سيدي كبير: يُقال باللحن الشعانيني (إفلوجيمينوس / هوشعنا في الأعالي).';
+      note = 'عيد سيدي كبير: يُصلى باللحن الشعانيني (إفلوجيمينوس / هوشعنا في الأعالي) ودورة الشعانين.';
     } else if (relEaster >= -6 && relEaster <= -1) {
-      season = relEaster === -2 ? 'الجمعة العظيمة (البصخة المقدسة)' : 'أسبوع الآلام (البصخة المقدسة)';
+      season = relEaster === -3 ? 'خميس العهد (البصخة المقدسة)'
+        : relEaster === -2 ? 'الجمعة العظيمة (البصخة المقدسة)'
+        : relEaster === -1 ? 'سبت النور (سبت الفرح)'
+        : 'أسبوع الآلام (البصخة المقدسة)';
       tune = 'حزايني';
       tuneClass = 'tune-sad';
-      note = 'تُصلى البصخة باللحن الحزايني (ثوك تيه تي جوم، بيك إثرونوس، أومونوجينيس).';
+      note = relEaster === -1
+        ? 'تُصلى صلوات سبت النور بالطقس الحزايني تمهيداً لليلة عيد القيامة.'
+        : 'تُصلى البصخة باللحن الحزايني (ثوك تيه تي جوم، بيك إثرونوس، أومونوجينيس).';
     } else if (relEaster === 0) {
       season = 'عيد القيامة المجيد';
       tune = 'فرايحي';
@@ -2787,16 +2816,20 @@
       note = 'عيد سيدي كبير: ألحان القيامة الفرايحي (إبؤورو، أخرستوس آنستي، يا كل الصفوف).';
       suggestedKeywords = ['إبؤورو', 'فرايحي'];
     } else if (relEaster >= 1 && relEaster <= 49) {
-      season = relEaster === 39 ? 'عيد الصعود المجيد' : relEaster === 49 ? 'عيد العنصرة المجيد' : 'فترة الخماسين المقدسة';
+      season = relEaster === 39 ? 'عيد الصعود المجيد'
+        : relEaster === 49 ? 'عيد العنصرة المجيد'
+        : relEaster === 7 ? 'أحد توما (الخماسين المقدسة)'
+        : 'فترة الخماسين المقدسة';
       tune = 'فرايحي';
       tuneClass = 'tune-joy';
       note = 'خمسون يوماً من الفرح بالقيامة بدون صوم انقطاعي، والطقس كله فرايحي.';
       suggestedKeywords = ['إبؤورو', 'فرايحي'];
-    } else if (relEaster >= 50 && (c.month < 11 || (c.month === 11 && c.day <= 5))) {
-      season = (c.month === 11 && c.day === 5) ? 'عيد الرسل' : 'صوم الآباء الرسل';
-      tune = (c.month === 11 && c.day === 5) ? 'فرايحي' : 'سنوي صيامي';
-      tuneClass = (c.month === 11 && c.day === 5) ? 'tune-joy' : 'tune-fast';
-      note = (c.month === 11 && c.day === 5) ? 'عيد استشهاد القديسين بطرس وبولس — طقس فرايحي.' : 'صوم الرسل — تُقال مردات الصوم وتُصلى القداسات متأخرة.';
+    } else if (relEaster >= 50 && ((c.month === 9 || c.month === 10) || (c.month === 11 && c.day <= 5))) {
+      const isFeast = c.month === 11 && c.day === 5;
+      season = isFeast ? 'عيد الآباء الرسل (5 أبيب)' : 'صوم الآباء الرسل';
+      tune = isFeast ? 'فرايحي' : 'سنوي صيامي';
+      tuneClass = isFeast ? 'tune-joy' : 'tune-fast';
+      note = isFeast ? 'عيد استشهاد القديسين بطرس وبولس — طقس فرايحي.' : 'صوم الرسل — تُقال مردات الصوم وتُصلى القداسات بالطقس السنوي الصيامي.';
     }
     // 2. Fixed Coptic Seasons & Feasts
     else if (c.month === 1 && c.day <= 16) {
@@ -2809,51 +2842,70 @@
       tune = 'شعانيني';
       tuneClass = 'tune-joy';
       note = 'يُصلى باللحن الشعانيني ودورة الصليب.';
-    } else if (c.month === 4 && c.day <= 27) {
+    } else if (isNativityParamoun) {
+      season = 'برمون عيد الميلاد المجيد';
+      tune = 'برمون / صيامي';
+      tuneClass = 'tune-fast';
+      note = 'صوم انقطاعي استعداداً لعيد الميلاد، ويُقال مديح برمون الميلاد.';
+      suggestedKeywords = ['برمون', 'الميلاد'];
+    } else if (c.month === 4 && (c.day === 29 || c.day === 30)) {
+      season = c.day === 29 ? 'عيد الميلاد المجيد' : 'ثاني أيام عيد الميلاد المجيد';
+      tune = 'فرايحي';
+      tuneClass = 'tune-joy';
+      note = 'عيد سيدي كبير: يُصلى باللحن الفرايحي (أرباع الناقوس الفرايحي، إبؤورو، محير عيد الميلاد، مرد الإنجيل).';
+      suggestedKeywords = ['الميلاد', 'الفرايحي', 'إبؤورو', 'الناقوس', 'محير'];
+    } else if (c.month === 4) {
       season = 'شهر كيهك المبارك (صوم الميلاد)';
       tune = 'كيهكي';
       tuneClass = 'tune-kiahk';
       note = 'تسبحة كيهك (٧ و ٤) وألحان ومدائح السيدة العذراء (أمدح في البتول، ثيؤطوكية الأربعاء، العليقة، يا مريم أنا حاسبك).';
       suggestedKeywords = ['كيهك', 'البتول', 'مريم', 'ثيؤطوكية', 'العليقة', 'تفسير'];
-    } else if ((c.month === 4 && c.day === 28) || (c.month === 4 && c.day === 29) || (c.month === 4 && c.day === 30)) {
-      const isParamoun = c.day === 28;
-      season = isParamoun ? 'برمون عيد الميلاد المجيد' : 'عيد الميلاد المجيد';
-      tune = isParamoun ? 'برمون / صيامي' : 'فرايحي';
-      tuneClass = isParamoun ? 'tune-fast' : 'tune-joy';
-      note = isParamoun
-        ? 'صوم انقطاعي استعداداً لعيد الميلاد، ويُقال مديح برمون الميلاد.'
-        : 'عيد سيدي كبير: يُصلى باللحن الفرايحي (أرباع الناقوس الفرايحي، إبؤورو، محير عيد الميلاد، مرد الإنجيل).';
-      suggestedKeywords = isParamoun ? ['برمون', 'الميلاد'] : ['الميلاد', 'الفرايحي', 'إبؤورو', 'الناقوس', 'محير'];
-    } else if (c.month === 5 && c.day >= 1 && c.day <= 13) {
-      if (c.day === 11) {
-        season = 'عيد الغطاس المجيد';
-        tune = 'فرايحي';
-        tuneClass = 'tune-joy';
-        note = 'عيد سيدي كبير (الظهور الإلهي) — يُصلى باللحن الفرايحي.';
-      } else if (c.day === 6) {
-        season = 'عيد الختان المجيد';
-        tune = 'فرايحي';
-        tuneClass = 'tune-joy';
-        note = 'عيد سيدي صغير — طقس فرايحي.';
-      } else if (c.day === 13) {
-        season = 'عيد عرس قانا الجليل';
-        tune = 'فرايحي';
-        tuneClass = 'tune-joy';
-        note = 'عيد سيدي صغير — طقس فرايحي.';
-      } else {
-        season = 'فترة أعياد الميلاد والغطاس';
-        tune = 'فرايحي';
-        tuneClass = 'tune-joy';
-        note = 'أيام فرح سيدي متصلة — الطقس فرايحي.';
-        suggestedKeywords = ['الفرايحي', 'الميلاد', 'إبؤورو'];
-      }
-    } else if ((c.month === 3 && c.day >= 16) || c.month === 4) {
+    } else if ((c.month === 3 && c.day >= 16)) {
       season = 'صوم الميلاد المجيد';
       tune = 'سنوي صيامي';
       tuneClass = 'tune-fast';
       note = 'فترة صوم الميلاد (ألحان الصوم والتسبحة).';
+    } else if (c.month === 5 && c.day === 6) {
+      season = 'عيد الختان المجيد';
+      tune = 'فرايحي';
+      tuneClass = 'tune-joy';
+      note = 'عيد سيدي صغير — طقس فرايحي.';
+      suggestedKeywords = ['الفرايحي', 'إبؤورو'];
+    } else if (isEpiphanyParamoun) {
+      season = 'برمون عيد الغطاس المجيد';
+      tune = 'برمون / صيامي';
+      tuneClass = 'tune-fast';
+      note = 'صوم انقطاعي استعداداً لعيد الغطاس (الظهور الإلهي).';
+    } else if (c.month === 5 && (c.day === 11 || c.day === 12)) {
+      season = c.day === 11 ? 'عيد الغطاس المجيد' : 'ثاني أيام عيد الغطاس المجيد';
+      tune = 'فرايحي';
+      tuneClass = 'tune-joy';
+      note = 'عيد سيدي كبير (الظهور الإلهي) — يُصلى باللحن الفرايحي.';
+      suggestedKeywords = ['الفرايحي', 'إبؤورو'];
+    } else if (c.month === 5 && c.day === 13) {
+      season = 'عيد عرس قانا الجليل';
+      tune = 'فرايحي';
+      tuneClass = 'tune-joy';
+      note = 'عيد سيدي صغير — طقس فرايحي.';
+      suggestedKeywords = ['الفرايحي', 'إبؤورو'];
+    } else if (c.month === 7 && c.day === 29) {
+      season = 'عيد البشارة المجيد';
+      tune = 'فرايحي';
+      tuneClass = 'tune-joy';
+      note = 'عيد سيدي كبير — طقس فرايحي.';
+      suggestedKeywords = ['الفرايحي', 'إبؤورو'];
+    } else if (c.month === 9 && c.day === 24) {
+      season = 'عيد دخول السيد المسيح أرض مصر';
+      tune = 'فرايحي';
+      tuneClass = 'tune-joy';
+      note = 'عيد سيدي صغير — طقس فرايحي.';
+    } else if (c.month === 12 && c.day === 13) {
+      season = 'عيد التجلي المجيد (صوم العذراء)';
+      tune = 'فرايحي';
+      tuneClass = 'tune-joy';
+      note = 'عيد سيدي صغير أثناء صوم السيدة العذراء — يُصلى بالطقس الفرايحي.';
     } else if (c.month === 12 && c.day >= 1 && c.day <= 16) {
-      season = c.day === 16 ? 'عيد صعود جسد السيدة العذراء' : 'صوم السيدة العذراء مريم';
+      season = c.day === 16 ? 'عيد إعلان صعود جسد السيدة العذراء' : 'صوم السيدة العذراء مريم';
       tune = c.day === 16 ? 'فرايحي' : 'سنوي صيامي';
       tuneClass = c.day === 16 ? 'tune-joy' : 'tune-fast';
       note = 'تمجيد ومدائح السيدة العذراء (يا مريم أنا حاسبك، إفرحي يا مريم، أمدح في البتول).';
