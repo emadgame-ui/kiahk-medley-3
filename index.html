@@ -1140,6 +1140,34 @@
   .pdf-cat-title { font-size: 13.5px; color: var(--red); font-weight: 800; margin: 8px 0 4px; }
   .pdf-item { display: flex; align-items: center; gap: 8px; padding: 5px 4px; font-size: 14.5px; font-weight: 700; cursor: pointer; }
   .pdf-item input { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
+  /* Original Book / Stanza View on Website (body.hymn-original-style) */
+  body.hymn-original-style #hymnsMain .hymn-header h2 {
+    text-align: center; color: var(--red); font-family: "Cairo", "Amiri", sans-serif;
+  }
+  body.hymn-original-style #hymnsMain .segments {
+    font-family: "Amiri", "Cairo", Tahoma, serif;
+    line-height: 2.05;
+    padding: 6px 4px;
+  }
+  body.hymn-original-style #hymnsMain .stanza-break {
+    display: block; height: 12px;
+  }
+  body.hymn-original-style #hymnsMain .seg {
+    display: inline;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    padding: 1px 3px;
+    margin: 0;
+    font-family: "Amiri", "Cairo", Tahoma, serif;
+    font-weight: 400;
+    font-size: calc(21px * var(--text-scale));
+    line-height: 2.05;
+  }
+  body.hymn-original-style #hymnsMain .seg.active {
+    background: var(--active-bg);
+    color: var(--red);
+  }
   #printBookletArea { display: none; }
   @media print {
     body.printing-booklet > *:not(#printBookletArea) { display: none !important; }
@@ -1717,6 +1745,13 @@
       </div>
     </div>
     <div class="setting-row">
+      <span>📜 شكل الألحان</span>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="toggle-btn hymn-style-btn on" data-hymn-style="segments">مقاطع</button>
+        <button type="button" class="toggle-btn hymn-style-btn" data-hymn-style="original">الشكل الأصلي</button>
+      </div>
+    </div>
+    <div class="setting-row">
       <span>📱 إبقاء الشاشة مضاءة</span>
       <button type="button" id="wakeLockBtn" class="toggle-btn on">مفعّل تلقائياً</button>
     </div>
@@ -1970,8 +2005,8 @@
              <div class="note-box" hidden><textarea placeholder="اكتب ملاحظتك الخاصة لهذا اللحن (تُحفظ تلقائيًا على جهازك)..."></textarea><div class="note-status"></div></div>
              <div class="rec-result" hidden></div>
              <div class="segments">
-               ${h.segments.map((s, i) => `<p class="seg" data-audio="audio-${h.id}" data-start="${s.start}" data-end="${s.end}" id="seg-${h.id}-${i}">${fmtWords(s.text)}</p>`).join('')}
-               ${(h.extraLines || []).map(l => `<p class="seg text-only">${fmt(l)}</p>`).join('')}
+               ${h.segments.map((s, i) => `${i > 0 && String(s.text || '').trim().startsWith('+') ? '<span class="stanza-break"></span>' : ''}<p class="seg ${i === 0 || String(s.text || '').trim().startsWith('+') ? 'stanza-start' : ''}" data-audio="audio-${h.id}" data-start="${s.start}" data-end="${s.end}" id="seg-${h.id}-${i}">${fmtWords(s.text)}</p>`).join('')}
+               ${(h.extraLines || []).map(l => `<span class="stanza-break"></span><p class="seg text-only stanza-start">${fmt(l)}</p>`).join('')}
              </div>`
           : `<div class="card-actions">
                <button type="button" class="action-btn quiz-btn">🧠 اختبر حفظك</button>
@@ -1983,7 +2018,7 @@
              <div class="note-box" hidden><textarea placeholder="اكتب ملاحظتك الخاصة لهذا اللحن (تُحفظ تلقائيًا على جهازك)..."></textarea><div class="note-status"></div></div>
              <div class="rec-result" hidden></div>
              <div class="segments">
-               ${(h.lines || []).map(l => `<p class="seg text-only">${fmt(l)}</p>`).join('')}
+               ${(h.lines || []).map((l, i) => `${i > 0 && String(l || '').trim().startsWith('+') ? '<span class="stanza-break"></span>' : ''}<p class="seg text-only ${i === 0 || String(l || '').trim().startsWith('+') ? 'stanza-start' : ''}">${fmt(l)}</p>`).join('')}
              </div>`;
         return `<section class="hymn ${hasAudio ? 'has-audio' : 'no-audio'}" id="${h.id}" data-has-audio="${hasAudio}">
           <div class="hymn-header">
@@ -2653,7 +2688,22 @@
         }
       }
     } catch {}
-  })();
+    // =========================================================
+  // 5) Original Booklet Style Toggle for Website ("الشكل الأصلي")
+  // =========================================================
+  const hymnStyleBtns = document.querySelectorAll('.hymn-style-btn');
+  function applyHymnStyle(style) {
+    const isOrig = style === 'original';
+    document.body.classList.toggle('hymn-original-style', isOrig);
+    hymnStyleBtns.forEach(b => b.classList.toggle('on', b.dataset.hymnStyle === style));
+    localStorage.setItem('kiahk_hymn_style_v1', style);
+  }
+  const savedHymnStyle = localStorage.getItem('kiahk_hymn_style_v1') || 'segments';
+  applyHymnStyle(savedHymnStyle);
+  hymnStyleBtns.forEach(btn => {
+    btn.addEventListener('click', () => applyHymnStyle(btn.dataset.hymnStyle || 'segments'));
+  });
+})();
 
   // PWA Service Worker + Automatic Offline audio downloader + Install prompt
   if ('serviceWorker' in navigator) {
@@ -2692,7 +2742,7 @@
     });
     const list = Array.from(urls);
     try {
-      const cache = await caches.open('kiahk-alhan-v25');
+      const cache = await caches.open('kiahk-alhan-v26');
       let done = 0;
       let cachedCount = 0;
       for (const u of list) {
@@ -3581,6 +3631,21 @@
       window.print();
       setTimeout(cleanup, 1500);
     }, 120);
+  });
+  // =========================================================
+  // 5) Original Booklet Style Toggle for Website ("الشكل الأصلي")
+  // =========================================================
+  const hymnStyleBtns = document.querySelectorAll('.hymn-style-btn');
+  function applyHymnStyle(style) {
+    const isOrig = style === 'original';
+    document.body.classList.toggle('hymn-original-style', isOrig);
+    hymnStyleBtns.forEach(b => b.classList.toggle('on', b.dataset.hymnStyle === style));
+    localStorage.setItem('kiahk_hymn_style_v1', style);
+  }
+  const savedHymnStyle = localStorage.getItem('kiahk_hymn_style_v1') || 'segments';
+  applyHymnStyle(savedHymnStyle);
+  hymnStyleBtns.forEach(btn => {
+    btn.addEventListener('click', () => applyHymnStyle(btn.dataset.hymnStyle || 'segments'));
   });
 })();
 </script>
