@@ -1508,27 +1508,39 @@
         </g>
       </svg>
 
-      <!-- 3. Typography layers (Arabic, Coptic Blue, Coptic Crimson, Subtitle) -->
-      <svg class="splash-layer splash-word splash-word-chorus" viewBox="0 0 500 500" aria-hidden="true">
-        <text x="348" y="238" text-anchor="middle" fill="#c81e2b" font-family="'Amiri', 'Traditional Arabic', serif" font-size="44" font-weight="700" direction="rtl">خورس</text>
+      <!-- 3. Exact official calligraphy layers clipped cleanly from logo-choir.jpg (keeps 3D stagger animation + zero font mismatch) -->
+      <svg class="splash-layer splash-word splash-word-chorus" viewBox="0 0 500 500" aria-hidden="true" style="mix-blend-mode:multiply;">
+        <defs>
+          <clipPath id="clipChorusWord"><rect x="325" y="206" width="85" height="49"/></clipPath>
+        </defs>
+        <image href="images/logo-choir.jpg" x="0" y="0" width="500" height="500" preserveAspectRatio="none" clip-path="url(#clipChorusWord)"/>
       </svg>
 
-      <svg class="splash-layer splash-word splash-word-cmou" viewBox="0 0 500 500" aria-hidden="true">
-        <!-- Blue apostrophe accent + Coptic Cmou -->
-        <path d="M284 240 C290 242, 294 246, 295 250 C290 250, 286 246, 284 240 Z" fill="#1b3f73"/>
-        <text x="342" y="286" text-anchor="middle" fill="#1b3f73" font-family="'Noto Sans Coptic', 'Segoe UI Symbol', serif" font-size="44" font-weight="700" letter-spacing="1">Ⲥⲙⲟⲩ</text>
+      <svg class="splash-layer splash-word splash-word-cmou" viewBox="0 0 500 500" aria-hidden="true" style="mix-blend-mode:multiply;">
+        <defs>
+          <clipPath id="clipCmouWord">
+            <rect x="272" y="248" width="24" height="14"/>
+            <rect x="272" y="258" width="138" height="46"/>
+          </clipPath>
+        </defs>
+        <image href="images/logo-choir.jpg" x="0" y="0" width="500" height="500" preserveAspectRatio="none" clip-path="url(#clipCmouWord)"/>
       </svg>
 
-      <svg class="splash-layer splash-word splash-word-pchois" viewBox="0 0 500 500" aria-hidden="true">
-        <!-- Red apostrophe accent + è + bold crimson Coptic Pchois -->
-        <path d="M234 288 C240 290, 244 294, 245 299 C239 299, 235 294, 234 288 Z" fill="#c81e2b"/>
-        <path d="M224 316 C228 317, 231 320, 232 323 C228 323, 225 320, 224 316 Z" fill="#111111"/>
-        <text x="228" y="340" text-anchor="middle" fill="#111111" font-family="'Noto Sans Coptic', 'Segoe UI Symbol', serif" font-size="28" font-weight="700">ⲉ</text>
-        <text x="326" y="344" text-anchor="middle" fill="#c81e2b" font-family="'Noto Sans Coptic', 'Segoe UI Symbol', serif" font-size="52" font-weight="700" letter-spacing="1">Ⲡϭⲟⲓⲥ</text>
+      <svg class="splash-layer splash-word splash-word-pchois" viewBox="0 0 500 500" aria-hidden="true" style="mix-blend-mode:multiply;">
+        <defs>
+          <clipPath id="clipPchoisWord">
+            <rect x="206" y="288" width="80" height="17"/>
+            <rect x="206" y="304" width="204" height="60"/>
+          </clipPath>
+        </defs>
+        <image href="images/logo-choir.jpg" x="0" y="0" width="500" height="500" preserveAspectRatio="none" clip-path="url(#clipPchoisWord)"/>
       </svg>
 
-      <svg class="splash-layer splash-word splash-word-sub" viewBox="0 0 500 500" aria-hidden="true">
-        <text x="318" y="376" text-anchor="middle" fill="#1b3f73" font-family="'Cairo', sans-serif" font-size="18" font-weight="800" direction="rtl">للأقباط الكاثوليك بالكويت</text>
+      <svg class="splash-layer splash-word splash-word-sub" viewBox="0 0 500 500" aria-hidden="true" style="mix-blend-mode:multiply;">
+        <defs>
+          <clipPath id="clipSubWord"><rect x="206" y="365" width="204" height="34"/></clipPath>
+        </defs>
+        <image href="images/logo-choir.jpg" x="0" y="0" width="500" height="500" preserveAspectRatio="none" clip-path="url(#clipSubWord)"/>
       </svg>
     </div>
   </div>
