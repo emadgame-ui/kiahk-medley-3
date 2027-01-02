@@ -2755,7 +2755,7 @@
 
   // PWA Service Worker + Automatic Offline audio downloader + Install prompt
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=16', { updateViaCache: 'none' }).then((reg) => {
+    navigator.serviceWorker.register('./sw.js?v=36', { updateViaCache: 'none' }).then((reg) => {
       try { reg.update(); } catch {}
     }).catch(() => {});
   }
@@ -2790,7 +2790,7 @@
     });
     const list = Array.from(urls);
     try {
-      const cache = await caches.open('kiahk-alhan-v35');
+      const cache = await caches.open('kiahk-alhan-v36');
       let done = 0;
       let cachedCount = 0;
       for (const u of list) {

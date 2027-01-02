@@ -1,14 +1,5 @@
-const CACHE_NAME = 'kiahk-alhan-v35';
-const CORE_ASSETS = [
-  './',
-  './index.html',
-  './manifest.webmanifest',
-  './data/hymns_data.js',
-  './data/khoulagy_data.js',
-  './data/lame.min.js',
-  './images/logo-church.jpg',
-  './images/logo-choir.jpg'
-];
+const CACHE_NAME = 'kiahk-alhan-v36';
+const CORE_ASSETS = [];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -62,17 +53,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  const isAppShell = req.mode === 'navigate' || /\.(html|js|webmanifest)(\?.*)?$/i.test(url.pathname) || url.pathname.endsWith('/');
+  const isAppShell = req.mode === 'navigate' || /\.(html|js|css|webmanifest)(\?.*)?$/i.test(url.pathname) || url.pathname.endsWith('/');
   if (isAppShell) {
-    event.respondWith(
-      fetch(req, { cache: 'no-store' }).then((resp) => {
-        if (resp && resp.status === 200) {
-          const clone = resp.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
-        }
-        return resp;
-      }).catch(() => caches.match(req, { ignoreVary: true }))
-    );
+    event.respondWith(fetch(req, { cache: 'no-store' }));
     return;
   }
 
