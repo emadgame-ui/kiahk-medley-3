@@ -1747,7 +1747,7 @@
     <div class="setting-row">
       <span>📜 شكل الألحان</span>
       <div style="display:flex;gap:6px;">
-        <button type="button" class="toggle-btn hymn-style-btn on" data-hymn-style="segments" style="padding:4px 10px;font-size:13px;">مقاطع</button>
+        <button type="button" class="toggle-btn hymn-style-btn on" data-hymn-style="segments" style="padding:4px 10px;font-size:13px;">عادي</button>
         <button type="button" class="toggle-btn hymn-style-btn" data-hymn-style="original" style="padding:4px 10px;font-size:13px;">افتراضية</button>
       </div>
     </div>
@@ -2742,7 +2742,7 @@
     });
     const list = Array.from(urls);
     try {
-      const cache = await caches.open('kiahk-alhan-v28');
+      const cache = await caches.open('kiahk-alhan-v29');
       let done = 0;
       let cachedCount = 0;
       for (const u of list) {
