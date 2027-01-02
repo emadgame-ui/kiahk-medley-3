@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kiahk-alhan-v36';
+const CACHE_NAME = 'kiahk-alhan-v37';
 const CORE_ASSETS = [];
 
 self.addEventListener('install', (event) => {
@@ -55,7 +55,6 @@ self.addEventListener('fetch', (event) => {
 
   const isAppShell = req.mode === 'navigate' || /\.(html|js|css|webmanifest)(\?.*)?$/i.test(url.pathname) || url.pathname.endsWith('/');
   if (isAppShell) {
-    event.respondWith(fetch(req, { cache: 'no-store' }));
     return;
   }
 

@@ -2755,7 +2755,7 @@
 
   // PWA Service Worker + Automatic Offline audio downloader + Install prompt
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=36', { updateViaCache: 'none' }).then((reg) => {
+    navigator.serviceWorker.register('./sw.js?v=37', { updateViaCache: 'none' }).then((reg) => {
       try { reg.update(); } catch {}
     }).catch(() => {});
   }
@@ -2783,14 +2783,14 @@
     if (!('caches' in window) || offlineSyncRunning) return;
     offlineSyncRunning = true;
     if (offlineBtn) offlineBtn.disabled = true;
-    const urls = new Set(['./', './index.html', './manifest.webmanifest', './data/hymns_data.js', './data/khoulagy_data.js', './data/lame.min.js']);
+    const urls = new Set();
     document.querySelectorAll('audio[src], img[src]').forEach(el => {
       const s = el.getAttribute('src');
       if (s && !s.startsWith('blob:') && !s.startsWith('data:')) urls.add(s);
     });
     const list = Array.from(urls);
     try {
-      const cache = await caches.open('kiahk-alhan-v36');
+      const cache = await caches.open('kiahk-alhan-v37');
       let done = 0;
       let cachedCount = 0;
       for (const u of list) {
