@@ -439,31 +439,36 @@
     box-shadow: 0 8px 26px rgba(0,0,0,0.45);
   }
   .top-bar-inner {
-    max-width: 1340px;
+    max-width: 1380px;
     margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    padding: 10px 16px;
-    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 14px;
+    flex-wrap: nowrap;
   }
+  .top-logo { flex-shrink: 0; }
   .main-tabs {
     display: flex;
-    gap: 8px;
+    gap: 6px;
     flex-wrap: wrap;
+    justify-content: center;
+    flex: 1;
+    min-width: 0;
   }
   .main-tab {
     border: 2px solid var(--card-line);
     background: var(--panel);
     color: var(--gold);
     border-radius: 10px;
-    padding: 7px 16px;
-    font-size: 16px;
+    padding: 6px 11px;
+    font-size: 14px;
     font-weight: 700;
     font-family: "Segoe UI", Tahoma, sans-serif;
     cursor: pointer;
     transition: all .15s;
+    white-space: nowrap;
   }
   .main-tab.active {
     background: var(--accent);
@@ -1436,9 +1441,9 @@
   <div class="top-bar-inner">
     <img src="images/logo-church.jpg" alt="شعار الكنيسة القبطية الكاثوليكية بالكويت" class="top-logo" />
     <div class="main-tabs">
-      <button class="main-tab active" data-view="hymnsView">🎵 الألحان والتسبحة (بالصوت والكلمات)</button>
+      <button class="main-tab active" data-view="hymnsView">🎵 الألحان والتسبحة</button>
       <button class="main-tab" data-view="hazzatView">🎶 الألحان بالهزات</button>
-      <button class="main-tab" data-view="khoulagyView">📖 الخولاجي المقدس (الكتاب كامل)</button>
+      <button class="main-tab" data-view="khoulagyView">📖 الخولاجي المقدس</button>
       <button class="main-tab" data-view="creedView">✝️ قانون الإيمان</button>
       <button class="main-tab" data-view="riteView">🗓️ الطقس</button>
     </div>
@@ -2639,7 +2644,7 @@
     });
     const list = Array.from(urls);
     try {
-      const cache = await caches.open('kiahk-alhan-v18');
+      const cache = await caches.open('kiahk-alhan-v19');
       let done = 0;
       let cachedCount = 0;
       for (const u of list) {
