@@ -1029,7 +1029,7 @@
     .layout { grid-template-columns: 1fr; }
     .top-bar-inner { padding: 6px calc(10px + env(safe-area-inset-right, 0px)) 6px calc(10px + env(safe-area-inset-left, 0px)); flex-wrap: nowrap; }
     .top-logo { height: 34px; }
-    .main-tabs, #settingsBtn, #mobileMenuBtn { display: none !important; }
+    .main-tabs, #settingsBtn, #mobileMenuBtn, #openDictBtn, #openPdfBtn { display: none !important; }
     .mobile-dots-btn, .mobile-current-label { display: inline-flex; align-items: center; justify-content: center; }
     .sidebar {
       position: static;
@@ -1676,6 +1676,10 @@
       <button type="button" id="wakeLockBtn" class="toggle-btn on">مفعّل تلقائياً</button>
     </div>
     <div id="wakeLockStatus" style="font-size:12px;color:var(--muted);text-align:center;margin-bottom:6px;"></div>
+    <div class="setting-row">
+      <span>🖨️ كراسة PDF للطباعة</span>
+      <button type="button" id="settingsPdfBtn" class="toggle-btn on">اختيار الألحان</button>
+    </div>
     <div class="setting-row">
       <span>📥 العمل بدون نت</span>
       <button type="button" id="offlineCacheBtn" class="toggle-btn">حفظ الألحان</button>
@@ -2635,7 +2639,7 @@
     });
     const list = Array.from(urls);
     try {
-      const cache = await caches.open('kiahk-alhan-v17');
+      const cache = await caches.open('kiahk-alhan-v18');
       let done = 0;
       let cachedCount = 0;
       for (const u of list) {
@@ -3417,6 +3421,10 @@
 
   document.getElementById('openPdfBtn').addEventListener('click', openPdfModal);
   document.getElementById('drawerPdfBtn').addEventListener('click', openPdfModal);
+  document.getElementById('settingsPdfBtn').addEventListener('click', () => {
+    document.getElementById('settingsModal').classList.remove('open');
+    openPdfModal();
+  });
   document.getElementById('closePdfBtn').addEventListener('click', () => pdfModal.classList.remove('open'));
   pdfModal.addEventListener('click', (e) => { if (e.target === pdfModal) pdfModal.classList.remove('open'); });
   document.getElementById('pdfSelectAllBtn').addEventListener('click', () => {
