@@ -1175,15 +1175,15 @@
     }
     #printBookletArea.pb-original .pb-title div { display: none; }
     #printBookletArea.pb-original .pb-hymn {
-      border: none; border-radius: 0; padding: 6px 4px 14px; margin-bottom: 12px; background: transparent;
+      border: none; border-radius: 0; padding: 4px 6px 14px; margin-bottom: 16px; background: transparent;
     }
     #printBookletArea.pb-original .pb-hymn h2 {
       text-align: center; border-bottom: none; font-size: 21px; color: #b91c1c;
-      font-family: "Cairo", "Amiri", sans-serif; font-weight: 800; margin-bottom: 10px;
+      font-family: "Cairo", "Amiri", sans-serif; font-weight: 800; margin-bottom: 12px;
     }
     #printBookletArea.pb-original .pb-seg {
-      background: transparent; border-radius: 0; padding: 2px 0; margin: 4px 0;
-      font-family: "Amiri", "Cairo", Tahoma, serif; font-size: 19px; line-height: 1.9; font-weight: 400; color: #000000;
+      background: transparent; border-radius: 0; padding: 0; margin: 10px 0;
+      font-family: "Amiri", "Cairo", Tahoma, serif; font-size: 18.5px; line-height: 1.85; font-weight: 400; color: #000000;
     }
   }
   /* Chorus Samou E-Pchois 3D Splash Screen (original solid colors + continuously floating notes) */
@@ -2679,7 +2679,7 @@
     });
     const list = Array.from(urls);
     try {
-      const cache = await caches.open('kiahk-alhan-v23');
+      const cache = await caches.open('kiahk-alhan-v24');
       let done = 0;
       let cachedCount = 0;
       for (const u of list) {
