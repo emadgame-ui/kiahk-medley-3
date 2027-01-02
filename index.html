@@ -2679,7 +2679,7 @@
     });
     const list = Array.from(urls);
     try {
-      const cache = await caches.open('kiahk-alhan-v21');
+      const cache = await caches.open('kiahk-alhan-v22');
       let done = 0;
       let cachedCount = 0;
       for (const u of list) {
@@ -3508,7 +3508,21 @@
         <img src="images/logo-choir.jpg" alt="شعار الخورس" />
       </div>
       ${chosenHymns.map((h, idx) => {
-        const rows = (h.segments && h.segments.length) ? h.segments : (h.lines || []).map(t => ({ text: t }));
+        const rawRows = (h.segments && h.segments.length) ? h.segments : (h.lines || []).map(t => ({ text: t }));
+        let rows = rawRows;
+        if (pdfBookletStyle === 'original') {
+          const stanzas = [];
+          rawRows.forEach(r => {
+            const txt = String(r.text || '').trim();
+            if (!txt) return;
+            if (stanzas.length === 0 || txt.startsWith('+')) {
+              stanzas.push({ text: txt });
+            } else {
+              stanzas[stanzas.length - 1].text += ' ' + txt;
+            }
+          });
+          rows = stanzas;
+        }
         const heading = pdfBookletStyle === 'original' ? h.title : `${idx + 1}. ${h.title}`;
         return `
         <div class="pb-hymn ${pageBreak && idx < chosenHymns.length - 1 ? 'page-break' : ''}">
