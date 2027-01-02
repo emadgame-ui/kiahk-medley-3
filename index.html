@@ -1163,6 +1163,28 @@
     .pb-hymn.page-break { page-break-after: always; }
     .pb-hymn h2 { margin: 0 0 10px; font-size: 20px; color: #b91c1c; border-bottom: 1.5px solid #fecaca; padding-bottom: 5px; font-family: "Cairo", "Segoe UI", Tahoma, sans-serif; font-weight: 800; }
     .pb-seg { margin: 6px 0; font-size: 18px; line-height: 1.75; font-weight: 800; font-family: "Cairo", "Segoe UI", Tahoma, sans-serif; padding: 4px 8px; border-radius: 6px; background: #fef2f2; }
+    /* Original Hymn Booklet Style (matches ميدلي_ألحان_كيهك_والميلاد_3_بالصوت.pdf) */
+    #printBookletArea.pb-original {
+      border: 2.5px solid #b91c1c; padding: 18px 22px; min-height: 94vh;
+      font-family: "Amiri", "Cairo", Tahoma, serif; font-weight: 400;
+    }
+    #printBookletArea.pb-original .pb-header { border-bottom: none; margin-bottom: 20px; padding-bottom: 0; }
+    #printBookletArea.pb-original .pb-title h1 {
+      display: inline-block; font-family: "Cairo", "Amiri", sans-serif; font-size: 22px;
+      color: #b91c1c; border-bottom: 2px solid #b91c1c; padding-bottom: 3px;
+    }
+    #printBookletArea.pb-original .pb-title div { display: none; }
+    #printBookletArea.pb-original .pb-hymn {
+      border: none; border-radius: 0; padding: 6px 4px 14px; margin-bottom: 12px; background: transparent;
+    }
+    #printBookletArea.pb-original .pb-hymn h2 {
+      text-align: center; border-bottom: none; font-size: 21px; color: #b91c1c;
+      font-family: "Cairo", "Amiri", sans-serif; font-weight: 800; margin-bottom: 10px;
+    }
+    #printBookletArea.pb-original .pb-seg {
+      background: transparent; border-radius: 0; padding: 2px 0; margin: 4px 0;
+      font-family: "Amiri", "Cairo", Tahoma, serif; font-size: 19px; line-height: 1.9; font-weight: 400; color: #000000;
+    }
   }
   /* Chorus Samou E-Pchois 3D Splash Screen (original solid colors + continuously floating notes) */
   body.splash-active {
@@ -1745,6 +1767,13 @@
       <label style="font-size:13px;display:flex;align-items:center;gap:5px;cursor:pointer;">
         <input type="checkbox" id="pdfPageBreakChk" /> صفحة مستقلة لكل لحن
       </label>
+    </div>
+    <div class="setting-row" style="margin-top:8px;margin-bottom:4px;">
+      <span style="font-size:13.5px;">🎨 شكل الطباعة</span>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="toggle-btn pdf-style-btn on" data-pdf-style="original">📜 الشكل الأصلي</button>
+        <button type="button" class="toggle-btn pdf-style-btn" data-pdf-style="cards">🎨 شكل الموقع</button>
+      </div>
     </div>
     <div id="pdfHymnsList" class="pdf-list"></div>
     <button type="button" id="pdfPrintNowBtn" class="toggle-btn on" style="width:100%;padding:10px;font-size:15.5px;">🖨️ طباعة / حفظ كـ PDF</button>
@@ -2650,7 +2679,7 @@
     });
     const list = Array.from(urls);
     try {
-      const cache = await caches.open('kiahk-alhan-v20');
+      const cache = await caches.open('kiahk-alhan-v21');
       let done = 0;
       let cachedCount = 0;
       for (const u of list) {
@@ -3445,6 +3474,14 @@
     pdfHymnsList.querySelectorAll('.pdf-hymn-chk').forEach(c => { c.checked = false; });
   });
 
+  let pdfBookletStyle = 'original';
+  document.querySelectorAll('.pdf-style-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      pdfBookletStyle = btn.dataset.pdfStyle || 'original';
+      document.querySelectorAll('.pdf-style-btn').forEach(b => b.classList.toggle('on', b === btn));
+    });
+  });
+
   document.getElementById('pdfPrintNowBtn').addEventListener('click', () => {
     const selectedIds = new Set(Array.from(pdfHymnsList.querySelectorAll('.pdf-hymn-chk:checked')).map(c => c.value));
     if (selectedIds.size === 0) {
@@ -3460,6 +3497,7 @@
       });
     });
     const rite = getCopticRiteInfo(new Date());
+    printBookletArea.className = pdfBookletStyle === 'original' ? 'pb-original' : '';
     printBookletArea.innerHTML = `
       <div class="pb-header">
         <img src="images/logo-church.jpg" alt="شعار الكنيسة" />
@@ -3469,12 +3507,15 @@
         </div>
         <img src="images/logo-choir.jpg" alt="شعار الخورس" />
       </div>
-      ${chosenHymns.map((h, idx) => `
+      ${chosenHymns.map((h, idx) => {
+        const rows = (h.segments && h.segments.length) ? h.segments : (h.lines || []).map(t => ({ text: t }));
+        const heading = pdfBookletStyle === 'original' ? h.title : `${idx + 1}. ${h.title}`;
+        return `
         <div class="pb-hymn ${pageBreak && idx < chosenHymns.length - 1 ? 'page-break' : ''}">
-          <h2>${idx + 1}. ${h.title}</h2>
-          ${(h.segments || []).map(s => `<div class="pb-seg">${s.text}</div>`).join('')}
-        </div>
-      `).join('')}
+          <h2>${heading}</h2>
+          ${rows.map(s => `<div class="pb-seg">${s.text}</div>`).join('')}
+        </div>`;
+      }).join('')}
     `;
     pdfModal.classList.remove('open');
     document.body.classList.add('printing-booklet');
