@@ -1165,8 +1165,20 @@
     .pb-seg { margin: 6px 0; font-size: 18px; line-height: 1.75; font-weight: 800; font-family: "Cairo", "Segoe UI", Tahoma, sans-serif; padding: 4px 8px; border-radius: 6px; background: #fef2f2; }
     /* Original Hymn Booklet Style (matches ميدلي_ألحان_كيهك_والميلاد_3_بالصوت.pdf) */
     #printBookletArea.pb-original {
-      border: 2.5px solid #b91c1c; padding: 18px 22px; min-height: 94vh;
+      border: none; padding: 14px 18px; min-height: 94vh;
       font-family: "Amiri", "Cairo", Tahoma, serif; font-weight: 400;
+    }
+    .pb-page-frame { display: none; }
+    #printBookletArea.pb-original .pb-page-frame {
+      display: block; position: fixed; inset: 0; border: 2.5px solid #b91c1c; pointer-events: none; z-index: 9999;
+    }
+    .pb-cols-3 {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; margin: 10px 0; page-break-inside: avoid;
+    }
+    .pb-col { padding: 4px 12px; font-family: "Amiri", "Cairo", Tahoma, serif; font-size: 18px; line-height: 1.85; color: #000000; }
+    .pb-col-mid {
+      border-right: 2px solid #b91c1c; border-left: 2px solid #b91c1c;
+      font-family: "Georgia", "Times New Roman", serif; direction: ltr; text-align: left;
     }
     #printBookletArea.pb-original .pb-header { border-bottom: none; margin-bottom: 20px; padding-bottom: 0; }
     #printBookletArea.pb-original .pb-title h1 {
@@ -1777,6 +1789,7 @@
     </div>
     <div id="pdfHymnsList" class="pdf-list"></div>
     <button type="button" id="pdfPrintNowBtn" class="toggle-btn on" style="width:100%;padding:10px;font-size:15.5px;">🖨️ طباعة / حفظ كـ PDF</button>
+    <a href="ميدلي_ألحان_كيهك_والميلاد_3_بالصوت.pdf" download="ميدلي_ألحان_كيهك_والميلاد_3_بالصوت.pdf" class="toggle-btn" style="display:block;text-align:center;text-decoration:none;margin-top:8px;padding:8px;font-size:14px;">📄 تحميل الكراسة الأصلية الجاهزة (PDF)</a>
   </div>
 </div>
 
@@ -2679,7 +2692,7 @@
     });
     const list = Array.from(urls);
     try {
-      const cache = await caches.open('kiahk-alhan-v24');
+      const cache = await caches.open('kiahk-alhan-v25');
       let done = 0;
       let cachedCount = 0;
       for (const u of list) {
@@ -3482,6 +3495,20 @@
     });
   });
 
+  const ORIGINAL_3COL_HYMNS = {
+    m8: [
+      { ar: '+ يارب ارحم.', cop: 'Ⲕⲩⲣⲓⲉ ⲉ̀ⲗⲉⲏ̀ⲥⲟⲛ.', ca: '+ كيري إيليسون.' },
+      { ar: '+ ميلاد بتولي: وطلق روحي عجيب ممجد: حسب الأخبار النبوية.', cop: 'Ⲡⲓϫⲓⲛⲙⲓⲥⲓ ⲙ̀ⲡⲁⲣⲑⲉⲛⲓⲕⲟⲛ: ⲟⲩⲟϩ ⲛⲓⲛⲁⲕϩⲓ ⲙ̀ⲡ̀ⲛⲉⲩⲙⲁⲧⲓⲕⲟⲛ: ⲟⲩϣ̀ⲫⲏⲣⲓ ⲙ̀ⲡⲁⲣⲁⲇⲟⲝⲟⲛ: ⲕⲁⲧⲁ ⲛⲓⲥ̀ⲙⲏ ⲙ̀ⲡ̀ⲣⲟⲫⲏⲧⲓⲕⲟⲛ.', ca: '+ بي جين ميسي إم بارثينيكون: أووه ني ناكهي إم بنيفماتيكون: أو إشفيري إم باراذوكسون: كاطا ني إسمي إم إبروفيتيكون.' },
+      { ar: '+ السلام لبيت لحم: مدينة الأنبياء: التي وُلد فيها المسيح: آدم الثاني', cop: 'Ⲭⲉⲣⲉ Ⲃⲏⲑⲗⲉⲉⲙ: ⲧ̀ⲡⲟⲗⲓⲥ ⲛ̀ⲛⲓⲡ̀ⲣⲟⲫⲏⲧⲏⲥ: ⲑⲏⲉ̀ⲧⲁⲩⲙⲉⲥ Ⲡⲭ︦ⲥ︦ ⲛ̀ϧⲏⲧⲥ: ⲡⲓⲙⲁϩ ⲃ̅ ⲛ̀Ⲁ̀ⲇⲁⲙ.', ca: '+ شيري بيت ليه إم: إت بوليس إن ني إبروفيتيس: ثي إيه طاف ميس بي خريستوس إن خيتس: بي ماه إسناف إن آدام.' }
+    ],
+    m9: [
+      { ar: '+ يا ملك السلام: أعطنا سلامك: قرر لنا سلامك: واغفر لنا خطايانا.', cop: 'Ⲡ̀ⲟⲩⲣⲟ ⲛ̀ⲧⲉ ϯϩⲓⲣⲏⲛⲏ: ⲙⲟⲓ ⲛⲁⲛ ⲛ̀ⲧⲉⲕϩⲓⲣⲏⲛⲏ: ⲥⲉⲙⲛⲓ ⲛⲁⲛ ⲛ̀ⲧⲉⲕϩⲓⲣⲏⲛⲏ: ⲭⲁ ⲛⲉⲛⲛⲟⲃⲓ ⲛⲁⲛ ⲉ̀ⲃⲟⲗ.', ca: 'ابؤرو إنتي تي هيريني: موي نان إن تيك هيريني: سيمني نان إن تيك هيريني: كا نين نوفي نان إيفول.' }
+    ],
+    m10: [
+      { ar: '+ يا ربنا يسوع المسيح: الذي ولدته العذراء:\n+ في بيت لحم اليهودية: كالأصوات النبوية.', cop: 'Ⲁ̀ⲡⲉⲛϭⲟⲓⲥ Ⲓⲏ︦ⲥ︦ Ⲡⲭ︦ⲥ︦ ⲫⲏⲉ̀ⲧⲁⲥⲙⲁⲥϥ ⲛ̀ϫⲉ ϯⲡⲁⲣⲑⲉⲛⲟⲥ: ϧⲉⲛ Ⲃⲏⲑⲗⲉⲉⲙ ⲛ̀ⲧⲉ ϯⲒⲟⲩⲇⲉ̀ⲁ ⲕⲁⲧⲁ ⲛⲓⲥ̀ⲙⲏ ⲙ̀ⲡ̀ⲣⲟⲫⲏⲧⲓⲕⲟⲛ.', ca: '+ آبنشويس إيسوس بي خريستوس: في إيطاس ماسف إنجيه تي بارثينوس:\n+ خين بيت ليه إم انتيه تي يوذي آ: كاطا ني إسمي إم إبروفيتيكون.' }
+    ]
+  };
+
   document.getElementById('pdfPrintNowBtn').addEventListener('click', () => {
     const selectedIds = new Set(Array.from(pdfHymnsList.querySelectorAll('.pdf-hymn-chk:checked')).map(c => c.value));
     if (selectedIds.size === 0) {
@@ -3499,6 +3526,7 @@
     const rite = getCopticRiteInfo(new Date());
     printBookletArea.className = pdfBookletStyle === 'original' ? 'pb-original' : '';
     printBookletArea.innerHTML = `
+      <div class="pb-page-frame"></div>
       <div class="pb-header">
         <img src="images/logo-church.jpg" alt="شعار الكنيسة" />
         <div class="pb-title">
@@ -3508,6 +3536,21 @@
         <img src="images/logo-choir.jpg" alt="شعار الخورس" />
       </div>
       ${chosenHymns.map((h, idx) => {
+        const heading = pdfBookletStyle === 'original' ? h.title : `${idx + 1}. ${h.title}`;
+        if (pdfBookletStyle === 'original' && ORIGINAL_3COL_HYMNS[h.id]) {
+          const colsHtml = ORIGINAL_3COL_HYMNS[h.id].map(row => `
+            <div class="pb-cols-3">
+              <div class="pb-col">${row.ar.replace(/\n/g, '<br>')}</div>
+              <div class="pb-col pb-col-mid">${row.cop.replace(/\n/g, '<br>')}</div>
+              <div class="pb-col">${row.ca.replace(/\n/g, '<br>')}</div>
+            </div>
+          `).join('');
+          return `
+          <div class="pb-hymn ${pageBreak && idx < chosenHymns.length - 1 ? 'page-break' : ''}">
+            <h2>${heading}</h2>
+            ${colsHtml}
+          </div>`;
+        }
         const rawRows = (h.segments && h.segments.length) ? h.segments : (h.lines || []).map(t => ({ text: t }));
         let rows = rawRows;
         if (pdfBookletStyle === 'original') {
@@ -3523,7 +3566,6 @@
           });
           rows = stanzas;
         }
-        const heading = pdfBookletStyle === 'original' ? h.title : `${idx + 1}. ${h.title}`;
         return `
         <div class="pb-hymn ${pageBreak && idx < chosenHymns.length - 1 ? 'page-break' : ''}">
           <h2>${heading}</h2>
