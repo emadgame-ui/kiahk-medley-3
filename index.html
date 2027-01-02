@@ -1183,11 +1183,20 @@
     border-radius: 4px; background: #ffffff; color: #000000; line-height: 1;
     border: 1px solid #d1d5db;
   }
+  body[data-mode="dark"] .choir-legend .plus-group {
+    background: #1e293b; color: #ffffff; border-color: #64748b;
+  }
   .choir-legend .plus-solo {
     display: inline-grid; place-items: center; width: 18px; height: 18px;
     border-radius: 4px; background: #fef2f2; color: #dc2626; line-height: 1;
     border: 1px solid #fecaca;
   }
+  body[data-mode="dark"] .choir-legend .plus-solo {
+    background: #450a0a; color: #f87171; border-color: #991b1b;
+  }
+  .choir-legend .lbl-dark { display: none; }
+  body[data-mode="dark"] .choir-legend .lbl-light { display: none; }
+  body[data-mode="dark"] .choir-legend .lbl-dark { display: inline; }
   #printBookletArea { display: none; }
   @media print {
     body.printing-booklet > *:not(#printBookletArea) { display: none !important; }
@@ -2037,7 +2046,7 @@
              <div class="choir-legend">
                <span><b class="plus-solo">+</b> أحمر = فردي</span>
                <span>•</span>
-               <span><b class="plus-group">+</b> أسود = جماعي</span>
+               <span><b class="plus-group">+</b> <span class="lbl-light">أسود</span><span class="lbl-dark">أبيض</span> = جماعي</span>
              </div>
              <div class="segments">
                ${h.segments.map((s, i) => { const isSolo = nextIsSolo(s, s.text); return `${i > 0 && String(s.text || '').trim().startsWith('+') ? '<span class="stanza-break"></span>' : ''}<p class="seg ${i === 0 || String(s.text || '').trim().startsWith('+') ? 'stanza-start' : ''}" data-audio="audio-${h.id}" data-start="${s.start}" data-end="${s.end}" id="seg-${h.id}-${i}">${fmtWords(s.text, isSolo, s.trSolo)}</p>`; }).join('')}
@@ -2055,7 +2064,7 @@
              <div class="choir-legend">
                <span><b class="plus-solo">+</b> أحمر = فردي</span>
                <span>•</span>
-               <span><b class="plus-group">+</b> أسود = جماعي</span>
+               <span><b class="plus-group">+</b> <span class="lbl-light">أسود</span><span class="lbl-dark">أبيض</span> = جماعي</span>
              </div>
              <div class="segments">
                ${(h.lines || []).map((l, i) => `${i > 0 && String(l || '').trim().startsWith('+') ? '<span class="stanza-break"></span>' : ''}<p class="seg text-only ${i === 0 || String(l || '').trim().startsWith('+') ? 'stanza-start' : ''}">${fmt(l, nextIsSolo(null, l))}</p>`).join('')}
@@ -2782,7 +2791,7 @@
     });
     const list = Array.from(urls);
     try {
-      const cache = await caches.open('kiahk-alhan-v32');
+      const cache = await caches.open('kiahk-alhan-v33');
       let done = 0;
       let cachedCount = 0;
       for (const u of list) {
