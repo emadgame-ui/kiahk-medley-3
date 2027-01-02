@@ -1110,6 +1110,49 @@
     font-family: inherit; font-size: 14px; font-weight: 700; padding: 6px 10px;
     border-radius: 8px; border: 1.5px solid var(--input-border); background: var(--input-bg); color: var(--text);
   }
+  /* Coptic Dictionary Tap-to-Translate & Floating Card */
+  .kh-cop { cursor: pointer; }
+  body.dict-tap-mode .seg { cursor: help !important; }
+  body.dict-tap-mode .seg:hover { outline: 1.5px dashed var(--gold); }
+  .coptic-toast {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(16px);
+    z-index: 950; max-width: 92vw; width: 420px;
+    background: var(--panel); color: var(--text); border: 2px solid var(--border);
+    border-radius: 14px; padding: 12px 14px; box-shadow: 0 14px 36px rgba(0,0,0,0.34);
+    opacity: 0; pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+  .coptic-toast.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+  .coptic-toast-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .coptic-toast-word { font-size: 19px; font-weight: 800; color: var(--red); }
+  .coptic-toast-meaning { font-size: 16px; font-weight: 700; line-height: 1.55; }
+  .coptic-toast-note { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .dict-results { max-height: 44vh; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .dict-entry { background: var(--track); border: 1px solid var(--line); border-radius: 10px; padding: 8px 11px; }
+  .dict-entry-w { font-size: 16.5px; font-weight: 800; color: var(--red); }
+  .dict-entry-m { font-size: 14.5px; font-weight: 700; margin-top: 2px; }
+  /* Custom PDF Booklet Modal & Print View */
+  .pdf-list { max-height: 42vh; overflow-y: auto; border: 1.5px solid var(--line); border-radius: 10px; padding: 8px; background: var(--track); margin: 10px 0; }
+  .pdf-cat-title { font-size: 13.5px; color: var(--red); font-weight: 800; margin: 8px 0 4px; }
+  .pdf-item { display: flex; align-items: center; gap: 8px; padding: 5px 4px; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+  .pdf-item input { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
+  #printBookletArea { display: none; }
+  @media print {
+    body.printing-booklet > *:not(#printBookletArea) { display: none !important; }
+    body.printing-booklet { background: #ffffff !important; color: #000000 !important; }
+    body.printing-booklet #printBookletArea {
+      display: block !important; width: 100%; padding: 12px 18px; color: #000000; background: #ffffff;
+      font-family: "Amiri", "Cairo", Tahoma, sans-serif; direction: rtl;
+    }
+    .pb-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 2.5px solid #991b1b; padding-bottom: 10px; margin-bottom: 16px; }
+    .pb-header img { height: 48px; border-radius: 8px; }
+    .pb-title { text-align: center; flex: 1; }
+    .pb-title h1 { margin: 0; font-size: 24px; color: #991b1b; }
+    .pb-title div { font-size: 13px; color: #4b5563; margin-top: 2px; }
+    .pb-hymn { border: 1.5px solid #d1d5db; border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; page-break-inside: avoid; }
+    .pb-hymn.page-break { page-break-after: always; }
+    .pb-hymn h2 { margin: 0 0 8px; font-size: 19px; color: #991b1b; border-bottom: 1px solid #fecaca; padding-bottom: 4px; }
+    .pb-seg { margin: 4px 0; font-size: 16px; line-height: 1.75; font-weight: 700; }
+  }
   /* Chorus Samou E-Pchois 3D Splash Screen (original solid colors + continuously floating notes) */
   body.splash-active {
     overflow: hidden !important;
@@ -1401,6 +1444,8 @@
     </div>
     <div class="mobile-current-label" id="mobileCurrentLabel">🎵 الألحان والتسبحة</div>
     <div style="display:flex;align-items:center;gap:8px;">
+      <button class="main-tab" id="openDictBtn" type="button" style="padding:7px 10px;" title="القاموس القبطي الفوري">📖 قاموس</button>
+      <button class="main-tab" id="openPdfBtn" type="button" style="padding:7px 10px;" title="طباعة كراسة PDF">🖨️ PDF</button>
       <button class="main-tab" id="settingsBtn" type="button" style="padding:7px 12px;">⚙️ الإعدادات</button>
       <button class="mobile-menu-btn" id="mobileMenuBtn">☰ القائمة</button>
       <button class="mobile-dots-btn" id="mobileDotsBtn" type="button" aria-label="القائمة">⋮</button>
@@ -1415,6 +1460,8 @@
   <button class="main-tab" data-view="khoulagyView">📖 الخولاجي المقدس (الكتاب كامل)</button>
   <button class="main-tab" data-view="creedView">✝️ قانون الإيمان</button>
   <button class="main-tab" data-view="riteView">🗓️ الطقس</button>
+  <button class="main-tab" id="drawerDictBtn" type="button">📖 القاموس القبطي الفوري</button>
+  <button class="main-tab" id="drawerPdfBtn" type="button">🖨️ كراسة PDF للطباعة</button>
   <button class="main-tab" id="drawerListBtn" type="button">☰ قائمة الألحان / الأبواب</button>
   <button class="main-tab" id="drawerSettingsBtn" type="button">⚙️ الإعدادات (الوضع الليلي والخط)</button>
 </div>
@@ -1640,6 +1687,56 @@
     </div>
   </div>
 </div>
+
+<!-- Coptic Instant Dictionary Modal & Toast -->
+<div class="coptic-toast" id="copticToast" role="status" aria-live="polite">
+  <div class="coptic-toast-head">
+    <span class="coptic-toast-word" id="copticToastWord"></span>
+    <button type="button" id="copticToastClose" class="toggle-btn" style="padding:2px 8px;">✕</button>
+  </div>
+  <div class="coptic-toast-meaning" id="copticToastMeaning"></div>
+  <div class="coptic-toast-note" id="copticToastNote"></div>
+</div>
+
+<div class="settings-backdrop" id="copticDictModal">
+  <div class="settings-modal" style="max-width: 520px;">
+    <h3>
+      <span>📖 القاموس القبطي الفوري</span>
+      <button type="button" id="closeDictBtn" class="toggle-btn" style="padding:2px 10px;">✕</button>
+    </h3>
+    <div class="setting-row" style="margin-bottom:8px;">
+      <span style="font-size:13.5px;">👆 ترجمة بالضغط داخل الألحان</span>
+      <button type="button" id="dictTapModeBtn" class="toggle-btn">متوقف (للصوت)</button>
+    </div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">في الخولاجي (العمود القبطي) اضغط على أي كلمة مباشرة لترجمتها فوراً.</div>
+    <input type="text" id="dictSearchInput" class="search-box" placeholder="ابحث عن كلمة قبطية أو طقسية (مثلاً: إبتشويس، ثيؤطوكية، أجيوس)..." style="margin-bottom:4px;" />
+    <div id="dictResultsBox" class="dict-results"></div>
+  </div>
+</div>
+
+<!-- Custom PDF Booklet Modal & Printable Container -->
+<div class="settings-backdrop" id="pdfBookletModal">
+  <div class="settings-modal" style="max-width: 540px;">
+    <h3>
+      <span>🖨️ كراسة PDF مخصصة للطباعة</span>
+      <button type="button" id="closePdfBtn" class="toggle-btn" style="padding:2px 10px;">✕</button>
+    </h3>
+    <input type="text" id="pdfTitleInput" class="search-box" value="كراسة ألحان خورس Ⲥ̀ⲙⲟⲩ ⲉ̀Ⲡ̀ϭⲟⲓⲥ" placeholder="عنوان الكراسة..." style="margin-bottom:8px;" />
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+      <div style="display:flex;gap:6px;">
+        <button type="button" id="pdfSelectAllBtn" class="toggle-btn on">تحديد الكل</button>
+        <button type="button" id="pdfClearAllBtn" class="toggle-btn">إلغاء الكل</button>
+      </div>
+      <label style="font-size:13px;display:flex;align-items:center;gap:5px;cursor:pointer;">
+        <input type="checkbox" id="pdfPageBreakChk" /> صفحة مستقلة لكل لحن
+      </label>
+    </div>
+    <div id="pdfHymnsList" class="pdf-list"></div>
+    <button type="button" id="pdfPrintNowBtn" class="toggle-btn on" style="width:100%;padding:10px;font-size:15.5px;">🖨️ طباعة / حفظ كـ PDF</button>
+  </div>
+</div>
+
+<div id="printBookletArea" aria-hidden="true"></div>
 
 <div class="projector-overlay" id="projectorOverlay">
   <div class="proj-top">
@@ -3081,6 +3178,294 @@
   }, { passive: true });
   updateWakeLockUI();
   requestWakeLock();
+
+  // =========================================================
+  // 3) Instant Coptic & Liturgical Dictionary (Tap-to-Meaning)
+  // =========================================================
+  const COPTIC_DICT = [
+    { w: 'إبتشويس', m: 'الرب / السيد', n: 'تُكتب بالقبطي Ⲡ̀ϭⲟⲓⲥ — وتُلفظ إبتشويس أو إبشويس' },
+    { w: 'إبشويس', m: 'الرب / السيد', n: 'Ⲡ̀ϭⲟⲓⲥ' },
+    { w: 'بين شويس', m: 'ربنا / سيدنا', n: 'Ⲡⲉⲛϭⲟⲓⲥ' },
+    { w: 'إفنوتي', m: 'الله / الإله', n: 'Ⲫ̀ⲛⲟⲩϯ' },
+    { w: 'بين نوتي', m: 'إلهنا', n: 'Ⲡⲉⲛⲛⲟⲩϯ' },
+    { w: 'إيسوس', m: 'يسوع (المُخلّص)', n: 'Ⲓⲏⲥⲟⲩⲥ' },
+    { w: 'إخرستوس', m: 'المسيح (الممسوح)', n: 'Ⲡⲓⲭ̀ⲣⲓⲥⲧⲟⲥ' },
+    { w: 'إبنيڤما', m: 'الروح', n: 'Ⲡⲓⲡ̀ⲛⲉⲩⲙⲁ (بي إبنيفما إثؤواب = الروح القدس)' },
+    { w: 'إبنيفما', m: 'الروح', n: 'Ⲡⲓⲡ̀ⲛⲉⲩⲙⲁ' },
+    { w: 'إثؤواب', m: 'القدوس / المقدس', n: 'Ⲉⲑⲟⲩⲁⲃ' },
+    { w: 'آجيوس', m: 'قدوس', n: 'Ⲁⲅⲓⲟⲥ (كلمة يونانية في التسبحة والقداس)' },
+    { w: 'آمين', m: 'حقاً / ليكن كذلك', n: 'Ⲁ̀ⲙⲏⲛ' },
+    { w: 'الليلويا', m: 'سبحوا الرب / هللويا', n: 'Ⲁⲗⲗⲏⲗⲟⲩⲓⲁ' },
+    { w: 'كيرياليسون', m: 'يا رب ارحم', n: 'Ⲕⲩⲣⲓⲉ ⲉ̀ⲗⲉⲏ̀ⲥⲟⲛ' },
+    { w: 'كيري', m: 'يا رب / سيد', n: 'Ⲕⲩⲣⲓⲉ' },
+    { w: 'ذوكصاصي', m: 'المجد لك', n: 'Ⲇⲟⲝⲁ ⲥⲟⲓ (ذوكصاصي كيريه = المجد لك يا رب)' },
+    { w: 'إبؤورو', m: 'الملك', n: 'Ⲉ̀ⲡⲟⲩⲣⲟ (لحن إبؤورو = يا ملك السلام)' },
+    { w: 'ثيؤطوكوس', m: 'والدة الإله', n: 'Ⲑⲉⲟ̀ⲧⲟⲕⲟⲥ — لقب السيدة العذراء' },
+    { w: 'ثيئوطوكية', m: 'تسبحة مديح لوالدة الإله', n: 'تُقال يومياً في تسبحة نصف الليل' },
+    { w: 'شيري', m: 'السلام لكِ / افرحي', n: 'Ⲭⲉⲣⲉ' },
+    { w: 'بارثينوس', m: 'العذراء / البتول', n: 'Ⲡⲁⲣⲑⲉⲛⲟⲥ' },
+    { w: 'إسمو', m: 'باركوا / سبحوا', n: 'Ⲥ̀ⲙⲟⲩ (اسم خورسنا: Ⲥ̀ⲙⲟⲩ ⲉ̀Ⲡ̀ϭⲟⲓⲥ = باركوا الرب)' },
+    { w: 'أووه', m: 'و (حرف عطف)', n: 'Ⲟⲩⲟϩ' },
+    { w: 'نيم', m: 'مع / و', n: 'Ⲛⲉⲙ' },
+    { w: 'خين', m: 'في / بـ', n: 'Ϧⲉⲛ' },
+    { w: 'إيه إبشوي', m: 'إلى فوق / إلى العلاء', n: 'Ⲉ̀ⲡ̀ϣⲱⲓ' },
+    { w: 'شا إينيه', m: 'إلى الأبد', n: 'Ϣⲁ ⲉ̀ⲛⲉϩ' },
+    { w: 'تينو', m: 'الآن', n: 'Ϯⲛⲟⲩ' },
+    { w: 'سيؤ نيفين', m: 'كل أوان / كل حين', n: 'Ⲥⲏⲟⲩ ⲛⲓⲃⲉⲛ' },
+    { w: 'أوأو', m: 'مجد', n: 'Ⲱ̀ⲟⲩ' },
+    { w: 'طايو', m: 'كرامة / إكرام', n: 'Ⲧⲁⲓⲟ' },
+    { w: 'إبروس كينيسيس', m: 'سجود', n: 'Ⲡ̀ⲣⲟⲥⲕⲩⲛⲏⲥⲓⲥ' },
+    { w: 'إبروس إف إكساستي', m: 'صلّوا', n: 'Ⲡ̀ⲣⲟⲥⲉⲩⲝⲁⲥⲑⲉ' },
+    { w: 'إسطاثيتي', m: 'قفوا', n: 'Ⲥ̀ⲧⲁⲑⲏⲧⲉ (تنبيه الشماس للوقوف بخشوع)' },
+    { w: 'هيريني', m: 'سلام', n: 'Ⲉⲓ̀ⲣⲏⲛⲏ (هيريني باسي = السلام للكل)' },
+    { w: 'بانطوكراطور', m: 'ضابط الكل', n: 'Ⲡⲁⲛⲧⲟⲕⲣⲁⲧⲱⲣ' },
+    { w: 'سوتير', m: 'المخلّص', n: 'Ⲥⲱⲧⲏⲣ' },
+    { w: 'آغاثوس', m: 'الصالح', n: 'Ⲁ̀ⲅⲁⲑⲟⲥ' },
+    { w: 'ماي رومي', m: 'محب البشر', n: 'Ⲙⲁⲓⲣⲱⲙⲓ' },
+    { w: 'يوت', m: 'أب', n: 'Ⲓⲱⲧ (إفيوت = الآب)' },
+    { w: 'إبشيري', m: 'الابن', n: 'Ⲡ̀ϣⲏⲣⲓ' },
+    { w: 'أونخ', m: 'حياة / حيّ', n: 'Ⲱⲛϧ' },
+    { w: 'أوجاي', m: 'خلاص / سلامة', n: 'Ⲟⲩϫⲁⲓ' },
+    { w: 'هيلبيس', m: 'رجاء', n: 'Ⲉ̀ⲗⲡⲓⲥ' },
+    { w: 'طالتشو', m: 'شفاء', n: 'Ⲧⲁⲗϭⲟ' },
+    { w: 'آناستاسيس', m: 'قيامة', n: 'Ⲁ̀ⲛⲁⲥⲧⲁⲥⲓⲥ' },
+    { w: 'أوأوشت', m: 'اسجدوا / سجود', n: 'Ⲟⲩⲱϣⲧ' },
+    { w: 'تيهو', m: 'نسأل / نتضرع', n: 'Ⲧⲱⲃϩ / Ϯϩⲟ' },
+    { w: 'طوبه', m: 'نطلب / طلبة', n: 'Ⲧⲱⲃϩ' },
+    { w: 'آري إفميفئي', m: 'اذكر', n: 'Ⲁ̀ⲣⲓⲫ̀ⲙⲉⲩⲓ̀' },
+    { w: 'إف إزمارؤوت', m: 'مبارك', n: 'Ⲉϥⲥ̀ⲙⲁⲣⲱⲟⲩⲧ' },
+    { w: 'إفران', m: 'الاسم', n: 'Ⲫ̀ⲣⲁⲛ' },
+    { w: 'ني جوم', m: 'القوات (السمائية)', n: 'Ⲛⲓϫⲟⲙ' },
+    { w: 'ني إثنوس', m: 'الأمم / الشعوب', n: 'Ⲛⲓⲉⲑⲛⲟⲥ' },
+    { w: 'آفا', m: 'أنبا / أب', n: 'Ⲁⲃⲃⲁ' },
+    { w: 'باتريارشيس', m: 'بطريرك', n: 'Ⲡⲁⲧⲣⲓⲁⲣⲭⲏⲥ' },
+    { w: 'أرشي إيريفس', m: 'رئيس الكهنة', n: 'Ⲁⲣⲭⲏⲉ̀ⲣⲉⲩⲥ' },
+    { w: 'إكليسيا', m: 'كنيسة', n: 'Ⲉⲕⲕ̀ⲗⲏⲥⲓⲁ' },
+    { w: 'كاثوليكي', m: 'جامعة (شاملة)', n: 'Ⲕⲁⲑⲟⲗⲓⲕⲏ' },
+    { w: 'آبوسطوليكي', m: 'رسولية', n: 'Ⲁ̀ⲡⲟⲥⲧⲟⲗⲓⲕⲏ' },
+    { w: 'سوتيريا', m: 'خلاص', n: 'Ⲥⲱⲧⲏⲣⲓⲁ' },
+    { w: 'طوبوس', m: 'موضع / مكان', n: 'Ⲧⲟⲡⲟⲥ' },
+    { w: 'موناستيريون', m: 'دير / أديرة', n: 'Ⲙⲟⲛⲁⲥⲧⲏⲣⲓⲟⲛ' },
+    { w: 'أف أنجيليون', m: 'الإنجيل (البشارة المفرحة)', n: 'Ⲉⲩⲁⲅⲅⲉⲗⲓⲟⲛ' },
+    { w: 'إف أنجيليون', m: 'الإنجيل (البشارة المفرحة)', n: 'Ⲉⲩⲁⲅⲅⲉⲗⲓⲟⲛ' },
+    { w: 'ماثيتيس', m: 'تلاميذ', n: 'Ⲙⲁⲑⲏⲧⲏⲥ' },
+    { w: 'إبروفيتيس', m: 'أنبياء', n: 'Ⲡ̀ⲣⲟⲫⲏⲧⲏⲥ' },
+    { w: 'إثميي', m: 'أبرار / صديقين', n: 'Ⲑ̀ⲙⲏⲓ' },
+    { w: 'ميت أورو', m: 'ملكوت / مُلك', n: 'Ⲙⲉⲧⲟⲩⲣⲟ' },
+    { w: 'كيريوس', m: 'الرب / السيد', n: 'Ⲕⲩⲣⲓⲟⲥ' },
+    { w: 'أسباسموس', m: 'لحن التقبيل (الصلح)', n: 'Ⲁ̀ⲥⲡⲁⲥⲙⲟⲥ — يُقال بعد صلاة الصلح' },
+    { w: 'إفلوجيمينوس', m: 'مبارك (الآتي باسم الرب)', n: 'Ⲉⲩⲗⲟⲅⲏⲙⲉⲛⲟⲥ — لحن أحد الشعانين' },
+    { w: 'ذكصولوجية', m: 'تمجيد', n: 'Ⲇⲟⲝⲟⲗⲟⲅⲓⲁ — تمجيد للقديسين والمناسبات' },
+    { w: 'أوشية', m: 'طلبة / صلاة جماعية', n: 'Ⲉⲩⲭⲏ — مثل أوشية السلام والآباء' },
+    { w: 'برمون', m: 'استعداد / عشية عيد الميلاد أو الغطاس', n: 'Ⲡⲁⲣⲁⲙⲟⲛⲏ — يوم صوم انقطاعي قبل العيد' },
+    { w: 'محير', m: 'لحن يُقال في الأعياد السيدية الكبرى', n: 'من ألحان التوزيع الفرايحي' },
+    { w: 'شورية', m: 'المجمرة (رمز للسيدة العذراء)', n: 'حملت الجمر الإلهي دون أن تحترق' },
+    { w: 'الناقوس', m: 'أرباع تُقال بالدُف والتريانتو في الأعياد', n: 'أرباع الناقوس' },
+    { w: 'بي خريستوس', m: 'المسيح', n: 'Ⲡⲓⲭ̀ⲣⲓⲥⲧⲟⲥ' },
+    { w: 'تي هيريني', m: 'السلام', n: 'Ϯϩⲓⲣⲏⲛⲏ' },
+    { w: 'تي شوري', m: 'المجمرة', n: 'Ϯϣⲟⲩⲣⲏ' },
+    { w: 'مارين', m: 'فلنـ...', n: 'Ⲙⲁⲣⲉⲛ (للحث على العمل أو الصلاة معاً)' },
+    { w: 'إير', m: 'يصنع / يفعل', n: 'Ⲉⲣ' },
+    { w: 'سوتيم', m: 'يسمع', n: 'Ⲥⲱⲧⲉⲙ' },
+    { w: 'ناف', m: 'يرى / ينظر', n: 'Ⲛⲁⲩ' },
+    { w: 'فوفو', m: 'خوف (مخافة الله)', n: 'Ⲫⲟⲃⲱ (ميتا فوفو ثيئو = بخوف الله)' },
+    { w: 'ثيئو', m: 'الله', n: 'Ⲑⲉⲟⲩ' }
+  ];
+
+  function normDictWord(s) {
+    return String(s || '')
+      .replace(/[\u064B-\u065F\u0670]/g, '')
+      .replace(/[أإآ]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .replace(/ة/g, 'ه')
+      .replace(/[،.؛:؟!()«»"'\-—…❖+\/\\↘↙⌒↖]/g, '')
+      .trim();
+  }
+
+  const DICT_MAP = new Map();
+  COPTIC_DICT.forEach(item => {
+    DICT_MAP.set(normDictWord(item.w), item);
+  });
+
+  const dictModal = document.getElementById('copticDictModal');
+  const dictSearchInp = document.getElementById('dictSearchInput');
+  const dictResultsBox = document.getElementById('dictResultsBox');
+  const dictTapModeBtn = document.getElementById('dictTapModeBtn');
+  const copticToast = document.getElementById('copticToast');
+  let dictTapMode = false;
+  let toastHideTimer = null;
+
+  function renderDictResults(q) {
+    if (!dictResultsBox) return;
+    const nq = normDictWord(q);
+    const list = nq
+      ? COPTIC_DICT.filter(x => normDictWord(x.w).includes(nq) || normDictWord(x.m).includes(nq))
+      : COPTIC_DICT.slice(0, 24);
+    dictResultsBox.innerHTML = list.length
+      ? list.map(x => `<div class="dict-entry"><div class="dict-entry-w">${x.w}</div><div class="dict-entry-m">${x.m}</div>${x.n ? `<div class="coptic-toast-note">${x.n}</div>` : ''}</div>`).join('')
+      : '<div style="text-align:center;color:var(--muted);padding:14px;">لم يتم العثور على الكلمة في القاموس.</div>';
+  }
+
+  function showCopticToast(word, entry) {
+    if (!copticToast) return;
+    document.getElementById('copticToastWord').textContent = entry ? entry.w : word;
+    document.getElementById('copticToastMeaning').textContent = entry ? entry.m : 'الكلمة غير مسجلة في القاموس المختصر — يمكنك البحث في القاموس أو قراءة العمود العربي المقابل.';
+    document.getElementById('copticToastNote').textContent = entry && entry.n ? entry.n : '';
+    copticToast.classList.add('show');
+    clearTimeout(toastHideTimer);
+    toastHideTimer = setTimeout(() => copticToast.classList.remove('show'), 5200);
+  }
+
+  function lookupWordAtPoint(clientX, clientY, containerEl) {
+    let range = null;
+    if (document.caretRangeFromPoint) {
+      range = document.caretRangeFromPoint(clientX, clientY);
+    } else if (document.caretPositionFromPoint) {
+      const pos = document.caretPositionFromPoint(clientX, clientY);
+      if (pos) {
+        range = document.createRange();
+        range.setStart(pos.offsetNode, pos.offset);
+      }
+    }
+    if (!range || !range.startContainer || range.startContainer.nodeType !== 3) return;
+    const text = range.startContainer.nodeValue || '';
+    const idx = range.startOffset;
+    const left = text.slice(0, idx).search(/[^\s،.؛:؟!()«»]+$/);
+    const rightMatch = text.slice(idx).match(/^[^\s،.؛:؟!()«»]+/);
+    const start = left === -1 ? idx : left;
+    const end = idx + (rightMatch ? rightMatch[0].length : 0);
+    const rawWord = text.slice(start, end).trim();
+    if (!rawWord || rawWord.length < 2) return;
+
+    const nw = normDictWord(rawWord);
+    let hit = DICT_MAP.get(nw);
+    if (!hit) {
+      // Check adjacent word for 2-word Coptic phrases (e.g. "بين نوتي", "شا إينيه")
+      const after = text.slice(end).trim().split(/\s+/)[0] || '';
+      const before = text.slice(0, start).trim().split(/\s+/).pop() || '';
+      hit = DICT_MAP.get(normDictWord(rawWord + ' ' + after)) || DICT_MAP.get(normDictWord(before + ' ' + rawWord));
+    }
+    if (!hit) {
+      // Fuzzy substring match for prefixed Coptic words
+      hit = COPTIC_DICT.find(x => {
+        const nx = normDictWord(x.w);
+        return nx.length >= 4 && (nw.includes(nx) || nx.includes(nw));
+      });
+    }
+    showCopticToast(rawWord, hit);
+  }
+
+  document.addEventListener('click', (e) => {
+    const copCell = e.target && e.target.closest ? e.target.closest('.kh-cop') : null;
+    if (copCell && !window.getSelection().toString().trim()) {
+      lookupWordAtPoint(e.clientX, e.clientY, copCell);
+      return;
+    }
+    if (dictTapMode) {
+      const seg = e.target && e.target.closest ? e.target.closest('.seg') : null;
+      if (seg) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        lookupWordAtPoint(e.clientX, e.clientY, seg);
+      }
+    }
+  }, true);
+
+  document.getElementById('copticToastClose').addEventListener('click', () => copticToast.classList.remove('show'));
+  function openDictModal() {
+    renderDictResults(dictSearchInp ? dictSearchInp.value : '');
+    if (dictModal) dictModal.classList.add('open');
+    if (mobileDrawer) mobileDrawer.classList.remove('open');
+  }
+  document.getElementById('openDictBtn').addEventListener('click', openDictModal);
+  document.getElementById('drawerDictBtn').addEventListener('click', openDictModal);
+  document.getElementById('closeDictBtn').addEventListener('click', () => dictModal.classList.remove('open'));
+  dictModal.addEventListener('click', (e) => { if (e.target === dictModal) dictModal.classList.remove('open'); });
+  dictSearchInp.addEventListener('input', () => renderDictResults(dictSearchInp.value));
+  dictTapModeBtn.addEventListener('click', () => {
+    dictTapMode = !dictTapMode;
+    document.body.classList.toggle('dict-tap-mode', dictTapMode);
+    dictTapModeBtn.classList.toggle('on', dictTapMode);
+    dictTapModeBtn.textContent = dictTapMode ? '✅ مفعّل (اضغط على أي كلمة)' : 'متوقف (للصوت)';
+  });
+
+  // =========================================================
+  // 4) Custom Printable PDF Booklet ("كراسة PDF للطباعة")
+  // =========================================================
+  const pdfModal = document.getElementById('pdfBookletModal');
+  const pdfHymnsList = document.getElementById('pdfHymnsList');
+  const printBookletArea = document.getElementById('printBookletArea');
+
+  function renderPdfChecklist() {
+    if (!pdfHymnsList) return;
+    pdfHymnsList.innerHTML = (window.HYMNS_CATEGORIES || []).map(cat => `
+      <div class="pdf-cat-title">${cat.title}</div>
+      ${(cat.hymns || []).map(h => `
+        <label class="pdf-item">
+          <input type="checkbox" class="pdf-hymn-chk" value="${h.id}" checked />
+          <span>${h.title}</span>
+        </label>
+      `).join('')}
+    `).join('');
+  }
+
+  function openPdfModal() {
+    renderPdfChecklist();
+    if (pdfModal) pdfModal.classList.add('open');
+    if (mobileDrawer) mobileDrawer.classList.remove('open');
+  }
+
+  document.getElementById('openPdfBtn').addEventListener('click', openPdfModal);
+  document.getElementById('drawerPdfBtn').addEventListener('click', openPdfModal);
+  document.getElementById('closePdfBtn').addEventListener('click', () => pdfModal.classList.remove('open'));
+  pdfModal.addEventListener('click', (e) => { if (e.target === pdfModal) pdfModal.classList.remove('open'); });
+  document.getElementById('pdfSelectAllBtn').addEventListener('click', () => {
+    pdfHymnsList.querySelectorAll('.pdf-hymn-chk').forEach(c => { c.checked = true; });
+  });
+  document.getElementById('pdfClearAllBtn').addEventListener('click', () => {
+    pdfHymnsList.querySelectorAll('.pdf-hymn-chk').forEach(c => { c.checked = false; });
+  });
+
+  document.getElementById('pdfPrintNowBtn').addEventListener('click', () => {
+    const selectedIds = new Set(Array.from(pdfHymnsList.querySelectorAll('.pdf-hymn-chk:checked')).map(c => c.value));
+    if (selectedIds.size === 0) {
+      alert('اختر لحن واحد على الأقل للطباعة.');
+      return;
+    }
+    const title = (document.getElementById('pdfTitleInput').value || '').trim() || 'كراسة ألحان خورس Ⲥ̀ⲙⲟⲩ ⲉ̀Ⲡ̀ϭⲟⲓⲥ';
+    const pageBreak = document.getElementById('pdfPageBreakChk').checked;
+    const chosenHymns = [];
+    (window.HYMNS_CATEGORIES || []).forEach(cat => {
+      (cat.hymns || []).forEach(h => {
+        if (selectedIds.has(h.id)) chosenHymns.push(h);
+      });
+    });
+    const rite = getCopticRiteInfo(new Date());
+    printBookletArea.innerHTML = `
+      <div class="pb-header">
+        <img src="images/logo-church.jpg" alt="شعار الكنيسة" />
+        <div class="pb-title">
+          <h1>${title}</h1>
+          <div>${rite.coptic.day} ${rite.coptic.monthName} ${rite.coptic.year} ش • ${chosenHymns.length} ألحان</div>
+        </div>
+        <img src="images/logo-choir.jpg" alt="شعار الخورس" />
+      </div>
+      ${chosenHymns.map((h, idx) => `
+        <div class="pb-hymn ${pageBreak && idx < chosenHymns.length - 1 ? 'page-break' : ''}">
+          <h2>${idx + 1}. ${h.title}</h2>
+          ${(h.segments || []).map(s => `<div class="pb-seg">${s.text}</div>`).join('')}
+        </div>
+      `).join('')}
+    `;
+    pdfModal.classList.remove('open');
+    document.body.classList.add('printing-booklet');
+    const cleanup = () => document.body.classList.remove('printing-booklet');
+    window.addEventListener('afterprint', cleanup, { once: true });
+    setTimeout(() => {
+      window.print();
+      setTimeout(cleanup, 1500);
+    }, 120);
+  });
 })();
 </script>
 </body>
