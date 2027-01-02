@@ -1999,6 +1999,14 @@
       <div class="category-banner">${cat.title}</div>
       ${cat.hymns.map(h => {
         const hasAudio = Boolean(h.file);
+        let verseIdx = 0;
+        const nextIsSolo = (item, txt) => {
+          if (item && typeof item === 'object' && item.solo !== undefined) return Boolean(item.solo);
+          if (!String(txt || '').includes('+')) return false;
+          const res = (verseIdx % 2 === 0);
+          verseIdx++;
+          return res;
+        };
         const body = hasAudio
           ? `<audio id="audio-${h.id}" controls preload="none" src="${encodeURI(h.file)}"></audio>
              <div class="loop-bar">
@@ -2032,8 +2040,8 @@
                <span><b class="plus-group">+</b> أسود = جماعي</span>
              </div>
              <div class="segments">
-               ${h.segments.map((s, i) => `${i > 0 && String(s.text || '').trim().startsWith('+') ? '<span class="stanza-break"></span>' : ''}<p class="seg ${i === 0 || String(s.text || '').trim().startsWith('+') ? 'stanza-start' : ''}" data-audio="audio-${h.id}" data-start="${s.start}" data-end="${s.end}" id="seg-${h.id}-${i}">${fmtWords(s.text, s.solo, s.trSolo)}</p>`).join('')}
-               ${(h.extraLines || []).map(l => `<span class="stanza-break"></span><p class="seg text-only stanza-start">${fmt(l)}</p>`).join('')}
+               ${h.segments.map((s, i) => { const isSolo = nextIsSolo(s, s.text); return `${i > 0 && String(s.text || '').trim().startsWith('+') ? '<span class="stanza-break"></span>' : ''}<p class="seg ${i === 0 || String(s.text || '').trim().startsWith('+') ? 'stanza-start' : ''}" data-audio="audio-${h.id}" data-start="${s.start}" data-end="${s.end}" id="seg-${h.id}-${i}">${fmtWords(s.text, isSolo, s.trSolo)}</p>`; }).join('')}
+               ${(h.extraLines || []).map(l => `<span class="stanza-break"></span><p class="seg text-only stanza-start">${fmt(l, nextIsSolo(null, l))}</p>`).join('')}
              </div>`
           : `<div class="card-actions">
                <button type="button" class="action-btn quiz-btn">🧠 اختبر حفظك</button>
@@ -2050,7 +2058,7 @@
                <span><b class="plus-group">+</b> أسود = جماعي</span>
              </div>
              <div class="segments">
-               ${(h.lines || []).map((l, i) => `${i > 0 && String(l || '').trim().startsWith('+') ? '<span class="stanza-break"></span>' : ''}<p class="seg text-only ${i === 0 || String(l || '').trim().startsWith('+') ? 'stanza-start' : ''}">${fmt(l)}</p>`).join('')}
+               ${(h.lines || []).map((l, i) => `${i > 0 && String(l || '').trim().startsWith('+') ? '<span class="stanza-break"></span>' : ''}<p class="seg text-only ${i === 0 || String(l || '').trim().startsWith('+') ? 'stanza-start' : ''}">${fmt(l, nextIsSolo(null, l))}</p>`).join('')}
              </div>`;
         return `<section class="hymn ${hasAudio ? 'has-audio' : 'no-audio'}" id="${h.id}" data-has-audio="${hasAudio}">
           <div class="hymn-header">
@@ -2774,7 +2782,7 @@
     });
     const list = Array.from(urls);
     try {
-      const cache = await caches.open('kiahk-alhan-v31');
+      const cache = await caches.open('kiahk-alhan-v32');
       let done = 0;
       let cachedCount = 0;
       for (const u of list) {
