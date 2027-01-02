@@ -1027,7 +1027,7 @@
   .mobile-drawer .main-tab { width: 100%; text-align: right; font-size: 15px; padding: 9px 12px; }
   @media (max-width: 860px) {
     .layout { grid-template-columns: 1fr; }
-    .top-bar-inner { padding: 6px 10px; flex-wrap: nowrap; }
+    .top-bar-inner { padding: 6px calc(10px + env(safe-area-inset-right, 0px)) 6px calc(10px + env(safe-area-inset-left, 0px)); flex-wrap: nowrap; }
     .top-logo { height: 34px; }
     .main-tabs, #settingsBtn, #mobileMenuBtn { display: none !important; }
     .mobile-dots-btn, .mobile-current-label { display: inline-flex; align-items: center; justify-content: center; }
@@ -1040,7 +1040,7 @@
       display: none;
     }
     .sidebar.open { display: block; }
-    .main { padding: 10px 8px 46px; border-right: none; }
+    .main { padding: 10px calc(8px + env(safe-area-inset-left, 0px)) 46px calc(8px + env(safe-area-inset-right, 0px)); border-right: none; }
     .hymn { padding: 12px 10px; margin-bottom: 14px; }
     .card-logo { height: 28px; }
     .hymn-header h2 { font-size: 20px; }
@@ -1051,6 +1051,64 @@
     .kh-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
     .kh-cop { border-right: 1.5px solid var(--border); padding-right: 8px; border-top: none; padding-top: 0; }
     .kh-toolbar { top: 48px; padding: 6px 8px; }
+  }
+  /* Mobile & iPad Rotation / Landscape Support */
+  .mobile-drawer { max-height: calc(100dvh - 70px); overflow-y: auto; }
+  .settings-modal { max-height: 90dvh; overflow-y: auto; }
+  @media (min-width: 861px) and (max-width: 1120px) {
+    .top-bar-inner { padding: 8px calc(12px + env(safe-area-inset-right, 0px)) 8px calc(12px + env(safe-area-inset-left, 0px)); gap: 8px; }
+    .main-tabs { flex-wrap: wrap; gap: 6px; }
+    .main-tab { font-size: 13.5px; padding: 6px 10px; }
+    .layout { grid-template-columns: 270px minmax(0, 1fr); }
+  }
+  @media (orientation: landscape) and (max-height: 540px) {
+    .top-bar-inner { padding: 4px calc(12px + env(safe-area-inset-right, 0px)) 4px calc(12px + env(safe-area-inset-left, 0px)); }
+    .top-logo { height: 28px; }
+    .main-tab { font-size: 13px; padding: 5px 9px; }
+    .kh-toolbar { top: 42px; padding: 5px 10px; }
+    .sidebar { max-height: calc(100dvh - 50px); }
+    .splash-overlay { overflow-y: auto; padding: 14px; justify-content: center; }
+    .splash-logo-wrap, .splash-crest { transform: scale(0.76); margin: -10px 0; }
+  }
+  /* Rite of Today View */
+  .rite-wrap { max-width: 880px; margin: 20px auto; padding: 0 14px 48px; }
+  .rite-hero { display: flex; flex-direction: column; gap: 12px; }
+  .rite-badge-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
+  .rite-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 800;
+    border: 1.5px solid var(--border); background: var(--track); color: var(--text);
+  }
+  .rite-badge.tune-joy { background: rgba(234, 179, 8, 0.16); border-color: #eab308; color: #b45309; }
+  .rite-badge.tune-kiahk { background: rgba(185, 28, 28, 0.14); border-color: var(--accent); color: var(--accent); }
+  .rite-badge.tune-fast { background: rgba(124, 58, 237, 0.14); border-color: #7c3aed; color: #6d28d9; }
+  .rite-badge.tune-annual { background: rgba(14, 116, 144, 0.14); border-color: #0e7490; color: #0e7490; }
+  .rite-badge.tune-sad { background: rgba(31, 41, 55, 0.22); border-color: #4b5563; color: var(--text); }
+  body[data-mode="dark"] .rite-badge.tune-joy { color: #fde047; }
+  body[data-mode="dark"] .rite-badge.tune-kiahk { color: #fca5a5; }
+  body[data-mode="dark"] .rite-badge.tune-fast { color: #c4b5fd; }
+  body[data-mode="dark"] .rite-badge.tune-annual { color: #67e8f9; }
+  .rite-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 14px; }
+  .rite-info-box {
+    background: var(--track); border: 1.5px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .rite-info-label { font-size: 13px; color: var(--muted); font-weight: 700; }
+  .rite-info-val { font-size: 18px; color: var(--text); font-weight: 800; }
+  .rite-hymns-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .rite-hymn-chip {
+    cursor: pointer; border: 1.5px solid var(--border); background: var(--panel); color: var(--text);
+    border-radius: 10px; padding: 8px 12px; font-family: inherit; font-size: 14.5px; font-weight: 800;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .rite-hymn-chip:hover { background: var(--active-bg); transform: translateY(-1px); }
+  .rite-date-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;
+    margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line);
+  }
+  .rite-date-input {
+    font-family: inherit; font-size: 14px; font-weight: 700; padding: 6px 10px;
+    border-radius: 8px; border: 1.5px solid var(--input-border); background: var(--input-bg); color: var(--text);
   }
   /* Chorus Samou E-Pchois 3D Splash Screen (original solid colors + continuously floating notes) */
   body.splash-active {
@@ -1339,6 +1397,7 @@
       <button class="main-tab" data-view="hazzatView">🎶 الألحان بالهزات</button>
       <button class="main-tab" data-view="khoulagyView">📖 الخولاجي المقدس (الكتاب كامل)</button>
       <button class="main-tab" data-view="creedView">✝️ قانون الإيمان</button>
+      <button class="main-tab" data-view="riteView">🗓️ الطقس</button>
     </div>
     <div class="mobile-current-label" id="mobileCurrentLabel">🎵 الألحان والتسبحة</div>
     <div style="display:flex;align-items:center;gap:8px;">
@@ -1355,6 +1414,7 @@
   <button class="main-tab" data-view="hazzatView">🎶 الألحان بالهزات</button>
   <button class="main-tab" data-view="khoulagyView">📖 الخولاجي المقدس (الكتاب كامل)</button>
   <button class="main-tab" data-view="creedView">✝️ قانون الإيمان</button>
+  <button class="main-tab" data-view="riteView">🗓️ الطقس</button>
   <button class="main-tab" id="drawerListBtn" type="button">☰ قائمة الألحان / الأبواب</button>
   <button class="main-tab" id="drawerSettingsBtn" type="button">⚙️ الإعدادات (الوضع الليلي والخط)</button>
 </div>
@@ -1515,6 +1575,27 @@
   </div>
 </div>
 
+<div class="view-panel" id="riteView">
+  <div class="rite-wrap">
+    <section class="hymn">
+      <div class="hymn-header">
+        <img src="images/logo-church.jpg" alt="شعار الكنيسة" class="card-logo" />
+        <div class="hymn-header-center">
+          <h2 style="font-size: 28px; margin-bottom: 4px;">🗓️ الطقس الكنسي اليومي</h2>
+          <div style="font-size: 13.5px; color: var(--muted);">تحديد تلقائي للتقويم القبطي والطقس والمردات المناسبة</div>
+        </div>
+        <img src="images/logo-choir.jpg" alt="شعار الخورس" class="card-logo" />
+      </div>
+      <div id="riteContent" class="rite-hero"></div>
+      <div class="rite-date-bar">
+        <label for="riteDatePicker" style="font-size: 13.5px; color: var(--muted);">معاينة تاريخ آخر:</label>
+        <input type="date" id="riteDatePicker" class="rite-date-input" />
+        <button type="button" id="riteTodayBtn" class="toggle-btn on">📅 طقس النهاردة</button>
+      </div>
+    </section>
+  </div>
+</div>
+
 <div class="settings-backdrop" id="settingsModal">
   <div class="settings-modal">
     <h3>
@@ -1543,6 +1624,11 @@
         <button type="button" class="toggle-btn font-size-btn" data-scale="1.18">كبير</button>
       </div>
     </div>
+    <div class="setting-row">
+      <span>📱 إبقاء الشاشة مضاءة</span>
+      <button type="button" id="wakeLockBtn" class="toggle-btn on">مفعّل تلقائياً</button>
+    </div>
+    <div id="wakeLockStatus" style="font-size:12px;color:var(--muted);text-align:center;margin-bottom:6px;"></div>
     <div class="setting-row">
       <span>📥 العمل بدون نت</span>
       <button type="button" id="offlineCacheBtn" class="toggle-btn">حفظ الألحان</button>
@@ -2452,7 +2538,7 @@
     });
     const list = Array.from(urls);
     try {
-      const cache = await caches.open('kiahk-alhan-v16');
+      const cache = await caches.open('kiahk-alhan-v17');
       let done = 0;
       let cachedCount = 0;
       for (const u of list) {
@@ -2598,6 +2684,351 @@
       }
     }
   });
+
+  // =========================================================
+  // 1) Automatic Coptic Rite of the Day ("الطقس")
+  // =========================================================
+  const COPTIC_MONTHS = [
+    'توت', 'بابة', 'هاتور', 'كيهك', 'طوبة', 'أمشير',
+    'برمهات', 'برمودة', 'بشنس', 'بؤونة', 'أبيب', 'مسرى', 'النسيء'
+  ];
+  const AR_WEEKDAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+
+  function getCopticDate(dateObj) {
+    const y = dateObj.getFullYear();
+    const m = dateObj.getMonth();
+    const d = dateObj.getDate();
+    const curUTC = Date.UTC(y, m, d);
+
+    // 1 Tout falls on Sept 11 (or Sept 12 if the following Gregorian year is leap)
+    function tout1UTC(gregYear) {
+      const nextIsLeap = ((gregYear + 1) % 4 === 0 && (gregYear + 1) % 100 !== 0) || ((gregYear + 1) % 400 === 0);
+      return Date.UTC(gregYear, 8, nextIsLeap ? 12 : 11);
+    }
+
+    let startYear = y;
+    let t1 = tout1UTC(startYear);
+    if (curUTC < t1) {
+      startYear = y - 1;
+      t1 = tout1UTC(startYear);
+    }
+    const diffDays = Math.floor((curUTC - t1) / 86400000);
+    const copticMonthIdx = Math.min(12, Math.floor(diffDays / 30));
+    const copticDay = (diffDays % 30) + 1;
+    const copticYear = startYear - 283;
+    return {
+      day: copticDay,
+      month: copticMonthIdx + 1,
+      monthName: COPTIC_MONTHS[copticMonthIdx],
+      year: copticYear
+    };
+  }
+
+  function getOrthodoxEasterUTC(gregYear) {
+    // Meeus Julian Easter -> Gregorian (+13 days for 1900-2099)
+    const a = gregYear % 4;
+    const b = gregYear % 7;
+    const c = gregYear % 19;
+    const d = (19 * c + 15) % 30;
+    const e = (2 * a + 4 * b - d + 34) % 7;
+    const month = Math.floor((d + e + 114) / 31); // 3=March, 4=April (Julian)
+    const day = ((d + e + 114) % 31) + 1;
+    return Date.UTC(gregYear, month - 1, day) + 13 * 86400000;
+  }
+
+  function getCopticRiteInfo(dateObj) {
+    const c = getCopticDate(dateObj);
+    const dow = dateObj.getDay(); // 0=Sun, 3=Wed, 5=Fri
+    const curUTC = Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+    const easterUTC = getOrthodoxEasterUTC(dateObj.getFullYear());
+    const relEaster = Math.round((curUTC - easterUTC) / 86400000);
+
+    let season = 'الطقس السنوي المعتاد';
+    let tune = 'سنوي';
+    let tuneClass = 'tune-annual';
+    let note = 'تُقال الألحان باللحن السنوي المعتاد مع ذكصولوجيات اليوم.';
+    let suggestedKeywords = [];
+
+    // 1. Movable Seasons around Easter
+    if (relEaster >= -69 && relEaster <= -67) {
+      season = 'صوم يونان النبي';
+      tune = 'صيامي';
+      tuneClass = 'tune-fast';
+      note = 'تُقال ألحان الصوم الكبير (أبو غالمسيس / ذكصولوجيات الصوم) بنغمة الصيامي.';
+    } else if (relEaster === -66) {
+      season = 'فصح يونان';
+      tune = 'فرايحي';
+      tuneClass = 'tune-joy';
+      note = 'فطر وفرح بعد صوم يونان، وتُقال ألحان الفرح.';
+    } else if (relEaster >= -55 && relEaster <= -9) {
+      season = 'الصوم الكبير المقدس';
+      tune = 'صيامي';
+      tuneClass = 'tune-fast';
+      note = 'تُقال ألحان الصوم الكبير (ني إثنوس تيرو، اللحن الصيامي، وسبت وأحد بنغمة الصيامي الفرايحي).';
+    } else if (relEaster === -8) {
+      season = 'سبت لعازر';
+      tune = 'سنوي';
+      tuneClass = 'tune-annual';
+      note = 'تمهيد أحد الشعانين، ويُقرأ إنجيل إقامة لعازر.';
+    } else if (relEaster === -7) {
+      season = 'أحد الشعانين المبارك';
+      tune = 'شعانيني';
+      tuneClass = 'tune-joy';
+      note = 'عيد سيدي كبير: يُقال باللحن الشعانيني (إفلوجيمينوس / هوشعنا في الأعالي).';
+    } else if (relEaster >= -6 && relEaster <= -1) {
+      season = relEaster === -2 ? 'الجمعة العظيمة (البصخة المقدسة)' : 'أسبوع الآلام (البصخة المقدسة)';
+      tune = 'حزايني';
+      tuneClass = 'tune-sad';
+      note = 'تُصلى البصخة باللحن الحزايني (ثوك تيه تي جوم، بيك إثرونوس، أومونوجينيس).';
+    } else if (relEaster === 0) {
+      season = 'عيد القيامة المجيد';
+      tune = 'فرايحي';
+      tuneClass = 'tune-joy';
+      note = 'عيد سيدي كبير: ألحان القيامة الفرايحي (إبؤورو، أخرستوس آنستي، يا كل الصفوف).';
+      suggestedKeywords = ['إبؤورو', 'فرايحي'];
+    } else if (relEaster >= 1 && relEaster <= 49) {
+      season = relEaster === 39 ? 'عيد الصعود المجيد' : relEaster === 49 ? 'عيد العنصرة المجيد' : 'فترة الخماسين المقدسة';
+      tune = 'فرايحي';
+      tuneClass = 'tune-joy';
+      note = 'خمسون يوماً من الفرح بالقيامة بدون صوم انقطاعي، والطقس كله فرايحي.';
+      suggestedKeywords = ['إبؤورو', 'فرايحي'];
+    } else if (relEaster >= 50 && (c.month < 11 || (c.month === 11 && c.day <= 5))) {
+      season = (c.month === 11 && c.day === 5) ? 'عيد الرسل' : 'صوم الآباء الرسل';
+      tune = (c.month === 11 && c.day === 5) ? 'فرايحي' : 'سنوي صيامي';
+      tuneClass = (c.month === 11 && c.day === 5) ? 'tune-joy' : 'tune-fast';
+      note = (c.month === 11 && c.day === 5) ? 'عيد استشهاد القديسين بطرس وبولس — طقس فرايحي.' : 'صوم الرسل — تُقال مردات الصوم وتُصلى القداسات متأخرة.';
+    }
+    // 2. Fixed Coptic Seasons & Feasts
+    else if (c.month === 1 && c.day <= 16) {
+      season = c.day === 1 ? 'عيد النيروز (رأس السنة القبطية)' : 'فترة النيروز المباركة';
+      tune = 'فرايحي';
+      tuneClass = 'tune-joy';
+      note = 'طقس فرايحي ابتهاجاً بالسنة القبطية الجديدة والشهداء.';
+    } else if (c.month === 1 && c.day >= 17 && c.day <= 19) {
+      season = 'عيد الصليب المجيد';
+      tune = 'شعانيني';
+      tuneClass = 'tune-joy';
+      note = 'يُصلى باللحن الشعانيني ودورة الصليب.';
+    } else if (c.month === 4 && c.day <= 27) {
+      season = 'شهر كيهك المبارك (صوم الميلاد)';
+      tune = 'كيهكي';
+      tuneClass = 'tune-kiahk';
+      note = 'تسبحة كيهك (٧ و ٤) وألحان ومدائح السيدة العذراء (أمدح في البتول، ثيؤطوكية الأربعاء، العليقة، يا مريم أنا حاسبك).';
+      suggestedKeywords = ['كيهك', 'البتول', 'مريم', 'ثيؤطوكية', 'العليقة', 'تفسير'];
+    } else if ((c.month === 4 && c.day === 28) || (c.month === 4 && c.day === 29) || (c.month === 4 && c.day === 30)) {
+      const isParamoun = c.day === 28;
+      season = isParamoun ? 'برمون عيد الميلاد المجيد' : 'عيد الميلاد المجيد';
+      tune = isParamoun ? 'برمون / صيامي' : 'فرايحي';
+      tuneClass = isParamoun ? 'tune-fast' : 'tune-joy';
+      note = isParamoun
+        ? 'صوم انقطاعي استعداداً لعيد الميلاد، ويُقال مديح برمون الميلاد.'
+        : 'عيد سيدي كبير: يُصلى باللحن الفرايحي (أرباع الناقوس الفرايحي، إبؤورو، محير عيد الميلاد، مرد الإنجيل).';
+      suggestedKeywords = isParamoun ? ['برمون', 'الميلاد'] : ['الميلاد', 'الفرايحي', 'إبؤورو', 'الناقوس', 'محير'];
+    } else if (c.month === 5 && c.day >= 1 && c.day <= 13) {
+      if (c.day === 11) {
+        season = 'عيد الغطاس المجيد';
+        tune = 'فرايحي';
+        tuneClass = 'tune-joy';
+        note = 'عيد سيدي كبير (الظهور الإلهي) — يُصلى باللحن الفرايحي.';
+      } else if (c.day === 6) {
+        season = 'عيد الختان المجيد';
+        tune = 'فرايحي';
+        tuneClass = 'tune-joy';
+        note = 'عيد سيدي صغير — طقس فرايحي.';
+      } else if (c.day === 13) {
+        season = 'عيد عرس قانا الجليل';
+        tune = 'فرايحي';
+        tuneClass = 'tune-joy';
+        note = 'عيد سيدي صغير — طقس فرايحي.';
+      } else {
+        season = 'فترة أعياد الميلاد والغطاس';
+        tune = 'فرايحي';
+        tuneClass = 'tune-joy';
+        note = 'أيام فرح سيدي متصلة — الطقس فرايحي.';
+        suggestedKeywords = ['الفرايحي', 'الميلاد', 'إبؤورو'];
+      }
+    } else if ((c.month === 3 && c.day >= 16) || c.month === 4) {
+      season = 'صوم الميلاد المجيد';
+      tune = 'سنوي صيامي';
+      tuneClass = 'tune-fast';
+      note = 'فترة صوم الميلاد (ألحان الصوم والتسبحة).';
+    } else if (c.month === 12 && c.day >= 1 && c.day <= 16) {
+      season = c.day === 16 ? 'عيد صعود جسد السيدة العذراء' : 'صوم السيدة العذراء مريم';
+      tune = c.day === 16 ? 'فرايحي' : 'سنوي صيامي';
+      tuneClass = c.day === 16 ? 'tune-joy' : 'tune-fast';
+      note = 'تمجيد ومدائح السيدة العذراء (يا مريم أنا حاسبك، إفرحي يا مريم، أمدح في البتول).';
+      suggestedKeywords = ['مريم', 'البتول', 'العليقة'];
+    } else if (dow === 3 || dow === 5) {
+      season = 'الأربعاء والجمعة (سنوي صيامي)';
+      tune = 'سنوي صيامي';
+      tuneClass = 'tune-fast';
+      note = 'يوم صوم انقطاعي أسبوعي — يُصلى بالطقس السنوي مع مراعاة الصوم.';
+    } else if (dow === 0) {
+      season = 'يوم الرب (الأحد — سنوي)';
+      tune = 'سنوي';
+      tuneClass = 'tune-annual';
+      note = 'تذكار القيامة الأسبوعي — طقس سنوي بدون صوم انقطاعي.';
+    }
+
+    return {
+      coptic: c,
+      weekday: AR_WEEKDAYS[dow],
+      gregorianText: dateObj.toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' }),
+      season,
+      tune,
+      tuneClass,
+      note,
+      suggestedKeywords
+    };
+  }
+
+  function renderRiteView(dateObj) {
+    const box = document.getElementById('riteContent');
+    if (!box) return;
+    const info = getCopticRiteInfo(dateObj);
+    const allHymns = [];
+    (window.HYMNS_CATEGORIES || []).forEach(cat => {
+      (cat.hymns || []).forEach(h => allHymns.push(h));
+    });
+
+    let matching = [];
+    if (info.suggestedKeywords.length > 0) {
+      matching = allHymns.filter(h => info.suggestedKeywords.some(k => h.title.includes(k)));
+    }
+    if (matching.length === 0) {
+      matching = allHymns.slice(0, 4);
+    }
+
+    box.innerHTML = `
+      <div class="rite-badge-row">
+        <span class="rite-badge ${info.tuneClass}">🎵 النغمة / الطقس: ${info.tune}</span>
+        <span class="rite-badge">📅 ${info.weekday} • ${info.coptic.day} ${info.coptic.monthName} ${info.coptic.year} ش</span>
+      </div>
+      <div class="rite-grid">
+        <div class="rite-info-box">
+          <span class="rite-info-label">المناسبة / الفترة الطقسية</span>
+          <span class="rite-info-val">${info.season}</span>
+        </div>
+        <div class="rite-info-box">
+          <span class="rite-info-label">التاريخ الميلادي</span>
+          <span class="rite-info-val">${info.gregorianText}</span>
+        </div>
+      </div>
+      <div class="rite-info-box">
+        <span class="rite-info-label">ملاحظات طقسية للخورس</span>
+        <div style="font-size: 16px; line-height: 1.7; font-weight: 700;">${info.note}</div>
+      </div>
+      <div>
+        <div style="font-size: 14px; color: var(--muted); font-weight: 800;">🎧 ألحان ومردات مقترحة من التطبيق (اضغط للانتقال):</div>
+        <div class="rite-hymns-list">
+          ${matching.map(h => `<button type="button" class="rite-hymn-chip" data-jump-hymn="${h.id}">${h.file ? '🎧' : '📄'} ${h.title}</button>`).join('')}
+        </div>
+      </div>
+    `;
+
+    box.querySelectorAll('[data-jump-hymn]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.jumpHymn;
+        switchView('hymnsView', '🎵 الألحان والتسبحة');
+        setTimeout(() => {
+          const el = document.getElementById(targetId);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 80);
+      });
+    });
+  }
+
+  const ritePicker = document.getElementById('riteDatePicker');
+  const riteTodayBtn = document.getElementById('riteTodayBtn');
+  function setRiteDate(d) {
+    if (ritePicker) {
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      ritePicker.value = `${yyyy}-${mm}-${dd}`;
+    }
+    renderRiteView(d);
+  }
+  setRiteDate(new Date());
+  if (ritePicker) {
+    ritePicker.addEventListener('change', () => {
+      if (!ritePicker.value) return;
+      const parts = ritePicker.value.split('-').map(Number);
+      renderRiteView(new Date(parts[0], parts[1] - 1, parts[2]));
+    });
+  }
+  if (riteTodayBtn) {
+    riteTodayBtn.addEventListener('click', () => setRiteDate(new Date()));
+  }
+
+  // =========================================================
+  // 2) Auto Screen Wake Lock ("توقيت تلقائي للشاشة")
+  // =========================================================
+  const wakeLockBtn = document.getElementById('wakeLockBtn');
+  const wakeLockStatus = document.getElementById('wakeLockStatus');
+  let wakeLockEnabled = localStorage.getItem('kiahk_wakelock_v1') !== '0';
+  let wakeLockSentinel = null;
+
+  function updateWakeLockUI(msg) {
+    if (wakeLockBtn) {
+      wakeLockBtn.classList.toggle('on', wakeLockEnabled);
+      wakeLockBtn.textContent = wakeLockEnabled ? '☀️ مفعّل تلقائياً' : '⏸️ متوقف';
+    }
+    if (wakeLockStatus) {
+      if (!('wakeLock' in navigator)) {
+        wakeLockStatus.textContent = 'المتصفح لا يدعم منع إطفاء الشاشة تلقائياً.';
+      } else if (msg) {
+        wakeLockStatus.textContent = msg;
+      } else {
+        wakeLockStatus.textContent = wakeLockEnabled
+          ? (wakeLockSentinel ? '✅ الشاشة ستظل مضاءة أثناء الترتيل والقراءة' : 'سيتم تفعيل إبقاء الشاشة مضاءة مع أول لمسة')
+          : 'تم إيقاف منع إطفاء الشاشة.';
+      }
+    }
+  }
+
+  async function requestWakeLock() {
+    if (!wakeLockEnabled || !('wakeLock' in navigator)) return;
+    if (document.visibilityState !== 'visible') return;
+    if (wakeLockSentinel && !wakeLockSentinel.released) return;
+    try {
+      wakeLockSentinel = await navigator.wakeLock.request('screen');
+      wakeLockSentinel.addEventListener('release', () => {
+        wakeLockSentinel = null;
+        updateWakeLockUI();
+      });
+      updateWakeLockUI();
+    } catch {
+      updateWakeLockUI();
+    }
+  }
+
+  async function releaseWakeLock() {
+    if (wakeLockSentinel) {
+      try { await wakeLockSentinel.release(); } catch {}
+      wakeLockSentinel = null;
+    }
+    updateWakeLockUI();
+  }
+
+  if (wakeLockBtn) {
+    wakeLockBtn.addEventListener('click', () => {
+      wakeLockEnabled = !wakeLockEnabled;
+      localStorage.setItem('kiahk_wakelock_v1', wakeLockEnabled ? '1' : '0');
+      if (wakeLockEnabled) requestWakeLock();
+      else releaseWakeLock();
+    });
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && wakeLockEnabled) {
+      requestWakeLock();
+    }
+  });
+  document.addEventListener('pointerdown', () => {
+    if (wakeLockEnabled && !wakeLockSentinel) requestWakeLock();
+  }, { passive: true });
+  updateWakeLockUI();
+  requestWakeLock();
 })();
 </script>
 </body>
