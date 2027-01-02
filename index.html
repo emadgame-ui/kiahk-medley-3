@@ -1168,6 +1168,26 @@
     background: var(--active-bg);
     color: var(--red);
   }
+  .plus-solo { color: #dc2626; font-weight: 900; font-size: 1.08em; }
+  body[data-mode="dark"] .plus-solo { color: #f87171; }
+  .plus-group { color: #000000; font-weight: 900; font-size: 1.08em; }
+  body[data-mode="dark"] .plus-group { color: #f8fafc; }
+  .choir-legend {
+    display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    font-size: 13px; font-weight: 800; color: var(--muted);
+    background: var(--track); border: 1px solid var(--line); border-radius: 999px;
+    padding: 3px 12px; margin: 2px 0 8px;
+  }
+  .choir-legend .plus-group {
+    display: inline-grid; place-items: center; width: 18px; height: 18px;
+    border-radius: 4px; background: #ffffff; color: #000000; line-height: 1;
+    border: 1px solid #d1d5db;
+  }
+  .choir-legend .plus-solo {
+    display: inline-grid; place-items: center; width: 18px; height: 18px;
+    border-radius: 4px; background: #fef2f2; color: #dc2626; line-height: 1;
+    border: 1px solid #fecaca;
+  }
   #printBookletArea { display: none; }
   @media print {
     body.printing-booklet > *:not(#printBookletArea) { display: none !important; }
@@ -1860,20 +1880,22 @@
 <script src="data/lame.min.js?v=16"></script>
 <script>
 (function() {
-  function fmt(t) {
-    return (t || '').replace(/\+/g, '<span class="plus">+</span>');
+  function fmt(t, isSolo = false) {
+    const cls = isSolo ? 'plus-solo' : 'plus-group';
+    return (t || '').replace(/\+/g, `<span class="${cls}">+</span>`);
   }
-  function fmtWords(t) {
+  function fmtWords(t, isSolo = false, trSolo = false) {
+    const cls = isSolo ? 'plus-solo' : 'plus-group';
     let wi = 0;
     return (t || '').split(/(\([^)]*\s+[^)]*\))/g).map(part => {
       if (!part) return '';
       if (/^\([^)]*\s+[^)]*\)$/.test(part)) {
-        return `<span class="tr">${fmt(part)}</span>`;
+        return `<span class="tr">${fmt(part, trSolo)}</span>`;
       }
       return part.split(/(\s+)/).map(tok => {
         if (!tok || /^\s+$/.test(tok)) return tok;
-        if (tok === '+' || tok === '❖') return `<span class="plus">${tok}</span>`;
-        const htmlTok = tok.replace(/\+/g, '<span class="plus">+</span>');
+        if (tok === '+' || tok === '❖') return `<span class="${tok === '+' ? cls : 'plus'}">${tok}</span>`;
+        const htmlTok = tok.replace(/\+/g, `<span class="${cls}">+</span>`);
         return `<span class="w" data-wi="${wi++}">${htmlTok}</span>`;
       }).join('');
     }).join('');
@@ -2004,8 +2026,13 @@
              </div>
              <div class="note-box" hidden><textarea placeholder="اكتب ملاحظتك الخاصة لهذا اللحن (تُحفظ تلقائيًا على جهازك)..."></textarea><div class="note-status"></div></div>
              <div class="rec-result" hidden></div>
+             <div class="choir-legend">
+               <span><b class="plus-solo">+</b> أحمر = فردي</span>
+               <span>•</span>
+               <span><b class="plus-group">+</b> أسود = جماعي</span>
+             </div>
              <div class="segments">
-               ${h.segments.map((s, i) => `${i > 0 && String(s.text || '').trim().startsWith('+') ? '<span class="stanza-break"></span>' : ''}<p class="seg ${i === 0 || String(s.text || '').trim().startsWith('+') ? 'stanza-start' : ''}" data-audio="audio-${h.id}" data-start="${s.start}" data-end="${s.end}" id="seg-${h.id}-${i}">${fmtWords(s.text)}</p>`).join('')}
+               ${h.segments.map((s, i) => `${i > 0 && String(s.text || '').trim().startsWith('+') ? '<span class="stanza-break"></span>' : ''}<p class="seg ${i === 0 || String(s.text || '').trim().startsWith('+') ? 'stanza-start' : ''}" data-audio="audio-${h.id}" data-start="${s.start}" data-end="${s.end}" id="seg-${h.id}-${i}">${fmtWords(s.text, s.solo, s.trSolo)}</p>`).join('')}
                ${(h.extraLines || []).map(l => `<span class="stanza-break"></span><p class="seg text-only stanza-start">${fmt(l)}</p>`).join('')}
              </div>`
           : `<div class="card-actions">
@@ -2017,6 +2044,11 @@
              </div>
              <div class="note-box" hidden><textarea placeholder="اكتب ملاحظتك الخاصة لهذا اللحن (تُحفظ تلقائيًا على جهازك)..."></textarea><div class="note-status"></div></div>
              <div class="rec-result" hidden></div>
+             <div class="choir-legend">
+               <span><b class="plus-solo">+</b> أحمر = فردي</span>
+               <span>•</span>
+               <span><b class="plus-group">+</b> أسود = جماعي</span>
+             </div>
              <div class="segments">
                ${(h.lines || []).map((l, i) => `${i > 0 && String(l || '').trim().startsWith('+') ? '<span class="stanza-break"></span>' : ''}<p class="seg text-only ${i === 0 || String(l || '').trim().startsWith('+') ? 'stanza-start' : ''}">${fmt(l)}</p>`).join('')}
              </div>`;
@@ -2742,7 +2774,7 @@
     });
     const list = Array.from(urls);
     try {
-      const cache = await caches.open('kiahk-alhan-v29');
+      const cache = await caches.open('kiahk-alhan-v30');
       let done = 0;
       let cachedCount = 0;
       for (const u of list) {
